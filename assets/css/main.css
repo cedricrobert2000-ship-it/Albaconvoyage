@@ -1226,3 +1226,34 @@ a.contact-line:hover { background: rgba(255,255,255,.07); }
   .video-card__play small { display: none; }
   .video-card__play > span:first-child { width: 32px; height: 32px; }
 }
+
+/* ==========================================================================
+   24. Page devis : preuves pros, « Vous êtes », champs facultatifs
+   ========================================================================== */
+.proof-card {
+  display: grid; gap: var(--space-4); padding: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+  border-radius: var(--radius-lg); color: var(--white);
+  background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .16);
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+}
+.proof-card blockquote { font-family: var(--font-display); font-size: var(--fs-lg); line-height: 1.35; letter-spacing: var(--ls-snug); }
+.proof-card figcaption { display: flex; align-items: center; gap: 12px; font-size: var(--fs-sm); }
+.proof-card figcaption strong { display: block; font-weight: var(--fw-medium); }
+.proof-card figcaption small { color: rgba(255,255,255,.72); }
+.proof-card .review__avatar { background: rgba(255,255,255,.14); color: var(--white); }
+.proof-card__stats { display: flex; flex-wrap: wrap; gap: var(--space-6); padding-top: var(--space-4); border-top: 1px solid rgba(255,255,255,.14); }
+.proof-card__stats span { display: grid; grid-auto-flow: column; justify-content: start; align-items: center; gap: 8px; font-size: var(--fs-xs); color: rgba(255,255,255,.75); }
+.proof-card__stats strong { font-family: var(--font-display); font-size: var(--fs-lg); font-weight: var(--fw-regular); color: var(--white); }
+
+.client-logos { margin-top: var(--stack-lg); display: grid; gap: var(--space-4); }
+.client-logos__title { font-size: var(--fs-2xs); text-transform: uppercase; letter-spacing: var(--ls-wide); color: rgba(255,255,255,.7); }
+.client-logos ul { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-6) var(--space-10); }
+.client-logos img { height: 32px; width: auto; filter: brightness(0) invert(1); opacity: .85; }
+
+.choice-group--grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.choice-group--grid .choice span { width: 100%; gap: 10px; min-height: 52px; }
+.choice-group--grid .choice span .icon { width: 18px; height: 18px; color: var(--electric-500); flex: none; }
+.choice-group--grid .choice input:checked + span .icon { color: var(--sky-300); }
+fieldset.field.is-invalid .choice span { border-color: var(--danger); }
+.opt { font-weight: var(--fw-regular); color: var(--color-text-muted); font-size: var(--fs-xs); }
+.proof-card__stats .stars { display: inline-flex; color: var(--google-star); }

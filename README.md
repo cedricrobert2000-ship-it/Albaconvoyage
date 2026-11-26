@@ -73,6 +73,10 @@ Défini dans `_src/layout.html` (balisage et script inline) et `assets/css/main.
 
 ## Formulaires (devis et candidature)
 
+**Formulaire de devis en 2 étapes** : 1) l'essentiel (Vous êtes : gestionnaire de flotte / concession-garage / loueur-assureur / particulier, société, contact, trajet, date) ; 2) le véhicule (seul le type est obligatoire). À l'envoi, un événement `generate_lead` avec le champ `profil` est poussé dans `window.dataLayer` pour mesurer les demandes par type de client dans Google Ads / GTM.
+
+**Logos clients** : déposez les logos (.svg, .webp ou .png, nom du fichier = nom du client) dans `assets/img/clients/` puis lancez `python3 build.py` : un bandeau « Ils nous confient leurs véhicules » apparaît en haut de la page devis. Sans fichier, rien ne s'affiche. Pensez à obtenir l'accord des clients concernés.
+
 **Champs intelligents** (`assets/js/forms.js`, activés par attributs) :
 - `data-format="plaque"` : saisie mise en forme AB-123-CD (tirets ajoutés automatiquement) ; ancien format et n° de série acceptés.
 - `data-format="date"` : refuse une date passée ou au-delà de 12 mois, avec message clair.

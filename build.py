@@ -69,6 +69,19 @@ def quick_quote(profil: str = "entreprise") -> str:
           </form>'''
 
 
+def client_logos() -> str:
+    """Bandeau de logos clients : déposez des fichiers .svg/.webp/.png dans
+    assets/img/clients/ (nom du fichier = nom du client) et relancez le build.
+    Sans fichier, rien n'est affiché."""
+    files = sorted(p for p in (ROOT / "assets/img/clients").glob("*") if p.suffix in {".svg", ".webp", ".png"}) if (ROOT / "assets/img/clients").exists() else []
+    if not files:
+        return ""
+    items = "".join(
+        f'<li><img src="assets/img/clients/{f.name}" alt="{f.stem.replace("-", " ").title()}" loading="lazy" height="32"></li>' for f in files
+    )
+    return f'<div class="client-logos"><p class="client-logos__title">Ils nous confient leurs véhicules</p><ul>{items}</ul></div>'
+
+
 def expand(html: str) -> str:
     html = re.sub(r"\{\{quickquote(?::(\w+))?\}\}", lambda m: quick_quote(m.group(1) or "entreprise"), html)
     html = html.replace("{{arrow}}", ARROW).replace("{{stars}}", STARS)
@@ -151,7 +164,7 @@ def build() -> None:
             "og_image": meta.get("og_image", "og-equipe.jpg"),
             "head_extra": meta.get("head_extra", ""),
             "cta_title": meta.get("cta_title", "Prêt à nous confier vos convoyages ?"),
-            "cta_text": meta.get("cta_text", "Décrivez-nous votre besoin. Carla ou Fabrice vous répond dans l'heure avec un devis adapté à votre activité."),
+            "cta_text": meta.get("cta_text", "Décrivez-nous votre besoin. Carla ou Fabrice vous répond en 30 minutes avec un devis adapté à votre activité."),
             "cta_btn": meta.get("cta_btn", "Demander un devis gratuit"),
             "cta_href": meta.get("cta_href", "devis.html"),
         }
@@ -162,6 +175,11 @@ def build() -> None:
         for key, val in values.items():
             out = out.replace("{{" + key + "}}", val)
         out = out.replace("{{content}}", content.rstrip())
+        # Pages de conversion (ex. devis) : on retire les liens de recrutement convoyeurs
+        if meta.get("hide_recruit"):
+            out = re.sub(r"<!--recrutement-->.*?<!--/recrutement-->", "", out, flags=re.S)
+        out = out.replace("<!--recrutement-->", "").replace("<!--/recrutement-->", "")
+        out = out.replace("{{clientlogos}}", client_logos())
         out = expand(out)
         (ROOT / page.name).write_text(bust(responsive_images(out), version), encoding="utf-8")
         if "noindex" not in meta.get("head_extra", ""):

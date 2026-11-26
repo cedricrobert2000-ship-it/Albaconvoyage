@@ -409,7 +409,7 @@
     const applyProfile = () => {
       const profil = form.querySelector('[name="profil"]:checked')?.value;
       $$('[data-show-if]', form).forEach((block) => {
-        const show = block.dataset.showIf === profil;
+        const show = !!profil && block.dataset.showIf.split('|').includes(profil);
         block.hidden = !show;
         $$('input, select, textarea', block).forEach((input) => {
           if (input.type === 'radio') return;
@@ -431,8 +431,9 @@
       field.value = value.slice(0, 120);
       prefilled = true;
     });
-    const profilParam = params.get('profil');
-    const profilRadio = profilParam && form.querySelector(`[name="profil"][value="${profilParam === 'particulier' ? 'particulier' : 'entreprise'}"]`);
+    // Le widget du hero ne connaît que Entreprise / Particulier : seul « Particulier » est pré-coché,
+    // un professionnel précise ensuite son activité (flotte, concession, loueur).
+    const profilRadio = params.get('profil') === 'particulier' && form.querySelector('[name="profil"][value="Particulier"]');
     if (profilRadio) profilRadio.checked = true;
     applyProfile();
     if (prefilled && steps.length) {
@@ -453,6 +454,9 @@
       const data = new FormData(form);
       const subject = form.dataset.subject || 'Demande depuis le site';
       submit?.setAttribute('disabled', '');
+      // Mesure des conversions (Google Ads / GTM) : type de demandeur inclus
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ event: 'generate_lead', form_name: subject, profil: data.get('profil') || '' });
       try {
         if (FORM_ENDPOINT) {
           data.append('_subject', subject);
