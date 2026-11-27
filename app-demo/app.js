@@ -57,8 +57,8 @@
   const aTraiter = () => db.demandes.filter((d) => d.statut === 'nouveau' || d.statut === 'relance');
 
   function badges() {
-    $('[data-badge="demandes"]').textContent = db.demandes.some((d) => !d.lu) ? ' ' : '';
-    $('[data-badge="convoyeurs"]').textContent = db.convoyeurs.some((d) => !d.lu) ? ' ' : '';
+    $$('[data-badge="demandes"]').forEach((b) => { b.textContent = db.demandes.some((d) => !d.lu) ? ' ' : ''; });
+    $$('[data-badge="convoyeurs"]').forEach((b) => { b.textContent = db.convoyeurs.some((d) => !d.lu) ? ' ' : ''; });
     const n = db.demandes.filter((d) => !d.lu).length;
     document.title = `${n ? `(${n}) ` : ''}AlbA Demandes`;
   }
@@ -93,20 +93,20 @@
   let q = '';
   const FILTRES = { traiter: ['À traiter', (d) => d.statut === 'nouveau' || d.statut === 'relance'], devis: ['Devis envoyés', (d) => d.statut === 'devis'], fini: ['Terminées', (d) => d.statut === 'gagne' || d.statut === 'perdu'] };
 
-  function itemDemande(d, i) {
-    return `<a class="item ${d.lu ? '' : 'is-unread'}" href="#/demandes/${d.id}" style="--i:${i}">
+  function itemDemande(d, i, sel) {
+    return `<a class="item ${d.lu ? '' : 'is-unread'} ${sel === d.id ? 'is-selected' : ''}" href="#/demandes/${d.id}" style="--i:${i}">
       <span class="item__avatar p-${d.profil}">${initials(d.societe || d.nom)}</span>
       <span class="item__body"><span class="item__name">${esc(d.societe || d.nom)}</span><span class="item__route">${esc(d.depart)} ${I('arrow-r')} ${esc(d.arrivee)}<span class="item__date"> · ${fmtDate(d.date)}</span></span></span>
       <span class="item__side"><time>${timeAgo(d.recu)}</time><span class="pill s-${d.statut}">${S[d.statut]}</span></span>
     </a>`;
   }
-  function viewDemandes() {
+  function viewDemandes(sel) {
     const list = db.demandes.filter(FILTRES[filtre][1]).filter((d) => !q || `${d.nom} ${d.societe || ''} ${d.depart} ${d.arrivee}`.toLowerCase().includes(q)).sort((a, b) => b.recu - a.recu);
     return `<div class="toolbar">
         <div class="seg" role="toolbar" aria-label="Filtrer">${Object.entries(FILTRES).map(([k, [l, f]]) => `<button type="button" data-filter="${k}" aria-pressed="${filtre === k}">${l}<span>${db.demandes.filter(f).length}</span></button>`).join('')}</div>
         <label class="search">${I('compass')}<span class="sr-only">Rechercher</span><input class="input" type="search" placeholder="Rechercher…" value="${esc(q)}" data-search></label>
       </div>
-      <div class="list">${list.length ? list.map(itemDemande).join('') : `<div class="empty">${I('check-circle')}<p>Rien ici pour le moment.</p></div>`}</div>`;
+      <div class="list">${list.length ? list.map((d, i) => itemDemande(d, i, sel)).join('') : `<div class="empty">${I('check-circle')}<p>Rien ici pour le moment.</p></div>`}</div>`;
   }
 
   function feed(notes) {
@@ -148,9 +148,9 @@
   }
 
   /* ---------- Convoyeurs ---------- */
-  function viewConvoyeurs() {
+  function viewConvoyeurs(sel) {
     return `<div class="list">${[...db.convoyeurs].sort((a, b) => b.recu - a.recu).map((c, i) => `
-      <a class="item ${c.lu ? '' : 'is-unread'}" href="#/convoyeurs/${c.id}" style="--i:${i}">
+      <a class="item ${c.lu ? '' : 'is-unread'} ${sel === c.id ? 'is-selected' : ''}" href="#/convoyeurs/${c.id}" style="--i:${i}">
         <span class="item__avatar p-convoyeur">${initials(c.nom)}</span>
         <span class="item__body"><span class="item__name">${esc(c.nom)}</span><span class="item__route">${I('pin')} ${esc(c.ville)} · ${c.assurance && c.kbis ? 'Dossier complet' : 'Document manquant'}</span></span>
         <span class="item__side"><time>${timeAgo(c.recu)}</time><span class="pill s-${c.statut}">${S[c.statut]}</span></span>
@@ -289,6 +289,16 @@
   }
 
   /* ---------- Routage ---------- */
+  // Desktop : liste au centre + panneau de détail à droite (comme un logiciel).
+  // Mobile : la liste OU le détail, en plein écran.
+  let lastView = '';
+  const split = (view, head, list, detail, phead) => `
+    <div class="split ${detail ? 'has-detail' : ''} ${lastView === view ? 'no-anim' : ''}">
+      <section class="split__list"><div class="split__head">${head}</div>${list}</section>
+      <section class="split__detail" aria-live="polite">${detail ? `${phead}${detail}` : `<div class="split__empty">${I(view === 'convoyeurs' ? 'users' : 'mail')}<p>Sélectionnez ${view === 'convoyeurs' ? 'une candidature' : 'une demande'} pour l'afficher ici.</p></div>`}</section>
+    </div>`;
+  const panelHead = (back, tags, title, sub) => `<header class="panel-head"><div><div class="panel-head__tags">${tags}</div><h2>${title}</h2><p>${sub}</p></div><a class="panel-head__close" href="${back}" aria-label="Fermer le panneau">${I('x')}</a></header>`;
+
   function route() {
     const [, view = 'demandes', id] = (location.hash || '#/demandes').split('/');
     $$('[data-nav]').forEach((a) => a.classList.toggle('is-active', a.dataset.nav === view));
@@ -298,14 +308,22 @@
     let html;
     if (view === 'convoyeurs') {
       const c = id && db.convoyeurs.find((x) => x.id === id);
-      if (c) { if (!c.lu) { c.lu = true; save(); } heroHtml = `${heroBack('#/convoyeurs', 'Convoyeurs')}<div style="margin-top:14px">${heroTitle(esc(c.nom), 'Candidature convoyeur')}</div>`; html = viewConvoyeur(c); }
-      else { heroHtml = heroTitle('Convoyeurs', `${db.convoyeurs.length} candidatures`); html = viewConvoyeurs(); }
-    } else if (view === 'stats') { heroHtml = heroTitle('Statistiques', 'Ce mois-ci'); html = viewStats(); }
-    else {
+      if (c && !c.lu) { c.lu = true; save(); }
+      heroHtml = c ? `${heroBack('#/convoyeurs', 'Convoyeurs')}<div style="margin-top:14px">${heroTitle(esc(c.nom), 'Candidature convoyeur')}</div>` : heroTitle('Convoyeurs', `${db.convoyeurs.length} candidatures`);
+      html = split('convoyeurs', `<h2>Convoyeurs<span class="ghost">${db.convoyeurs.length} candidatures</span></h2>`, viewConvoyeurs(c && c.id),
+        c && viewConvoyeur(c), c && panelHead('#/convoyeurs', `<span class="pill s-${c.statut}">${S[c.statut]}</span>`, esc(c.nom), `Candidature reçue il y a ${timeAgo(c.recu).toLowerCase()}`));
+    } else if (view === 'stats') {
+      heroHtml = heroTitle('Statistiques', 'Ce mois-ci');
+      html = `<div class="page"><h2 class="page__title">Statistiques<span class="ghost">Ce mois-ci</span></h2>${viewStats()}</div>`;
+    } else {
       const d = id && db.demandes.find((x) => x.id === id);
-      if (d) { if (!d.lu) { d.lu = true; save(); } heroHtml = `${heroBack('#/demandes', 'Demandes')}<div style="margin-top:14px">${heroTitle(esc(d.societe || d.nom), `Reçue il y a ${timeAgo(d.recu).toLowerCase()}`)}</div>`; html = viewDemande(d); }
-      else html = viewDemandes();
+      if (d && !d.lu) { d.lu = true; save(); }
+      if (d) heroHtml = `${heroBack('#/demandes', 'Demandes')}<div style="margin-top:14px">${heroTitle(esc(d.societe || d.nom), `Reçue il y a ${timeAgo(d.recu).toLowerCase()}`)}</div>`;
+      const n = aTraiter().length;
+      html = split('demandes', `<h2>Bonjour Carla,<span class="ghost">${n ? `${n} demande${n > 1 ? 's' : ''} à traiter` : 'tout est à jour ✨'}</span></h2>`, viewDemandes(d && d.id),
+        d && viewDemande(d), d && panelHead('#/demandes', `<span class="pill p-${d.profil}">${P[d.profil].label}</span><span class="pill s-${d.statut}">${S[d.statut]}</span>`, esc(d.societe || d.nom), `${d.societe ? `${esc(d.nom)} · ` : ''}reçue il y a ${timeAgo(d.recu).toLowerCase()}`));
     }
+    lastView = view;
     hero.innerHTML = heroHtml;
     main.innerHTML = html;
     countUp(hero); countUp(main);
@@ -338,7 +356,7 @@
   document.addEventListener('input', (e) => {
     if (!e.target.matches('[data-search]')) return;
     q = e.target.value.trim().toLowerCase();
-    $('.list').outerHTML = `<div class="list">${(() => { const l = db.demandes.filter(FILTRES[filtre][1]).filter((d) => !q || `${d.nom} ${d.societe || ''} ${d.depart} ${d.arrivee}`.toLowerCase().includes(q)).sort((a, b) => b.recu - a.recu); return l.length ? l.map(itemDemande).join('') : `<div class="empty">${I('check-circle')}<p>Aucun résultat.</p></div>`; })()}</div>`;
+    $('.list').outerHTML = `<div class="list">${(() => { const l = db.demandes.filter(FILTRES[filtre][1]).filter((d) => !q || `${d.nom} ${d.societe || ''} ${d.depart} ${d.arrivee}`.toLowerCase().includes(q)).sort((a, b) => b.recu - a.recu); const selId = location.hash.split('/')[2] || ''; return l.length ? l.map((d, i) => itemDemande(d, i, selId)).join('') : `<div class="empty">${I('check-circle')}<p>Aucun résultat.</p></div>`; })()}</div>`;
   });
   document.addEventListener('submit', (e) => {
     const f = e.target.closest('[data-note]');
@@ -351,7 +369,11 @@
     if (item) { item.notes.push({ t: Date.now(), txt, type: 'note' }); save(); route(); }
   });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.hidden) closeModal(); });
-  window.addEventListener('hashchange', () => { route(); window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });
+  window.addEventListener('hashchange', () => {
+    route();
+    if (window.innerWidth < 1000) window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    else $('.split__detail')?.scrollTo(0, 0);
+  });
 
   /* ---------- Connexion (simulée) ---------- */
   function showLogin() { $('#app').hidden = true; $('#login').hidden = false; }
