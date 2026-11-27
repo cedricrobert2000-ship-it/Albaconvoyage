@@ -12,55 +12,57 @@
   <link rel="apple-touch-icon" href="assets/icon-192.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="AlbA Demandes">
+  <meta name="apple-mobile-web-app-title" content="AlbA">
   <link rel="preload" href="assets/fonts/mona-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/golos-text-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/tokens.css">
   <link rel="stylesheet" href="app.css">
 </head>
 <body>
-  <div class="demo-banner" role="note">Démo · données fictives · rien n'est envoyé <button type="button" data-action="reset">Réinitialiser</button></div>
 
-  <!-- Écran de connexion -->
+  <!-- Connexion -->
   <section class="login" id="login" hidden>
-    <div class="login__card">
-      <img src="assets/logo-alba-260.webp" alt="AlbA Convoyages" width="130" height="52">
-      <h1>Espace équipe</h1>
-      <p>Connectez-vous pour gérer les demandes de devis et les candidatures.</p>
-      <form id="login-form" novalidate>
+    <div class="shader-bg" data-shader-light="0.85,1.1" data-shader-level="0" data-shader-vignette="0.7"></div>
+    <div class="grain"></div>
+    <div class="login__inner">
+      <img class="login__logo" src="assets/logo-alba-blanc-260.webp" alt="AlbA Convoyages" width="130" height="52">
+      <h1 class="display">Espace équipe<span class="ghost">Vos demandes, partout.</span></h1>
+      <form class="login__card" id="login-form" novalidate>
         <label class="field"><span>E-mail</span><input class="input" type="email" name="email" value="carla@albaconvoyages.fr" autocomplete="email" required></label>
-        <button class="btn btn--block" type="submit">Recevoir mon lien de connexion<svg class="icon"><use href="assets/icons.svg#arrow-ur"/></svg></button>
-        <p class="login__note"><svg class="icon"><use href="assets/icons.svg#lock"/></svg>Connexion sécurisée par lien e-mail, sans mot de passe. Dans cette démo, le lien est simulé.</p>
+        <button class="btn btn--block" type="submit"><span>Recevoir mon lien de connexion</span><span class="btn__tile"><svg class="icon"><use href="assets/icons.svg#arrow-ur"/></svg></span></button>
+        <p class="login__note"><svg class="icon"><use href="assets/icons.svg#lock"/></svg>Lien de connexion sécurisé, sans mot de passe.</p>
       </form>
     </div>
   </section>
 
   <!-- Application -->
   <div class="app" id="app" hidden>
-    <aside class="sidebar" aria-label="Navigation">
-      <a class="sidebar__brand" href="#/demandes"><img src="assets/logo-alba-blanc-260.webp" alt="AlbA Convoyages" width="110" height="44"></a>
-      <nav class="tabs-nav">
-        <a href="#/demandes" data-nav="demandes"><svg class="icon"><use href="assets/icons.svg#mail"/></svg><span>Demandes</span><b class="badge" data-badge="demandes"></b></a>
-        <a href="#/convoyeurs" data-nav="convoyeurs"><svg class="icon"><use href="assets/icons.svg#users"/></svg><span>Convoyeurs</span><b class="badge" data-badge="convoyeurs"></b></a>
-        <a href="#/stats" data-nav="stats"><svg class="icon"><use href="assets/icons.svg#target"/></svg><span>Statistiques</span></a>
-        <a href="#/reglages" data-nav="reglages"><svg class="icon"><use href="assets/icons.svg#compass"/></svg><span>Réglages</span></a>
-      </nav>
-      <button class="sidebar__simulate" type="button" data-action="simulate"><svg class="icon"><use href="assets/icons.svg#zap"/></svg>Simuler une nouvelle demande</button>
-      <div class="sidebar__user"><img src="assets/carla-avatar.webp" alt="" width="36" height="36"><span><strong>Carla</strong><small>Coordination</small></span></div>
-    </aside>
-
-    <header class="appbar">
-      <img class="appbar__logo" src="assets/logo-alba-blanc-260.webp" alt="AlbA" width="80" height="32">
-      <h1 class="appbar__title" id="view-title">Demandes</h1>
-      <button class="appbar__btn" type="button" data-action="simulate" aria-label="Simuler une nouvelle demande"><svg class="icon"><use href="assets/icons.svg#zap"/></svg></button>
+    <header class="top" id="top">
+      <div class="shader-bg" data-shader-light="0.9,1.15" data-shader-level="-0.02" data-shader-vignette="0.6"></div>
+      <div class="grain"></div>
+      <div class="top__inner">
+        <div class="top__bar">
+          <img class="top__logo" src="assets/logo-alba-blanc-260.webp" alt="AlbA Convoyages" width="88" height="35">
+          <button class="avatar" type="button" data-action="profile" aria-label="Profil et réglages"><img src="assets/carla-avatar.webp" alt="" width="40" height="40"></button>
+        </div>
+        <div class="top__hero" id="top-hero"></div>
+      </div>
     </header>
 
-    <main class="main" id="view" tabindex="-1"></main>
+    <main class="sheet" id="view" tabindex="-1"></main>
+
+    <nav class="dock" aria-label="Navigation">
+      <a href="#/demandes" data-nav="demandes"><svg class="icon"><use href="assets/icons.svg#mail"/></svg><span>Demandes</span><b class="dot-badge" data-badge="demandes"></b></a>
+      <a href="#/convoyeurs" data-nav="convoyeurs"><svg class="icon"><use href="assets/icons.svg#users"/></svg><span>Convoyeurs</span><b class="dot-badge" data-badge="convoyeurs"></b></a>
+      <a href="#/stats" data-nav="stats"><svg class="icon"><use href="assets/icons.svg#target"/></svg><span>Stats</span></a>
+    </nav>
   </div>
 
-  <div class="toast-zone" aria-live="polite"></div>
-  <div class="modal" id="modal" hidden></div>
+  <div class="demo-pill" role="note"><span>Démo · données fictives</span><button type="button" data-action="simulate"><svg class="icon"><use href="assets/icons.svg#zap"/></svg>Nouvelle demande</button></div>
+  <div class="toasts" aria-live="polite"></div>
+  <div class="sheet-modal" id="modal" hidden></div>
 
+  <script src="assets/hero-shader.js" defer></script>
   <script src="app.js" defer></script>
 </body>
 </html>
