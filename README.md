@@ -109,3 +109,7 @@ Scores Lighthouse mesurés (mobile / desktop) : **Performance 92–100, Accessib
 - Mobile : menu plein écran, barre d'action fixe (Appeler / Devis), cibles tactiles de 44 px minimum, carrousels en scroll-snap.
 - Vidéos YouTube chargées uniquement au clic, en mode sans cookie (`youtube-nocookie`).
 - SEO : balises meta et Open Graph, données structurées `LocalBusiness` et `FAQPage`.
+
+## Démo de l'app équipe (`app-demo/`)
+
+Maquette interactive de l'application de gestion des demandes (PWA installable sur téléphone), **avec des données fictives enregistrées dans le navigateur** : rien n'est envoyé. Dossier autonome, sans build : il peut être déposé tel quel sur Netlify (glisser-déposer) ou consulté via GitHub Pages à `/app-demo/`. Non indexé (noindex + robots.txt).

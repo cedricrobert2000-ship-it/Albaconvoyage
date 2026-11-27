@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /design-system.html
+Disallow: /app-demo/
 
 Sitemap: https://albaconvoyages.fr/sitemap.xml

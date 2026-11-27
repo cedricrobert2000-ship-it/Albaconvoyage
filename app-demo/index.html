@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>AlbA Demandes — démo</title>
+  <meta name="description" content="Démonstration de l'application de gestion des demandes AlbA Convoyages (données fictives).">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0e285d">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="AlbA Demandes">
+  <link rel="preload" href="assets/fonts/mona-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/golos-text-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <div class="demo-banner" role="note">Démo · données fictives · rien n'est envoyé <button type="button" data-action="reset">Réinitialiser</button></div>
+
+  <!-- Écran de connexion -->
+  <section class="login" id="login" hidden>
+    <div class="login__card">
+      <img src="assets/logo-alba-260.webp" alt="AlbA Convoyages" width="130" height="52">
+      <h1>Espace équipe</h1>
+      <p>Connectez-vous pour gérer les demandes de devis et les candidatures.</p>
+      <form id="login-form" novalidate>
+        <label class="field"><span>E-mail</span><input class="input" type="email" name="email" value="carla@albaconvoyages.fr" autocomplete="email" required></label>
+        <button class="btn btn--block" type="submit">Recevoir mon lien de connexion<svg class="icon"><use href="assets/icons.svg#arrow-ur"/></svg></button>
+        <p class="login__note"><svg class="icon"><use href="assets/icons.svg#lock"/></svg>Connexion sécurisée par lien e-mail, sans mot de passe. Dans cette démo, le lien est simulé.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Application -->
+  <div class="app" id="app" hidden>
+    <aside class="sidebar" aria-label="Navigation">
+      <a class="sidebar__brand" href="#/demandes"><img src="assets/logo-alba-blanc-260.webp" alt="AlbA Convoyages" width="110" height="44"></a>
+      <nav class="tabs-nav">
+        <a href="#/demandes" data-nav="demandes"><svg class="icon"><use href="assets/icons.svg#mail"/></svg><span>Demandes</span><b class="badge" data-badge="demandes"></b></a>
+        <a href="#/convoyeurs" data-nav="convoyeurs"><svg class="icon"><use href="assets/icons.svg#users"/></svg><span>Convoyeurs</span><b class="badge" data-badge="convoyeurs"></b></a>
+        <a href="#/stats" data-nav="stats"><svg class="icon"><use href="assets/icons.svg#target"/></svg><span>Statistiques</span></a>
+        <a href="#/reglages" data-nav="reglages"><svg class="icon"><use href="assets/icons.svg#compass"/></svg><span>Réglages</span></a>
+      </nav>
+      <button class="sidebar__simulate" type="button" data-action="simulate"><svg class="icon"><use href="assets/icons.svg#zap"/></svg>Simuler une nouvelle demande</button>
+      <div class="sidebar__user"><img src="assets/carla-avatar.webp" alt="" width="36" height="36"><span><strong>Carla</strong><small>Coordination</small></span></div>
+    </aside>
+
+    <header class="appbar">
+      <img class="appbar__logo" src="assets/logo-alba-blanc-260.webp" alt="AlbA" width="80" height="32">
+      <h1 class="appbar__title" id="view-title">Demandes</h1>
+      <button class="appbar__btn" type="button" data-action="simulate" aria-label="Simuler une nouvelle demande"><svg class="icon"><use href="assets/icons.svg#zap"/></svg></button>
+    </header>
+
+    <main class="main" id="view" tabindex="-1"></main>
+  </div>
+
+  <div class="toast-zone" aria-live="polite"></div>
+  <div class="modal" id="modal" hidden></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

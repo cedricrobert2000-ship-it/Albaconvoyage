@@ -127,7 +127,7 @@ def write_seo_files(urls: list) -> None:
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{items}</urlset>\n',
         encoding="utf-8")
     (ROOT / "robots.txt").write_text(
-        f"User-agent: *\nAllow: /\nDisallow: /design-system.html\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
+        f"User-agent: *\nAllow: /\nDisallow: /design-system.html\nDisallow: /app-demo/\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
 
 
 def asset_version() -> str:
