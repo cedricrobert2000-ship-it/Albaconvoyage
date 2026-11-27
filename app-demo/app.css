@@ -212,7 +212,19 @@ ul { list-style: none; padding: 0; }
 .sheet-modal { position: fixed; inset: 0; z-index: 100; display: grid; align-items: end; background: rgba(4, 12, 30, .5); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); animation: fade .25s ease both; }
 .sheet-modal__panel { width: 100%; max-height: 92vh; overflow-y: auto; display: grid; gap: 16px; padding: 10px 20px calc(22px + env(safe-area-inset-bottom)); border-radius: 28px 28px 0 0; background: var(--white); animation: up .45s var(--ease-out) both; }
 .sheet-modal__grip { justify-self: center; width: 40px; height: 5px; border-radius: 3px; background: var(--ice-300); margin-bottom: 4px; }
-@media (min-width: 700px) { .sheet-modal { place-items: center; } .sheet-modal__panel { width: min(600px, 92vw); border-radius: 28px; padding: 24px; } .sheet-modal__grip { display: none; } }
+/* Desktop : panneau latéral qui glisse depuis la droite (jamais de pop-up centrée) */
+@media (min-width: 1000px) {
+  .sheet-modal { align-items: stretch; justify-items: end; background: rgba(4, 12, 30, .28); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .sheet-modal__panel { width: min(500px, 42vw); max-height: none; height: 100vh; align-content: start; padding: 28px 28px 32px; border-radius: 28px 0 0 28px; box-shadow: var(--shadow-lg); animation: slide-in .5s var(--ease-out) both; }
+  .sheet-modal__grip { display: none; }
+  .sheet-modal.is-closing .sheet-modal__panel { animation: slide-out .3s ease both; }
+}
+.sheet-modal.is-closing { animation: fade-out .3s ease both; }
+.sheet-modal.is-closing .sheet-modal__panel { animation-name: down; animation-duration: .3s; }
+@keyframes slide-in { from { transform: translateX(100%); } }
+@keyframes slide-out { to { transform: translateX(100%); } }
+@keyframes down { to { transform: translateY(100%); } }
+@keyframes fade-out { to { background: transparent; } }
 .sheet-modal__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .sheet-modal__head h2 { font-size: 26px; }
 .close { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--ice-100); }
@@ -331,3 +343,14 @@ ul { list-style: none; padding: 0; }
   .split__detail .detail { grid-template-columns: 1fr; }
 }
 @media (min-width: 1000px) { .split__list .item__date { display: none; } }
+
+/* Barre latérale desktop : sobre, bleu nuit, compteurs (comme la 1re version) */
+@media (min-width: 1000px) {
+  .side { background: var(--navy-900); }
+  .side__nav .count-badge { margin-left: auto; min-width: 22px; height: 22px; padding: 0 7px; border-radius: 11px; background: var(--danger); color: var(--white); font-size: 12px; font-weight: 600; line-height: 22px; text-align: center; }
+  .side__nav .count-badge:empty { display: none; }
+  .side__nav a.is-active .count-badge { background: var(--electric-500); }
+  .side__nav button { display: flex; align-items: center; gap: 12px; width: 100%; height: 46px; padding: 0 14px; border-radius: 14px; font-size: 14px; font-weight: 500; color: rgba(255,255,255,.75); text-align: left; transition: background .3s var(--ease-out), color .2s; }
+  .side__nav button:hover { background: rgba(255,255,255,.08); color: var(--white); }
+}
+@media (min-width: 1000px) { .toasts { top: auto; bottom: 20px; left: 284px; right: auto; width: 360px; } }

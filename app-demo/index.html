@@ -38,16 +38,15 @@
   <!-- Application -->
   <div class="app" id="app" hidden>
     <aside class="side" aria-label="Navigation">
-      <div class="shader-bg" data-shader-light="0.2,1.1" data-shader-level="-0.05" data-shader-flat="0.4" data-shader-vignette="0.8"></div>
-      <div class="grain"></div>
       <img class="side__logo" src="assets/logo-alba-blanc-260.webp" alt="AlbA Convoyages" width="110" height="44">
       <nav class="side__nav">
-        <a href="#/demandes" data-nav="demandes"><svg class="icon"><use href="assets/icons.svg#mail"/></svg><span>Demandes</span><b class="dot-badge" data-badge="demandes"></b></a>
-        <a href="#/convoyeurs" data-nav="convoyeurs"><svg class="icon"><use href="assets/icons.svg#users"/></svg><span>Convoyeurs</span><b class="dot-badge" data-badge="convoyeurs"></b></a>
+        <a href="#/demandes" data-nav="demandes"><svg class="icon"><use href="assets/icons.svg#mail"/></svg><span>Demandes</span><b class="count-badge" data-count-badge="demandes"></b></a>
+        <a href="#/convoyeurs" data-nav="convoyeurs"><svg class="icon"><use href="assets/icons.svg#users"/></svg><span>Convoyeurs</span><b class="count-badge" data-count-badge="convoyeurs"></b></a>
         <a href="#/stats" data-nav="stats"><svg class="icon"><use href="assets/icons.svg#target"/></svg><span>Statistiques</span></a>
+        <button type="button" data-action="profile"><svg class="icon"><use href="assets/icons.svg#compass"/></svg><span>Réglages</span></button>
       </nav>
       <button class="side__new" type="button" data-action="simulate"><svg class="icon"><use href="assets/icons.svg#zap"/></svg>Simuler une demande</button>
-      <button class="side__user" type="button" data-action="profile"><img src="assets/carla-avatar.webp" alt="" width="38" height="38"><span><strong>Carla</strong><small>Réglages</small></span></button>
+      <button class="side__user" type="button" data-action="profile"><img src="assets/carla-avatar.webp" alt="" width="38" height="38"><span><strong>Carla</strong><small>Coordination</small></span></button>
     </aside>
     <header class="top" id="top">
       <div class="shader-bg" data-shader-light="0.9,1.15" data-shader-level="-0.02" data-shader-vignette="0.6"></div>

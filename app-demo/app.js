@@ -59,6 +59,8 @@
   function badges() {
     $$('[data-badge="demandes"]').forEach((b) => { b.textContent = db.demandes.some((d) => !d.lu) ? ' ' : ''; });
     $$('[data-badge="convoyeurs"]').forEach((b) => { b.textContent = db.convoyeurs.some((d) => !d.lu) ? ' ' : ''; });
+    $$('[data-count-badge="demandes"]').forEach((b) => { const n = db.demandes.filter((d) => !d.lu).length; b.textContent = n || ''; });
+    $$('[data-count-badge="convoyeurs"]').forEach((b) => { const n = db.convoyeurs.filter((d) => !d.lu).length; b.textContent = n || ''; });
     const n = db.demandes.filter((d) => !d.lu).length;
     document.title = `${n ? `(${n}) ` : ''}AlbA Demandes`;
   }
@@ -200,9 +202,15 @@
 
   /* ---------- Feuilles : devis, profil, e-mail ---------- */
   const modal = $('#modal');
-  const closeModal = () => { modal.hidden = true; modal.innerHTML = ''; };
+  // Panneau adaptatif : glisse depuis la droite (desktop) ou depuis le bas (mobile)
+  const closeModal = () => {
+    if (modal.hidden || modal.classList.contains('is-closing')) return;
+    modal.classList.add('is-closing');
+    setTimeout(() => { modal.hidden = true; modal.innerHTML = ''; modal.classList.remove('is-closing'); }, reduce ? 0 : 280);
+  };
   const openModal = (html, onReady) => {
-    modal.innerHTML = `<div class="sheet-modal__panel" role="dialog" aria-modal="true">${'<span class="sheet-modal__grip"></span>'}${html}</div>`;
+    modal.classList.remove('is-closing');
+    modal.innerHTML = `<div class="sheet-modal__panel" role="dialog" aria-modal="true"><span class="sheet-modal__grip"></span>${html}</div>`;
     modal.hidden = false;
     onReady?.($('.sheet-modal__panel', modal));
   };
