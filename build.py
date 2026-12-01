@@ -82,7 +82,22 @@ def client_logos() -> str:
     return f'<div class="client-logos"><p class="client-logos__title">Ils nous confient leurs véhicules</p><ul>{items}</ul></div>'
 
 
+ROUTES = [
+    "M0 80 C 40 80, 60 30, 100 40 S 160 85, 200 20",
+    "M0 30 C 50 30, 70 85, 120 70 S 170 20, 200 45",
+    "M0 60 C 30 20, 80 20, 100 55 S 170 90, 200 60",
+]
+
+
+def art(name: str) -> str:
+    """Bloc graphique qui remplace les photos : pictogramme sur fond dégradé + trajet GPS en pointillés."""
+    route = ROUTES[sum(map(ord, name)) % len(ROUTES)]
+    return (f'<span class="art" aria-hidden="true"><svg class="art__route" viewBox="0 0 200 100" preserveAspectRatio="none">'
+            f'<path d="{route}"/></svg><span class="art__pict">{icon(name)}</span></span>')
+
+
 def expand(html: str) -> str:
+    html = re.sub(r"\{\{art:([\w-]+)\}\}", lambda m: art(m.group(1)), html)
     html = re.sub(r"\{\{quickquote(?::(\w+))?\}\}", lambda m: quick_quote(m.group(1) or "entreprise"), html)
     html = html.replace("{{arrow}}", ARROW).replace("{{stars}}", STARS)
     return re.sub(r"\{\{icon:([\w-]+)\}\}", lambda m: icon(m.group(1)), html)
@@ -179,6 +194,11 @@ def build() -> None:
         if meta.get("hide_recruit"):
             out = re.sub(r"<!--recrutement-->.*?<!--/recrutement-->", "", out, flags=re.S)
         out = out.replace("<!--recrutement-->", "").replace("<!--/recrutement-->", "")
+        # Accueil : le devis se remplit dans la page, les CTA pointent vers le formulaire du hero
+        if meta.get("in_page_quote"):
+            out = out.replace('header-cta" href="devis.html"', 'header-cta" href="#devis"')
+            out = out.replace('mobile-bar__quote" href="devis.html"', 'mobile-bar__quote" href="#devis"')
+            out = out.replace('<a class="btn" href="devis.html">Demander un devis gratuit', '<a class="btn" href="#devis">Demander un devis gratuit')
         out = out.replace("{{clientlogos}}", client_logos())
         out = expand(out)
         (ROOT / page.name).write_text(bust(responsive_images(out), version), encoding="utf-8")

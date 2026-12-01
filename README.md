@@ -113,3 +113,9 @@ Scores Lighthouse mesurés (mobile / desktop) : **Performance 92–100, Accessib
 ## Démo de l'app équipe (`app-demo/`)
 
 Maquette interactive de l'application de gestion des demandes (PWA installable sur téléphone), **avec des données fictives enregistrées dans le navigateur** : rien n'est envoyé. Dossier autonome, sans build : il peut être déposé tel quel sur Netlify (glisser-déposer) ou consulté via GitHub Pages à `/app-demo/`. Non indexé (noindex + robots.txt).
+
+## Refonte épurée (décembre 2026)
+
+- **Accueil** : le devis se remplit directement dans le hero (`#devis`), en 2 étapes : trajet (Professionnel / Particulier, villes, véhicule, date) puis coordonnées. Les CTA de l'accueil (header, barre mobile, footer) pointent vers ce formulaire (`"in_page_quote": true` dans les métadonnées).
+- **Estimation du trajet** : la distance (vol d'oiseau × 1,25) s'affiche dès que les deux villes sont choisies ; elle est envoyée avec la demande (`distance_km`) et dans l'événement `generate_lead`.
+- **Sans photo ni vidéo** : `{{art:icone}}` produit un bloc graphique (pictogramme + tracé GPS en pointillés) à la place des images ; l'équipe est représentée par ses initiales.

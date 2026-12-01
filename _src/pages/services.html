@@ -36,7 +36,7 @@
           <div class="slider__track" data-reveal>
             <article class="service-card">
               <div class="service-card__media">
-                <img src="assets/img/blog-convoyage-urgent.webp" alt="" width="1400" height="934" loading="lazy">
+                {{art:zap}}
                 <span class="service-card__tag">Ponctuel ou récurrent</span>
               </div>
               <div class="service-card__body">
@@ -48,7 +48,7 @@
             </article>
             <article class="service-card">
               <div class="service-card__media">
-                <img src="assets/img/flotte.webp" alt="" width="1400" height="934" loading="lazy">
+                {{art:layers}}
                 <span class="service-card__tag">Entreprises</span>
               </div>
               <div class="service-card__body">
@@ -60,7 +60,7 @@
             </article>
             <article class="service-card">
               <div class="service-card__media">
-                <img src="assets/img/remise-cles.webp" alt="" width="1400" height="934" loading="lazy">
+                {{art:key}}
                 <span class="service-card__tag">Particuliers &amp; pros</span>
               </div>
               <div class="service-card__body">
@@ -72,7 +72,7 @@
             </article>
             <article class="service-card">
               <div class="service-card__media">
-                <img src="assets/img/concession.webp" alt="" width="1400" height="934" loading="lazy">
+                {{art:car}}
                 <span class="service-card__tag">Concessions</span>
               </div>
               <div class="service-card__body">
@@ -111,8 +111,7 @@
             <span class="card__icon">{{icon:clock}}</span>
             <div><h3 class="card__title">Disponibilité</h3><p class="card__text mt-2">Du lundi au samedi de 8h30 à 19h, par téléphone, e-mail ou WhatsApp.</p></div>
           </article>
-          <article class="card feature-card feature-card--image" data-reveal style="--d:1">
-            <img src="assets/img/equipe-carla-fabrice.webp" alt="" width="1024" height="1024" loading="lazy">
+          <article class="card feature-card" data-reveal style="--d:1">
             <span class="card__icon">{{icon:heart}}</span>
             <div><h3 class="card__title">Proximité</h3><p class="card__text mt-2">Carla et Fabrice connaissent chaque convoyeur et suivent personnellement chaque mission.</p></div>
           </article>
@@ -129,10 +128,10 @@
       <div class="container">
         <div class="audience" data-audience>
           <div class="audience__visual" data-reveal="scale">
-            <img class="is-active" src="assets/img/flotte.webp" alt="" width="1400" height="934" loading="lazy">
-            <img src="assets/img/concession.webp" alt="" width="1400" height="934" loading="lazy">
-            <img src="assets/img/remise-cles.webp" alt="" width="1400" height="934" loading="lazy">
-            <img src="assets/img/blog-convoyage-urgent.webp" alt="" width="1400" height="934" loading="lazy">
+            {{art:layers}}
+            {{art:car}}
+            {{art:key}}
+            {{art:zap}}
             <p class="audience__caption" data-audience-caption aria-live="polite"></p>
           </div>
           <div>
@@ -162,7 +161,7 @@
 
         <div class="process__steps">
           <article class="step" id="flotte" data-reveal>
-            <div class="step__media"><img src="assets/img/flotte.webp" alt="Parc automobile de véhicules de société" width="1400" height="934" loading="lazy"></div>
+            <div class="step__media">{{art:layers}}</div>
             <div class="step__body card--bordered">
               <span class="step__num">Gestionnaires de flotte &amp; parc auto</span>
               <h3 class="title-lg">Vos mouvements de véhicules pris en charge sous 24 à 72 h</h3>
@@ -176,7 +175,7 @@
             </div>
           </article>
           <article class="step" id="concessions" data-reveal>
-            <div class="step__media"><img src="assets/img/concession.webp" alt="Conseiller et cliente dans une concession automobile" width="1400" height="934" loading="lazy"></div>
+            <div class="step__media">{{art:car}}</div>
             <div class="step__body card--bordered">
               <span class="step__num">Concessions &amp; distributeurs automobiles</span>
               <h3 class="title-lg">Nous nous intégrons à votre processus de vente</h3>
@@ -191,7 +190,7 @@
             </div>
           </article>
           <article class="step" id="loueurs" data-reveal>
-            <div class="step__media"><img src="assets/img/remise-cles.webp" alt="Signature de l'état des lieux et remise des clés" width="1400" height="934" loading="lazy"></div>
+            <div class="step__media">{{art:key}}</div>
             <div class="step__body card--bordered">
               <span class="step__num">Loueurs &amp; assureurs</span>
               <h3 class="title-lg">Intervention en urgence, y compris le week-end</h3>

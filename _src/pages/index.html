@@ -1,220 +1,274 @@
-<!--meta {"title": "Convoyage de véhicules France & Europe | AlbA Convoyages", "description": "Convoyage de véhicules légers en France et en Europe dès 98 € HT, assurance tous risques incluse. Devis en 30 min, prise en charge sous 24-72 h.", "nav": "accueil"} -->
-    <!-- ============ HERO ============ -->
-    <section class="hero" aria-labelledby="hero-title">
+<!--meta {"title": "Convoyage de véhicules France & Europe | AlbA Convoyages", "description": "Convoyage de véhicules légers en France et en Europe dès 98 € HT, assurance tous risques incluse. Devis en 30 min, prise en charge sous 24-72 h.", "nav": "accueil", "cta_href": "#devis", "in_page_quote": true} -->
+    <!-- ============ HERO + DEVIS ============ -->
+    <section class="hero hero--home" aria-labelledby="hero-title">
       <div class="hero__bg" aria-hidden="true"></div>
       <div class="hero__grain" aria-hidden="true"></div>
-      <div class="container">
-        <p class="hero__badge" data-reveal="fade"><span class="eyebrow eyebrow--pill on-dark">Disponible 6j/7 · 8h30 – 19h · 100 % de clients satisfaits</span></p>
-        <div class="hero__top">
-          <h1 id="hero-title" class="display display-xl hero__title" data-split><span class="ghost">La logistique automobile,</span> 100&nbsp;% humaine</h1>
-          <button class="video-card" type="button" data-video="pEKkZTv1v3Y" data-video-title="Fabrice, co-fondateur d'AlbA Convoyages" data-reveal="scale" style="--d:5">
-            <img src="assets/img/fabrice-video.webp" alt="Fabrice, co-fondateur d'AlbA Convoyages, en interview" width="360" height="640">
-            <span class="video-card__play"><span>{{icon:play}}</span><span>Rencontrez Fabrice<small>Co-fondateur · 1 min</small></span></span>
-          </button>
+      <div class="container hero-home">
+        <div class="hero-home__intro">
+          <p class="hero__badge" data-reveal="fade"><span class="eyebrow eyebrow--pill on-dark">Convoyage automobile · France &amp; Europe</span></p>
+          <h1 id="hero-title" class="display display-xl hero__title" data-split>Vos véhicules en mouvement, <span class="ghost">en toute simplicité</span></h1>
+          <p class="hero__text" data-reveal style="--d:2">Une équipe réactive, un interlocuteur dédié et un suivi GPS de la prise en charge à la livraison. Dès 98&nbsp;€&nbsp;HT, assurance tous risques incluse.</p>
+          <ul class="hero-perks" data-reveal style="--d:3" aria-label="Nos engagements">
+            <li>{{icon:zap}}Devis en 30 min</li>
+            <li>{{icon:clock}}Prise en charge 24–72 h</li>
+            <li>{{icon:gps}}Suivi GPS</li>
+            <li>{{icon:shield}}Assurance tous risques</li>
+            <li>{{icon:user-check}}Interlocuteur dédié</li>
+          </ul>
+          <a class="hero-rating" href="#avis" data-reveal style="--d:4">
+            <span class="hero-rating__g">{{icon:google}}</span>
+            <span>{{stars}}<small>5/5 · avis Google vérifiés · +2 500 véhicules livrés en 2025</small></span>
+          </a>
         </div>
 
-        <div class="hero__bottom">
-          <div data-reveal style="--d:3">
-            <p class="hero__text">Confiez vos convoyages à une équipe réactive qui connaît personnellement ses convoyeurs. De la planification à la livraison, un interlocuteur dédié et des délais respectés.</p>
-            <div class="btn-row">
-              <a class="btn btn--outline btn--simple" href="#prestations">Découvrir nos prestations</a>
-              <a class="hero__phone" href="tel:+33789621761">{{icon:phone}}07 89 62 17 61</a>
-            </div>
-            <ul class="hero__checks">
-              <li>{{icon:check}}Devis en 30 minutes</li>
-              <li>{{icon:check}}Intervention sous 24 à 72 h</li>
-              <li>{{icon:check}}Suivi GPS de vos véhicules</li>
-            </ul>
+        <!-- Demande de devis, directement dans le hero -->
+        <div class="quote-card" id="devis" data-reveal="scale" style="--d:3">
+          <div class="quote-card__head">
+            <p class="quote-card__title" id="qc-title">Votre demande de devis</p>
+            <span class="quote-card__badge"><i aria-hidden="true"></i>Réponse en 30 min</span>
           </div>
-          {{quickquote}}
+          <form data-form data-subject="Demande de devis convoyage — accueil" novalidate aria-labelledby="qc-title">
+            <ol class="form-steps" aria-label="Progression">
+              <li class="form-steps__item is-active">1. Le trajet</li>
+              <li class="form-steps__item">2. Vos coordonnées</li>
+            </ol>
+            <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true">
+
+            <fieldset class="form-step is-active">
+              <legend class="sr-only">Le trajet</legend>
+              <div class="field">
+                <div class="segmented segmented--light segmented--icons" role="radiogroup" aria-label="Vous êtes">
+                  <label><input type="radio" name="profil" value="Professionnel" data-label="Vous êtes" checked required><span>{{icon:layers}}Professionnel</span></label>
+                  <label><input type="radio" name="profil" value="Particulier" data-label="Vous êtes"><span>{{icon:user-check}}Particulier</span></label>
+                </div>
+              </div>
+              <div class="route-box" data-route>
+                <div class="field"><label class="sr-only" for="h-depart">Lieu de départ</label><input class="input" id="h-depart" name="depart" data-label="Départ" required data-autocomplete="commune" placeholder="Ville de départ"></div>
+                <div class="field"><label class="sr-only" for="h-arrivee">Lieu de livraison</label><input class="input" id="h-arrivee" name="arrivee" data-label="Livraison" required data-autocomplete="commune" placeholder="Ville de livraison"></div>
+                <p class="route-box__error">Indiquez le lieu de départ et le lieu de livraison.</p>
+              </div>
+              <p class="route-estimate" data-route-estimate hidden>{{icon:route}}<span></span></p>
+              <div class="form-row form-row--2">
+                <div class="field"><label for="h-vehicule">Type de véhicule</label>
+                  <select class="select" id="h-vehicule" name="vehicule" data-label="Type de véhicule" required>
+                    <option value="">Choisir…</option><option>Citadine</option><option>Berline</option><option>SUV / 4x4</option><option>Monospace</option><option>Utilitaire léger (≤ 3,5 t)</option>
+                  </select><p class="field__error">Choisissez un type.</p></div>
+                <div class="field"><label for="h-date">Date souhaitée</label><input class="input" type="date" id="h-date" name="date" data-label="Date souhaitée" required data-min-today data-format="date"><p class="field__error">Choisissez une date.</p></div>
+              </div>
+              <button class="btn btn--block" type="button" data-next-step>Continuer{{arrow}}</button>
+            </fieldset>
+
+            <fieldset class="form-step">
+              <legend class="sr-only">Vos coordonnées</legend>
+              <div class="route-recap"><span data-route-recap>Votre trajet</span><button type="button" data-prev-step>Modifier</button></div>
+              <div class="field" data-show-if="Professionnel"><label for="h-societe">Société</label><input class="input" id="h-societe" name="societe" data-label="Société" required data-autocomplete="entreprise" placeholder="Nom de votre société"><input type="hidden" name="siret" data-label="SIRET"><p class="field__error">Indiquez le nom de votre société.</p></div>
+              <div class="field"><label for="h-nom">Nom et prénom</label><input class="input" id="h-nom" name="nom" data-label="Nom et prénom" required data-format="nom" autocomplete="name"><p class="field__error">Indiquez votre nom et prénom.</p></div>
+              <div class="form-row form-row--2">
+                <div class="field"><label for="h-tel">Téléphone</label><input class="input" type="tel" id="h-tel" name="telephone" data-label="Téléphone" required autocomplete="tel" inputmode="tel" placeholder="06 12 34 56 78"><p class="field__error">Numéro de téléphone invalide.</p></div>
+                <div class="field"><label for="h-email">E-mail</label><input class="input" type="email" id="h-email" name="email" data-label="E-mail" required autocomplete="email"><p class="field__error">Adresse e-mail invalide.</p></div>
+              </div>
+              <div class="checkbox-field field">
+                <label class="checkbox"><input type="checkbox" name="rgpd" value="Accepté" data-label="Consentement RGPD" required><span>J'accepte que mes données soient utilisées pour traiter ma demande (<a href="mentions-legales.html#confidentialite">confidentialité</a>).</span></label>
+                <p class="field__error">Merci d'accepter pour envoyer la demande.</p>
+              </div>
+              <div class="form-nav"><button class="form-back" type="button" data-prev-step>{{icon:arrow-l}}Retour</button><button class="btn" type="submit">Recevoir mon devis{{arrow}}</button></div>
+            </fieldset>
+          </form>
+          <p class="quote-card__note">{{icon:lock}}Gratuit et sans engagement · réponse sous 30 min, lun.–sam. 8h30–19h</p>
+
+          <div class="form-success" role="status">
+            <span class="form-success__icon">{{icon:check}}</span>
+            <h2 class="title-lg">Merci, demande reçue&nbsp;!</h2>
+            <p class="muted">Carla ou Fabrice vous envoie votre devis sous 30 minutes (lun.–sam., 8h30–19h). Urgent&nbsp;? <a href="tel:+33789621761" style="text-decoration:underline">07 89 62 17 61</a></p>
+          </div>
         </div>
       </div>
 
       <div class="hero__trust">
-        <div class="marquee" aria-label="Nos engagements">
-          <ul class="marquee__track">
-            <li class="trust-item"><strong>+2 500</strong> véhicules livrés en 2025</li>
-            <li class="trust-item">{{icon:euro}}À partir de 98 € HT</li>
-            <li class="trust-item"><strong>5/5</strong> sur Google</li>
-            <li class="trust-item">{{icon:shield}}Assurance tous risques incluse</li>
-            <li class="trust-item"><strong>30 min</strong> pour recevoir votre devis</li>
-            <li class="trust-item">{{icon:globe}}France &amp; Europe</li>
-            <li class="trust-item"><strong>24-72 h</strong> délai de prise en charge</li>
-            <li class="trust-item">{{icon:card}}Plaque W garage</li>
+        <div class="container">
+          <ul class="hero-figures">
+            <li><strong>30 min</strong><span>pour votre devis</span></li>
+            <li><strong>24–72 h</strong><span>prise en charge</span></li>
+            <li><strong>6 j/7</strong><span>équipe disponible</span></li>
+            <li><strong>GPS</strong><span>suivi du trajet</span></li>
+            <li><strong>France &amp; Europe</strong><span>zone d'intervention</span></li>
           </ul>
         </div>
       </div>
     </section>
 
-    <!-- ============ TÉMOIGNAGE À LA UNE ============ -->
-    <section class="section section--soft section--tight" aria-label="Témoignage client">
+    <!-- ============ AVANTAGES ============ -->
+    <section class="section section--soft" id="avantages" aria-labelledby="perks-title">
       <div class="container">
-        <figure class="spotlight" data-reveal>
-          <div class="spotlight__badge">{{icon:google}}<span>{{stars}}<small>5/5 · avis vérifiés</small></span></div>
-          <blockquote class="spotlight__quote">« En tant que cheffe de parc automobile, je fais exclusivement appel à AlbA Convoyages. C'est un véritable plaisir de travailler avec une équipe aussi fiable. »</blockquote>
-          <figcaption class="spotlight__author"><span class="review__avatar">M</span><span><strong>MILKA</strong><small>Cheffe de parc automobile</small></span><a class="link-arrow" href="#avis">Lire tous les avis{{icon:arrow-ur}}</a></figcaption>
-        </figure>
+        <div class="section-head section-head--split">
+          <div>
+            <p class="eyebrow" data-reveal>Pourquoi AlbA</p>
+            <h2 id="perks-title" class="display display-lg mt-4" data-split>Cinq engagements, <span class="ghost">à chaque mission</span></h2>
+          </div>
+          <p class="lead" data-reveal>Véhicules légers et utilitaires jusqu'à 3,5 t, partout en France et en Europe, avec la même exigence du devis à la remise des clés.</p>
+        </div>
+
+        <div class="bento">
+          <article class="bento__card bento__card--gps" data-reveal>
+            <div class="bento__text">
+              <span class="pict">{{icon:gps}}</span>
+              <h3 class="title-md">Suivi GPS en temps réel</h3>
+              <p class="card__text">Vous savez où se trouve votre véhicule à chaque instant, de la prise en charge à la livraison.</p>
+            </div>
+            <svg class="mini-route" viewBox="0 0 360 150" aria-hidden="true">
+              <defs><pattern id="g1" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0v18" fill="none" stroke="currentColor" stroke-opacity=".08"/></pattern></defs>
+              <rect width="360" height="150" fill="url(#g1)"/>
+              <path class="mini-route__base" d="M24 118 C 80 118, 90 40, 150 52 S 230 120, 280 84 S 330 30, 336 30"/>
+              <path class="mini-route__line" pathLength="100" d="M24 118 C 80 118, 90 40, 150 52 S 230 120, 280 84 S 330 30, 336 30"/>
+              <circle class="mini-route__pin" cx="24" cy="118" r="6"/>
+              <circle class="mini-route__pin mini-route__pin--end" cx="336" cy="30" r="6"/>
+              <circle class="mini-route__car" r="7"><animateMotion dur="6s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="linear" path="M24 118 C 80 118, 90 40, 150 52 S 230 120, 280 84 S 330 30, 336 30"/></circle>
+            </svg>
+          </article>
+
+          <article class="bento__card" data-reveal style="--d:1">
+            <span class="pict">{{icon:zap}}</span>
+            <p class="bento__figure">30 min</p>
+            <h3 class="title-md">Réactivité</h3>
+            <p class="card__text">Votre devis personnalisé en 30 minutes, gratuit et sans engagement.</p>
+          </article>
+
+          <article class="bento__card" data-reveal style="--d:2">
+            <span class="pict">{{icon:calendar}}</span>
+            <p class="bento__figure">24–72 h</p>
+            <h3 class="title-md">Délais tenus</h3>
+            <p class="card__text">Prise en charge partout en France, en 24 h pour les urgences.</p>
+            <div class="mini-bars" aria-hidden="true"><i style="--h:.35"></i><i style="--h:.6"></i><i style="--h:1"></i><i style="--h:.75"></i><span>J</span><span>J+1</span><span>J+2</span><span>J+3</span></div>
+          </article>
+
+          <article class="bento__card" data-reveal style="--d:3">
+            <span class="pict">{{icon:shield}}</span>
+            <h3 class="title-md">Assurance tous risques</h3>
+            <p class="card__text">Chaque convoyeur est couvert pendant tout le trajet. État des lieux photo au départ et à l'arrivée.</p>
+            <ul class="mini-checks"><li>{{icon:check}}Tous risques</li><li>{{icon:camera}}Photos horodatées</li><li>{{icon:card}}Plaque W garage</li></ul>
+          </article>
+
+          <article class="bento__card" data-reveal style="--d:4">
+            <span class="pict">{{icon:headset}}</span>
+            <h3 class="title-md">Un interlocuteur dédié</h3>
+            <p class="card__text">Carla ou Fabrice suit votre dossier du début à la fin, joignable 6 j/7.</p>
+            <div class="mini-chat" aria-hidden="true">
+              <span class="mini-chat__avatars"><i>C</i><i>F</i></span>
+              <span class="mini-chat__bubble">Votre véhicule est livré, rapport photo envoyé&nbsp;✓</span>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
-    <!-- ============ PRESTATIONS PAR PROFIL ============ -->
+    <!-- ============ SOLUTIONS ============ -->
     <section class="section" id="prestations" aria-labelledby="presta-title">
       <div class="container">
         <div class="section-head section-head--split">
           <div>
-            <p class="eyebrow" data-reveal>Nos prestations</p>
-            <h2 id="presta-title" class="display display-lg mt-4" data-split>Une solution <span class="ghost">pour chaque besoin</span></h2>
+            <p class="eyebrow" data-reveal>Nos solutions</p>
+            <h2 id="presta-title" class="display display-lg mt-4" data-split>À chaque besoin, <span class="ghost">son convoyage</span></h2>
           </div>
-          <p class="lead" data-reveal>Véhicules légers et utilitaires jusqu'à 3,5 t, partout en France et en Europe, dès 98 € HT, assurance tous risques incluse.</p>
+          <p class="lead" data-reveal>Professionnels ou particuliers, le même service premium, avec une offre adaptée à vos volumes.</p>
         </div>
         <div class="grid grid-3">
-          <article class="service-card" data-reveal style="--d:0">
-            <div class="service-card__media"><img src="assets/img/flotte.webp" alt="" width="1400" height="934" loading="lazy"><span class="service-card__tag">Flottes · concessions · loueurs</span></div>
-            <div class="service-card__body">
-              <div class="service-card__head"><span class="service-card__icon">{{icon:layers}}</span><h3>Pour les professionnels</h3></div>
-              <p class="service-card__lead">Gestionnaires de flotte, concessions, loueurs et assureurs : vos mouvements de véhicules pris en charge sous 24 à 72 h.</p>
-              <p class="service-card__text">Restitutions LLD, transferts inter-sites, livraisons clients, urgences après sinistre, avec un interlocuteur unique.</p>
-              <a class="link-arrow service-card__link" href="services.html">Découvrir l'offre professionnels{{icon:arrow-ur}}</a>
-            </div>
+          <article class="solution" data-reveal style="--d:0">
+            <div class="solution__art" aria-hidden="true"><span class="solution__tag">01 · B2B</span><span class="solution__pict">{{icon:layers}}</span><svg viewBox="0 0 200 60"><path d="M0 50 C 50 50, 60 12, 110 18 S 170 46, 200 10"/></svg></div>
+            <h3 class="title-lg">Gestionnaires de flotte</h3>
+            <p class="card__text">Transferts, restitutions et mouvements de parc, organisés et suivis pour vous.</p>
+            <ul class="solution__list"><li>{{icon:check}}Restitutions LLD et fins de contrat</li><li>{{icon:check}}Transferts inter-sites</li><li>{{icon:check}}Tarifs adaptés aux volumes</li></ul>
+            <div class="solution__actions"><a class="btn btn--navy btn--sm" href="#devis" data-set-profil="Professionnel">Demander un devis{{arrow}}</a><a class="link-arrow" href="services.html">En savoir plus{{icon:arrow-ur}}</a></div>
           </article>
-          <article class="service-card" data-reveal style="--d:1">
-            <div class="service-card__media"><img src="assets/img/remise-cles.webp" alt="" width="1400" height="934" loading="lazy"><span class="service-card__tag">Achat · vente · livraison</span></div>
-            <div class="service-card__body">
-              <div class="service-card__head"><span class="service-card__icon">{{icon:key}}</span><h3>Pour les particuliers</h3></div>
-              <p class="service-card__lead">Vous achetez ou vendez un véhicule à distance ? Nous faisons le trajet, vous récupérez les clés.</p>
-              <p class="service-card__text">Suivi en temps réel, état des lieux photo au départ et à l'arrivée : aucune mauvaise surprise à la réception.</p>
-              <a class="link-arrow service-card__link" href="particuliers.html">Découvrir l'offre particuliers{{icon:arrow-ur}}</a>
-            </div>
+          <article class="solution" data-reveal style="--d:1">
+            <div class="solution__art" aria-hidden="true"><span class="solution__tag">02 · B2B</span><span class="solution__pict">{{icon:car}}</span><svg viewBox="0 0 200 60"><path d="M0 20 C 40 20, 70 52, 120 44 S 170 10, 200 30"/></svg></div>
+            <h3 class="title-lg">Professionnels de l'automobile</h3>
+            <p class="card__text">Concessions, garages, loueurs et assureurs : livraisons clients et transferts intersites.</p>
+            <ul class="solution__list"><li>{{icon:check}}Livraison et reprise clients</li><li>{{icon:check}}Urgences après sinistre</li><li>{{icon:check}}Plaque W garage à disposition</li></ul>
+            <div class="solution__actions"><a class="btn btn--navy btn--sm" href="#devis" data-set-profil="Professionnel">Demander un devis{{arrow}}</a><a class="link-arrow" href="services.html#services">En savoir plus{{icon:arrow-ur}}</a></div>
           </article>
-          <article class="service-card" data-reveal style="--d:2">
-            <div class="service-card__media"><img src="assets/img/convoyeur-bilal.webp" alt="" width="700" height="971" loading="lazy" style="object-position:50% 25%"><span class="service-card__tag">Indépendants</span></div>
-            <div class="service-card__body">
-              <div class="service-card__head"><span class="service-card__icon">{{icon:route}}</span><h3>Pour les convoyeurs</h3></div>
-              <p class="service-card__lead">Indépendant et expérimenté ? Recevez des missions partout en France, à votre rythme.</p>
-              <p class="service-card__text">Paiement chaque mardi, procédures claires et une équipe joignable avant, pendant et après chaque mission.</p>
-              <a class="link-arrow service-card__link" href="devenir-convoyeur.html">Devenir convoyeur partenaire{{icon:arrow-ur}}</a>
-            </div>
+          <article class="solution" data-reveal style="--d:2">
+            <div class="solution__art solution__art--b2c" aria-hidden="true"><span class="solution__tag">03 · B2C</span><span class="solution__pict">{{icon:key}}</span><svg viewBox="0 0 200 60"><path d="M0 40 C 60 40, 70 10, 120 14 S 160 50, 200 46"/></svg></div>
+            <h3 class="title-lg">Particuliers</h3>
+            <p class="card__text">Achat, vente ou déménagement : votre véhicule livré à l'adresse souhaitée.</p>
+            <ul class="solution__list"><li>{{icon:check}}Achat ou vente à distance</li><li>{{icon:check}}Déménagement, retour de location</li><li>{{icon:check}}Rendez-vous à votre convenance</li></ul>
+            <div class="solution__actions"><a class="btn btn--navy btn--sm" href="#devis" data-set-profil="Particulier">Demander un devis{{arrow}}</a><a class="link-arrow" href="particuliers.html">En savoir plus{{icon:arrow-ur}}</a></div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ============ CHIFFRES ============ -->
-    <section class="section section--soft" aria-labelledby="chiffres-title">
-      <div class="container">
-        <div class="split">
-          <div>
-            <p class="eyebrow" data-reveal>AlbA en quelques chiffres</p>
-            <h2 id="chiffres-title" class="display display-lg mt-4" data-split>Une équipe à taille humaine, <span class="ghost">des résultats concrets</span></h2>
-            <p class="lead mt-6" data-reveal>Carla et Fabrice organisent chaque convoyage et connaissent personnellement chacun de leurs convoyeurs partenaires.</p>
-            <div class="btn-row mt-8" data-reveal><a class="btn btn--navy" href="a-propos.html">Qui sommes-nous ?{{arrow}}</a></div>
-          </div>
-          <div class="stats stats--light stats--2col" data-reveal style="color:var(--navy-900);background:var(--white)">
-            <div class="stat"><div class="stat__value" data-count="2500" data-prefix="+">+2 500</div><p class="stat__label">Véhicules livrés en 2025</p></div>
-            <div class="stat"><div class="stat__value" data-count="30" data-suffix=" min">30 min</div><p class="stat__label">Pour recevoir votre devis</p></div>
-            <div class="stat"><div class="stat__value">24-72 h</div><p class="stat__label">Délai de prise en charge</p></div>
-            <div class="stat"><div class="stat__value">5/5</div><p class="stat__label">Note Google</p></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ PROCESS ============ -->
-    <section class="section" aria-labelledby="process-title">
+    <!-- ============ ÉTAPES ============ -->
+    <section class="section section--soft" aria-labelledby="process-title">
       <div class="container">
         <div class="section-head section-head--split">
           <div>
-            <p class="eyebrow" data-reveal>Comment ça marche ?</p>
-            <h2 id="process-title" class="display display-lg mt-4" data-split>4 étapes, <span class="ghost">zéro surprise</span></h2>
+            <p class="eyebrow" data-reveal>Comment ça marche</p>
+            <h2 id="process-title" class="display display-lg mt-4" data-split>Quatre étapes, <span class="ghost">zéro complication</span></h2>
           </div>
-          <a class="btn btn--light" href="devis.html" data-reveal style="box-shadow:var(--shadow-sm)">Calculer mon tarif{{arrow}}</a>
+          <a class="btn btn--light" href="#devis" data-reveal style="box-shadow:var(--shadow-sm)">Commencer ma demande{{arrow}}</a>
         </div>
-
-        <div class="process" data-process>
-          <nav class="process__nav" aria-label="Étapes">
-            <ol>
-              <li><a href="#etape-1" class="is-active"><span>01</span>Votre devis</a></li>
-              <li><a href="#etape-2"><span>02</span>Prise en charge</a></li>
-              <li><a href="#etape-3"><span>03</span>Suivi en direct</a></li>
-              <li><a href="#etape-4"><span>04</span>Livraison</a></li>
-            </ol>
-          </nav>
-          <div class="process__steps">
-            <article class="step" id="etape-1" data-reveal>
-              <div class="step__media"><img src="assets/img/equipe-carla-fabrice.webp" alt="" width="1024" height="1024" loading="lazy"></div>
-              <div class="step__body">
-                <span class="step__num">01</span>
-                <h3 class="title-lg">Votre devis en 30 minutes</h3>
-                <p class="card__text">Décrivez votre besoin. Carla ou Fabrice vous répond avec un devis adapté, calculé au kilomètre, gratuit et sans engagement.</p>
-                <ul><li>{{icon:check}}Tarif lisible dès la demande</li><li>{{icon:check}}Offre adaptée à vos volumes</li></ul>
-              </div>
-            </article>
-            <article class="step" id="etape-2" data-reveal>
-              <div class="step__media"><img src="assets/img/remise-cles.webp" alt="" width="1400" height="934" loading="lazy"></div>
-              <div class="step__body">
-                <span class="step__num">02</span>
-                <h3 class="title-lg">Prise en charge sous 24&nbsp;à&nbsp;72&nbsp;h</h3>
-                <p class="card__text">Un convoyeur professionnel et assuré récupère le véhicule. État des lieux numérique avec rapport photographique complet au départ.</p>
-                <ul><li>{{icon:camera}}Photos, kilométrage, carburant</li><li>{{icon:shield}}Assurance tous risques</li></ul>
-              </div>
-            </article>
-            <article class="step" id="etape-3" data-reveal>
-              <div class="step__media"><img src="assets/img/blog-choisir-prestataire.webp" alt="" width="1400" height="934" loading="lazy"></div>
-              <div class="step__body">
-                <span class="step__num">03</span>
-                <h3 class="title-lg">Suivi GPS en direct</h3>
-                <p class="card__text">Traçabilité complète : vous savez où est votre véhicule à tout moment. Un interlocuteur vous prévient en cas d'imprévu.</p>
-                <ul><li>{{icon:gps}}Localisation en temps réel</li><li>{{icon:headset}}Équipe joignable 6j/7</li></ul>
-              </div>
-            </article>
-            <article class="step" id="etape-4" data-reveal>
-              <div class="step__media"><img src="assets/img/concession.webp" alt="" width="1400" height="934" loading="lazy"></div>
-              <div class="step__body">
-                <span class="step__num">04</span>
-                <h3 class="title-lg">Livraison et remise des clés</h3>
-                <p class="card__text">Rendez-vous fixé avec le destinataire, état des lieux d'arrivée avec photos, puis remise des clés : vous recevez la confirmation de livraison et le rapport complet.</p>
-                <ul><li>{{icon:clipboard}}État des lieux d'arrivée signé</li><li>{{icon:check-circle}}Remise en main possible</li></ul>
-              </div>
-            </article>
-          </div>
-        </div>
+        <ol class="flow" data-reveal>
+          <li class="flow__step"><span class="flow__icon">{{icon:file}}</span><span class="flow__num">01</span><h3 class="title-md">Demandez un devis</h3><p class="card__text">Formulaire ou téléphone : votre tarif en 30 minutes.</p></li>
+          <li class="flow__step"><span class="flow__icon">{{icon:check-circle}}</span><span class="flow__num">02</span><h3 class="title-md">Validez la prestation</h3><p class="card__text">Date, horaires, contacts sur place : on organise tout.</p></li>
+          <li class="flow__step"><span class="flow__icon">{{icon:gps}}</span><span class="flow__num">03</span><h3 class="title-md">Suivez le convoyage</h3><p class="card__text">État des lieux photo au départ, suivi GPS en direct.</p></li>
+          <li class="flow__step"><span class="flow__icon">{{icon:key}}</span><span class="flow__num">04</span><h3 class="title-md">Réceptionnez le véhicule</h3><p class="card__text">État des lieux d'arrivée, remise des clés et rapport complet.</p></li>
+        </ol>
       </div>
     </section>
 
-    <!-- ============ ACCOMPAGNEMENT HUMAIN ============ -->
+    <!-- ============ DIGITAL & HUMAIN ============ -->
     <section class="section section--dark section--shader" aria-labelledby="human-title">
       <div class="shader-bg" aria-hidden="true" data-shader-light="0.12,1.15" data-shader-level="-0.04" data-shader-flat="0.55" data-shader-vignette="1"></div>
       <div class="container">
-        <div class="split split--wide-right">
-          <div class="media-frame" data-reveal="scale" style="aspect-ratio:4/4.6">
-            <img src="assets/img/equipe-carla-fabrice.webp" alt="Carla et Fabrice au bureau d'AlbA Convoyages" width="1024" height="1024" loading="lazy" data-parallax="0.06">
-            <div class="media-frame__caption">
-              <span><strong>Carla &amp; Fabrice</strong><small>Lun. – sam. · 8h30 – 19h</small></span>
-              <a class="btn btn--light btn--sm" href="tel:+33789621761">Appeler{{arrow}}</a>
-            </div>
-          </div>
+        <div class="split">
           <div>
-            <p class="eyebrow" data-reveal>Ce qui nous distingue</p>
-            <h2 id="human-title" class="display display-lg mt-4" data-split>Un accompagnement humain, <span class="ghost">du début à la fin</span></h2>
-            <p class="lead mt-6" data-reveal>Chez AlbA Convoyages, vous n'êtes jamais seul face à une plateforme. Carla et Fabrice coordonnent chaque mission, de la prise en charge du véhicule jusqu'à sa livraison, et vous tiennent informé de son bon déroulement.</p>
-            <div class="grid grid-2 mt-8">
-              <div class="dark-card" data-reveal style="--d:0"><span class="card__icon">{{icon:user-check}}</span><h3 class="title-md">Un seul interlocuteur</h3><p class="card__text text-sm">Pour toutes vos demandes, qui connaît votre dossier.</p></div>
-              <div class="dark-card" data-reveal style="--d:1"><span class="card__icon">{{icon:zap}}</span><h3 class="title-md">Réponse sans délai</h3><p class="card__text text-sm">Par téléphone, e-mail ou WhatsApp, 6j/7.</p></div>
-              <div class="dark-card" data-reveal style="--d:2"><span class="card__icon">{{icon:gps}}</span><h3 class="title-md">Suivi personnalisé</h3><p class="card__text text-sm">De chaque convoyage, avec GPS et état des lieux.</p></div>
-              <div class="dark-card dark-card--highlight" data-reveal style="--d:3"><span class="card__icon">{{icon:card}}</span><h3 class="title-md">Plaque W garage</h3><p class="card__text text-sm">À disposition : protection et zéro gestion administrative.</p></div>
-            </div>
+            <p class="eyebrow" data-reveal>Digital &amp; humain</p>
+            <h2 id="human-title" class="display display-lg mt-4" data-split>La technologie <span class="ghost">au service de votre tranquillité</span></h2>
+            <p class="lead mt-6" data-reveal>Suivi GPS, états des lieux photographiques et coordination de chaque mission par votre interlocuteur dédié. Vous n'êtes jamais seul face à une plateforme.</p>
+            <ul class="benefits mt-8" data-reveal>
+              <li>{{icon:camera}}<span><strong>États des lieux numériques</strong>Photos, kilométrage et carburant au départ comme à l'arrivée.</span></li>
+              <li>{{icon:chat}}<span><strong>Joignables 6 j/7</strong>Téléphone, e-mail ou WhatsApp, de 8h30 à 19h.</span></li>
+              <li>{{icon:users}}<span><strong>Des convoyeurs que l'on connaît</strong>Professionnels, assurés et sélectionnés personnellement.</span></li>
+            </ul>
+            <div class="btn-row mt-8" data-reveal><a class="btn btn--light" href="#devis">Organiser un convoyage{{arrow}}</a><a class="hero__phone" href="tel:+33789621761">{{icon:phone}}07 89 62 17 61</a></div>
           </div>
+
+          <figure class="track-card" data-reveal="scale" aria-label="Illustration du suivi d'un convoyage">
+            <div class="track-card__head">
+              <span><small>Mission AC-2481</small><strong>Véhicule en cours de livraison</strong></span>
+              <span class="track-card__live"><i></i>En direct</span>
+            </div>
+            <svg class="track-map" viewBox="0 0 420 230" aria-hidden="true">
+              <defs><pattern id="g2" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0v22" fill="none" stroke="#fff" stroke-opacity=".06"/></pattern></defs>
+              <rect width="420" height="230" fill="url(#g2)"/>
+              <path class="track-map__road" d="M0 70 C 120 60, 200 120, 420 90"/>
+              <path class="track-map__road" d="M90 0 C 110 90, 70 160, 120 230"/>
+              <path class="track-map__road" d="M300 0 C 280 80, 340 150, 310 230"/>
+              <path class="track-map__base" d="M48 186 C 110 186, 120 110, 190 112 S 280 150, 320 96 S 360 44, 376 42"/>
+              <path class="track-map__done" pathLength="100" d="M48 186 C 110 186, 120 110, 190 112 S 280 150, 320 96 S 360 44, 376 42"/>
+              <g class="track-map__pin"><circle cx="48" cy="186" r="9"/><circle cx="48" cy="186" r="3.5" fill="#0e285d"/></g>
+              <g class="track-map__pin track-map__pin--end"><circle cx="376" cy="42" r="9"/><circle cx="376" cy="42" r="3.5" fill="#0e285d"/></g>
+              <text x="62" y="210">Rueil-Malmaison</text>
+              <text x="376" y="22" text-anchor="end">Lyon</text>
+              <g class="track-map__car"><circle r="14" class="track-map__halo"/><circle r="7"/><animateMotion dur="9s" repeatCount="indefinite" keyPoints="0;.64;.64" keyTimes="0;.7;1" calcMode="linear" path="M48 186 C 110 186, 120 110, 190 112 S 280 150, 320 96 S 360 44, 376 42"/></g>
+            </svg>
+            <ol class="track-steps">
+              <li class="is-done"><i>{{icon:check}}</i><span><strong>Prise en charge</strong><small>État des lieux · 24 photos</small></span><time>08:42</time></li>
+              <li class="is-live"><i></i><span><strong>En route</strong><small>A6 · 64 % du trajet</small></span><time>11:58</time></li>
+              <li><i></i><span><strong>Livraison prévue</strong><small>Remise des clés</small></span><time>14:30</time></li>
+            </ol>
+          </figure>
         </div>
       </div>
     </section>
 
-    <!-- ============ AVIS ============ -->
+    <!-- ============ AVIS GOOGLE ============ -->
     <section class="section section--soft" id="avis" aria-labelledby="reviews-title">
       <div class="container">
         <div class="section-head section-head--split">
           <div>
-            <p class="eyebrow" data-reveal>Témoignages</p>
-            <h2 id="reviews-title" class="display display-lg mt-4" data-split>Ils nous font confiance, <span class="ghost">pros et particuliers</span></h2>
+            <p class="eyebrow" data-reveal>Avis Google</p>
+            <h2 id="reviews-title" class="display display-lg mt-4" data-split>Ils nous confient <span class="ghost">leurs véhicules</span></h2>
           </div>
           <a class="google-badge" href="https://www.trustindex.io/reviews/www.albaconvoyages.fr" target="_blank" rel="noopener" data-reveal>
             <span class="google-badge__g"><svg aria-hidden="true"><use href="assets/img/icons.svg#google"/></svg></span>
@@ -225,87 +279,23 @@
           <div class="segmented segmented--light tabs__list" role="tablist" aria-label="Type de client">
             <button class="tabs__tab" role="tab" type="button" id="tab-pros" aria-controls="avis-pros" aria-selected="true">Professionnels</button>
             <button class="tabs__tab" role="tab" type="button" id="tab-particuliers" aria-controls="avis-particuliers" aria-selected="false" tabindex="-1">Particuliers</button>
-            <button class="tabs__tab" role="tab" type="button" id="tab-convoyeurs" aria-controls="avis-convoyeurs" aria-selected="false" tabindex="-1">Convoyeurs</button>
           </div>
           <div class="tabs__panel" id="avis-pros" role="tabpanel" aria-labelledby="tab-pros">
             <div class="reviews-grid">
-            <figure class="review review--light"><blockquote class="review__text">« En tant que cheffe de parc automobile, je fais exclusivement appel à Alba Convoyages. Carla est d'une réactivité exceptionnelle et les convoyeurs sont très professionnels, ponctuels et toujours aimables. »</blockquote><figcaption class="review__author"><span class="review__avatar">M</span><span>MILKA<span class="review__meta"><br>Cheffe de parc automobile</span></span></figcaption></figure>
-            <figure class="review review--light"><blockquote class="review__text">« Très très bonne entreprise de convoyage. Fiabilité au rendez-vous et suivi commercial très professionnel, ainsi que d'après moi les meilleurs prix du marché. »</blockquote><figcaption class="review__author"><span class="review__avatar">A</span><span>Adnane<span class="review__meta"><br>Avis Google · Mars 2026</span></span></figcaption></figure>
-            <figure class="review review--light"><blockquote class="review__text">« Très content de collaborer avec AlbA Convoyages. Joignable facilement, à l'écoute et surtout avec une seule parole. Il est très rare de nos jours de trouver une entreprise avec autant de qualités. »</blockquote><figcaption class="review__author"><span class="review__avatar">SC</span><span>SC<span class="review__meta"><br>Avis Google · Novembre 2025</span></span></figcaption></figure>
-            <figure class="review review--light"><blockquote class="review__text">« L'équipe est sérieuse, ponctuelle et très organisée. Les véhicules sont pris en charge avec soin et livrés dans les délais annoncés. Un vrai service de qualité. »</blockquote><figcaption class="review__author"><span class="review__avatar">NB</span><span>Nada B<span class="review__meta"><br>Avis Google · Mai 2025</span></span></figcaption></figure>
+            <figure class="review review--light"><span class="review__g">{{icon:google}}{{stars}}</span><blockquote class="review__text">« En tant que cheffe de parc automobile, je fais exclusivement appel à Alba Convoyages. Carla est d'une réactivité exceptionnelle et les convoyeurs sont très professionnels, ponctuels et toujours aimables. »</blockquote><figcaption class="review__author"><span class="review__avatar">M</span><span>MILKA<span class="review__meta"><br>Cheffe de parc automobile</span></span></figcaption></figure>
+            <figure class="review review--light"><span class="review__g">{{icon:google}}{{stars}}</span><blockquote class="review__text">« Très très bonne entreprise de convoyage. Fiabilité au rendez-vous et suivi commercial très professionnel, ainsi que d'après moi les meilleurs prix du marché. »</blockquote><figcaption class="review__author"><span class="review__avatar">A</span><span>Adnane<span class="review__meta"><br>Avis Google · Mars 2026</span></span></figcaption></figure>
+            <figure class="review review--light"><span class="review__g">{{icon:google}}{{stars}}</span><blockquote class="review__text">« Très content de collaborer avec AlbA Convoyages. Joignable facilement, à l'écoute et surtout avec une seule parole. Il est très rare de nos jours de trouver une entreprise avec autant de qualités. »</blockquote><figcaption class="review__author"><span class="review__avatar">SC</span><span>SC<span class="review__meta"><br>Avis Google · Novembre 2025</span></span></figcaption></figure>
+            <figure class="review review--light"><span class="review__g">{{icon:google}}{{stars}}</span><blockquote class="review__text">« L'équipe est sérieuse, ponctuelle et très organisée. Les véhicules sont pris en charge avec soin et livrés dans les délais annoncés. Un vrai service de qualité. »</blockquote><figcaption class="review__author"><span class="review__avatar">NB</span><span>Nada B<span class="review__meta"><br>Avis Google · Mai 2025</span></span></figcaption></figure>
             </div>
           </div>
           <div class="tabs__panel" id="avis-particuliers" role="tabpanel" aria-labelledby="tab-particuliers" hidden>
             <div class="reviews-grid">
-            <figure class="review review--light"><blockquote class="review__text">« Un service au top avec un accueil chaleureux et réactif de Fabrice, un coût calculé au centime près. Et un conducteur, Antoine, adorable. Allez-y les yeux fermés ! »</blockquote><figcaption class="review__author"><span class="review__avatar">EF</span><span>Elsa Frandji<span class="review__meta"><br>Avis Google · Décembre 2025</span></span></figcaption></figure>
-            <figure class="review review--light"><blockquote class="review__text">« Pour la première fois, nous avons utilisé un service de convoyeur pour recevoir notre nouvelle voiture en provenance d'une autre région. Nous avons apprécié la ponctualité et le sérieux du convoyeur. »</blockquote><figcaption class="review__author"><span class="review__avatar">CB</span><span>Chris Bent<span class="review__meta"><br>Avis Google · Avril 2026</span></span></figcaption></figure>
-            <figure class="review review--light"><blockquote class="review__text">« Très bonne expérience pour la livraison d'une Dacia Sandero. Merci à Fabrice pour sa ponctualité et sa courtoisie. Enseigne à recommander vivement. »</blockquote><figcaption class="review__author"><span class="review__avatar">RB</span><span>RP B<span class="review__meta"><br>Avis Google · Novembre 2024</span></span></figcaption></figure>
-            <figure class="review review--light"><blockquote class="review__text">« Ponctualité irréprochable, sérieux et professionnalisme du début à la fin. Le véhicule a été pris en charge et livré exactement comme prévu, avec une excellente communication. »</blockquote><figcaption class="review__author"><span class="review__avatar">G</span><span>Client Google<span class="review__meta"><br>Avis Google · Novembre 2025</span></span></figcaption></figure>
+            <figure class="review review--light"><span class="review__g">{{icon:google}}{{stars}}</span><blockquote class="review__text">« Un service au top avec un accueil chaleureux et réactif de Fabrice, un coût calculé au centime près. Et un conducteur, Antoine, adorable. Allez-y les yeux fermés ! »</blockquote><figcaption class="review__author"><span class="review__avatar">EF</span><span>Elsa Frandji<span class="review__meta"><br>Avis Google · Décembre 2025</span></span></figcaption></figure>
+            <figure class="review review--light"><span class="review__g">{{icon:google}}{{stars}}</span><blockquote class="review__text">« Pour la première fois, nous avons utilisé un service de convoyeur pour recevoir notre nouvelle voiture en provenance d'une autre région. Nous avons apprécié la ponctualité et le sérieux du convoyeur. »</blockquote><figcaption class="review__author"><span class="review__avatar">CB</span><span>Chris Bent<span class="review__meta"><br>Avis Google · Avril 2026</span></span></figcaption></figure>
+            <figure class="review review--light"><span class="review__g">{{icon:google}}{{stars}}</span><blockquote class="review__text">« Très bonne expérience pour la livraison d'une Dacia Sandero. Merci à Fabrice pour sa ponctualité et sa courtoisie. Enseigne à recommander vivement. »</blockquote><figcaption class="review__author"><span class="review__avatar">RB</span><span>RP B<span class="review__meta"><br>Avis Google · Novembre 2024</span></span></figcaption></figure>
+            <figure class="review review--light"><span class="review__g">{{icon:google}}{{stars}}</span><blockquote class="review__text">« Ponctualité irréprochable, sérieux et professionnalisme du début à la fin. Le véhicule a été pris en charge et livré exactement comme prévu, avec une excellente communication. »</blockquote><figcaption class="review__author"><span class="review__avatar">G</span><span>Client Google<span class="review__meta"><br>Avis Google · Novembre 2025</span></span></figcaption></figure>
             </div>
           </div>
-          <div class="tabs__panel" id="avis-convoyeurs" role="tabpanel" aria-labelledby="tab-convoyeurs" hidden>
-            <div class="reviews-grid">
-            <figure class="review review--light"><blockquote class="review__text">« Tout simplement l'une des meilleures plateformes avec qui je collabore. Ambiance familiale, tout en fournissant une prestation d'un professionnalisme exemplaire. »</blockquote><figcaption class="review__author"><span class="review__avatar">PZ</span><span>Pierre Zerline<span class="review__meta"><br>Avis Google · Juin 2026</span></span></figcaption></figure>
-            <figure class="review review--light"><blockquote class="review__text">« Très facile de travailler avec Alba Convoyages. Communication simple et fluide, process simples et paiements rapides ! »</blockquote><figcaption class="review__author"><span class="review__avatar">JL</span><span>Jimmy Lefebvre<span class="review__meta"><br>Avis Google · Juin 2025</span></span></figcaption></figure>
-            <figure class="review review--light"><blockquote class="review__text">« Ils sont réactifs et vous accompagnent tout au long des missions. Aucun problème quant aux règlements, qui sont toujours faits en temps et en heure. »</blockquote><figcaption class="review__author"><span class="review__avatar">TV</span><span>Thomas Vouay<span class="review__meta"><br>Avis Google · Août 2024</span></span></figcaption></figure>
-            <figure class="review review--light"><blockquote class="review__text">« Équipe familiale réactive, aux petits soins et au soutien de ses partenaires, merci à Carla et Fabrice ! »</blockquote><figcaption class="review__author"><span class="review__avatar">SC</span><span>Seb C<span class="review__meta"><br>Avis Google · Juin 2025</span></span></figcaption></figure>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ RECRUTEMENT ============ -->
-    <section class="section" aria-labelledby="recrut-title">
-      <div class="container">
-        <div class="split split--wide-right">
-          <div class="media-frame" data-reveal="scale" style="aspect-ratio:4/4.4">
-            <img src="assets/img/convoyeur-stephane.webp" alt="Stéphane, convoyeur partenaire d'AlbA Convoyages" width="700" height="971" loading="lazy">
-            <div class="media-frame__caption">
-              <span><strong>Stéphane</strong><small>Convoyeur partenaire depuis 2024</small></span>
-              <button class="btn btn--light btn--sm" type="button" data-video="6NLhwbM_27A" data-video-title="Stéphane, convoyeur partenaire">Voir la vidéo{{arrow}}</button>
-            </div>
-          </div>
-          <div>
-            <p class="eyebrow" data-reveal>Rejoignez-nous</p>
-            <h2 id="recrut-title" class="display display-lg mt-4" data-split>Devenez convoyeur <span class="ghost">partenaire d'AlbA</span></h2>
-            <p class="lead mt-6" data-reveal>Vous êtes indépendant et expérimenté ? Recevez des missions de convoyage partout en France, en restant libre de votre planning.</p>
-            <ul class="benefits mt-8" data-reveal>
-              <li>{{icon:compass}}<span><strong>Liberté dans vos missions</strong>Vous choisissez celles qui correspondent à vos disponibilités.</span></li>
-              <li>{{icon:euro}}<span><strong>Paiement chaque mardi</strong>Des échéances courtes et un fonctionnement clair.</span></li>
-              <li>{{icon:car}}<span><strong>Des missions variées</strong>Courtes ou longues distances, différents véhicules et destinations.</span></li>
-              <li>{{icon:headset}}<span><strong>Une équipe disponible</strong>Avant, pendant et après chacune de vos missions.</span></li>
-            </ul>
-            <div class="btn-row mt-8" data-reveal>
-              <a class="btn" href="devenir-convoyeur.html#conditions">Vérifier mon éligibilité{{arrow}}</a>
-              <a class="link-arrow" href="devenir-convoyeur.html">En savoir plus{{icon:arrow-ur}}</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ BLOG ============ -->
-    <section class="section section--soft" aria-labelledby="blog-title">
-      <div class="container">
-        <div class="section-head section-head--split">
-          <div>
-            <p class="eyebrow" data-reveal>Infos convoyage</p>
-            <h2 id="blog-title" class="display display-lg mt-4" data-split>Conseils <span class="ghost">&amp; coulisses du métier</span></h2>
-          </div>
-          <a class="btn btn--light" href="blog.html" data-reveal style="box-shadow:var(--shadow-sm)">Tous les articles{{arrow}}</a>
-        </div>
-        <div class="grid grid-2">
-          <a class="post-card" href="convoyage-urgent-24-48h.html" data-reveal>
-            <div class="post-card__media"><img src="assets/img/blog-convoyage-urgent.webp" alt="" width="1400" height="934" loading="lazy"></div>
-            <p class="post-card__meta"><span>1 nov. 2026</span><span>Business</span><span>4 min</span></p>
-            <h3 class="post-card__title">Convoyage urgent : comment livrer un véhicule en 24 à 48 heures ?</h3>
-          </a>
-          <a class="post-card" href="choisir-prestataire-convoyage.html" data-reveal style="--d:1">
-            <div class="post-card__media"><img src="assets/img/blog-choisir-prestataire.webp" alt="" width="1400" height="934" loading="lazy"></div>
-            <p class="post-card__meta"><span>1 nov. 2026</span><span>Convoyage</span><span>5 min</span></p>
-            <h3 class="post-card__title">Comment choisir le bon prestataire de convoyage automobile ?</h3>
-          </a>
         </div>
       </div>
     </section>
@@ -319,10 +309,10 @@
             <h2 id="faq-title" class="display display-lg mt-4" data-split>Vos questions <span class="ghost">fréquentes</span></h2>
             <div class="faq__contact" data-reveal>
               <div class="avatars">
-                <span class="avatars__stack"><img src="assets/img/carla-avatar.webp" alt="" width="48" height="48" loading="lazy" style="width:48px;height:48px"><img src="assets/img/fabrice-avatar.webp" alt="" width="48" height="48" loading="lazy" style="width:48px;height:48px"></span>
+                <span class="avatars__stack"><span class="avatar-i">C</span><span class="avatar-i">F</span></span>
                 <span class="avatars__text"><strong>Une autre question ?</strong>Carla et Fabrice vous répondent.</span>
               </div>
-              <div class="btn-row"><a class="btn btn--navy" href="devis.html">Nous contacter{{arrow}}</a></div>
+              <div class="btn-row"><a class="btn btn--navy" href="tel:+33789621761">07 89 62 17 61{{arrow}}</a></div>
             </div>
           </div>
           <div class="faq__list" data-accordion-group>
@@ -336,3 +326,16 @@
         </div>
       </div>
     </section>
+
+<!--recrutement-->
+    <!-- ============ CONVOYEURS ============ -->
+    <section class="section section--tight" aria-label="Recrutement convoyeurs">
+      <div class="container">
+        <div class="recruit-strip" data-reveal>
+          <span class="pict">{{icon:route}}</span>
+          <p><strong>Convoyeur indépendant ?</strong> Rejoignez notre réseau : missions partout en France, paiement chaque mardi.</p>
+          <a class="link-arrow" href="devenir-convoyeur.html">Devenir convoyeur partenaire{{icon:arrow-ur}}</a>
+        </div>
+      </div>
+    </section>
+<!--/recrutement-->

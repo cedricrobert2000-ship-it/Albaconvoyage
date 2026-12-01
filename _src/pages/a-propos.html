@@ -24,7 +24,7 @@
             <div class="btn-row mt-8" data-reveal>
               <a class="btn btn--light" href="services.html" style="box-shadow:var(--shadow-sm)">Nos prestations{{arrow}}</a>
               <div class="avatars">
-                <span class="avatars__stack"><img src="assets/img/carla-avatar.webp" alt="" width="36" height="36" loading="lazy"><img src="assets/img/fabrice-avatar.webp" alt="" width="36" height="36" loading="lazy"></span>
+                <span class="avatars__stack"><span class="avatar-i">C</span><span class="avatar-i">F</span></span>
                 <span class="avatars__text"><strong>Carla &amp; Fabrice</strong>Vos interlocuteurs dédiés</span>
               </div>
             </div>
@@ -39,8 +39,7 @@
               <p class="card__text mt-2">Disponible et proche de vos besoins, il suit votre dossier de la demande de devis jusqu'à la livraison.</p>
             </div>
           </article>
-          <article class="card feature-card feature-card--image" data-reveal style="--d:1">
-            <img src="assets/img/remise-cles.webp" alt="" width="1400" height="934" loading="lazy">
+          <article class="card feature-card" data-reveal style="--d:1">
             <span class="card__icon">{{icon:shield}}</span>
             <div>
               <h3 class="card__title">Dès 98 € HT, tout compris</h3>
@@ -75,7 +74,7 @@
           </div>
           <div class="grid grid-2">
             <article class="team-card" data-reveal style="--d:0">
-              <img src="assets/img/carla.webp" alt="Portrait de Carla" width="700" height="875" loading="lazy">
+              <span class="team-card__mono" aria-hidden="true">C</span>
               <a class="team-card__link" href="https://www.linkedin.com/in/carla-graeffly/" target="_blank" rel="noopener" aria-label="Profil LinkedIn de Carla">{{icon:linkedin}}</a>
               <div class="team-card__body">
                 <p class="team-card__name">Carla</p>
@@ -84,8 +83,7 @@
               </div>
             </article>
             <article class="team-card" data-reveal style="--d:1">
-              <img src="assets/img/fabrice.webp" alt="Portrait de Fabrice" width="700" height="875" loading="lazy">
-              <button class="team-card__link" type="button" data-video="pEKkZTv1v3Y" data-video-title="Fabrice, co-fondateur d'AlbA Convoyages" aria-label="Voir la vidéo de Fabrice">{{icon:play}}</button>
+              <span class="team-card__mono" aria-hidden="true">F</span>
               <div class="team-card__body">
                 <p class="team-card__name">Fabrice</p>
                 <p class="team-card__role">Responsable convoyeurs &amp; relation client</p>
@@ -142,26 +140,14 @@
         <div class="section-head section-head--split">
           <div>
             <p class="eyebrow" data-reveal>Qui conduit vos véhicules ?</p>
-            <h2 id="drivers-title" class="display display-lg mt-4" data-split>Les visages <span class="ghost">derrière vos convoyages</span></h2>
+            <h2 id="drivers-title" class="display display-lg mt-4" data-split>Ceux qui conduisent <span class="ghost">vos véhicules</span></h2>
           </div>
-          <p class="lead" data-reveal>Chaque mission est confiée à un convoyeur sélectionné pour son sérieux, son expérience et son professionnalisme. Découvrez quelques-uns de nos partenaires.</p>
+          <p class="lead" data-reveal>Chaque mission est confiée à un convoyeur sélectionné pour son sérieux, son expérience et son professionnalisme. Ils racontent leur collaboration avec AlbA.</p>
         </div>
         <div class="grid grid-3">
-          <button class="video-tile" type="button" data-video="0mT7Wo87xqA" data-video-title="Bilal, convoyeur partenaire" data-reveal style="--d:0">
-            <img src="assets/img/convoyeur-bilal.webp" alt="" width="700" height="971" loading="lazy">
-            <span class="video-tile__play">{{icon:play}}<span class="sr-only">Voir la vidéo</span></span>
-            <span class="video-tile__body"><span class="video-tile__name">Bilal</span><span class="video-tile__meta" style="display:block">Convoyeur partenaire depuis 2023</span><span class="video-tile__quote" style="display:block">« Une entreprise évolutive, à l'écoute du marché, de ses clients et de ses partenaires. »</span></span>
-          </button>
-          <button class="video-tile" type="button" data-video="6NLhwbM_27A" data-video-title="Stéphane, convoyeur partenaire" data-reveal style="--d:1">
-            <img src="assets/img/convoyeur-stephane.webp" alt="" width="700" height="971" loading="lazy">
-            <span class="video-tile__play">{{icon:play}}<span class="sr-only">Voir la vidéo</span></span>
-            <span class="video-tile__body"><span class="video-tile__name">Stéphane</span><span class="video-tile__meta" style="display:block">Convoyeur partenaire depuis 2024</span><span class="video-tile__quote" style="display:block">« Une entreprise familiale où il n'y a jamais de problèmes, que des solutions. »</span></span>
-          </button>
-          <button class="video-tile" type="button" data-video="Rc8b9nZKnU8" data-video-title="Tom, convoyeur partenaire" data-reveal style="--d:2">
-            <img src="assets/img/convoyeur-tom.webp" alt="" width="700" height="778" loading="lazy">
-            <span class="video-tile__play">{{icon:play}}<span class="sr-only">Voir la vidéo</span></span>
-            <span class="video-tile__body"><span class="video-tile__name">Tom</span><span class="video-tile__meta" style="display:block">Convoyeur partenaire depuis 2025</span><span class="video-tile__quote" style="display:block">« Ce que j'apprécie, c'est l'accompagnement, la confiance et le côté humain. »</span></span>
-          </button>
+          <figure class="review review--light" data-reveal style="--d:0"><span class="review__g">{{icon:route}}<span class="review__tag">Convoyeur partenaire</span></span><blockquote class="review__text">« Une entreprise évolutive, à l'écoute du marché, de ses clients et de ses partenaires. »</blockquote><figcaption class="review__author"><span class="review__avatar">B</span><span>Bilal<span class="review__meta"><br>Convoyeur partenaire depuis 2023</span></span></figcaption></figure>
+          <figure class="review review--light" data-reveal style="--d:1"><span class="review__g">{{icon:route}}<span class="review__tag">Convoyeur partenaire</span></span><blockquote class="review__text">« Une entreprise familiale où il n'y a jamais de problèmes, que des solutions. »</blockquote><figcaption class="review__author"><span class="review__avatar">S</span><span>Stéphane<span class="review__meta"><br>Convoyeur partenaire depuis 2024</span></span></figcaption></figure>
+          <figure class="review review--light" data-reveal style="--d:2"><span class="review__g">{{icon:route}}<span class="review__tag">Convoyeur partenaire</span></span><blockquote class="review__text">« Ce que j'apprécie, c'est l'accompagnement, la confiance et le côté humain. »</blockquote><figcaption class="review__author"><span class="review__avatar">T</span><span>Tom<span class="review__meta"><br>Convoyeur partenaire depuis 2025</span></span></figcaption></figure>
         </div>
       </div>
     </section>

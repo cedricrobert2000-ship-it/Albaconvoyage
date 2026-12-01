@@ -25,6 +25,7 @@
   // Sur la page devis, le formulaire et la carte contact suffisent.
   if (mobileBar && /devis\.html$/.test(location.pathname)) { mobileBar.remove(); mobileBar = null; }
   let lastY = window.scrollY;
+  const quoteCard = document.getElementById('devis');
   const onScroll = () => {
     const y = window.scrollY;
     if (header) {
@@ -32,7 +33,12 @@
       const goingDown = y > lastY && y > 480;
       header.classList.toggle('is-hidden', goingDown && !document.body.classList.contains('menu-open'));
     }
-    if (mobileBar) mobileBar.classList.toggle('is-visible', y > window.innerHeight * 0.6);
+    if (mobileBar) {
+      // Accueil : la barre se retire tant que le formulaire de devis est à l'écran
+      const r = quoteCard?.getBoundingClientRect();
+      const quoteInView = r && r.top < window.innerHeight && r.bottom > 0;
+      mobileBar.classList.toggle('is-visible', y > window.innerHeight * 0.6 && !quoteInView);
+    }
     lastY = y;
   };
   window.addEventListener('scroll', onScroll, { passive: true });
@@ -214,7 +220,7 @@
   /* ---------- Liste d'audiences (onglets avec visuel) ---------- */
   $$('[data-audience]').forEach((root) => {
     const tabs = $$('[role="tab"]', root);
-    const imgs = $$('.audience__visual img', root);
+    const imgs = $$('.audience__visual .art', root);
     const caption = $('[data-audience-caption]', root);
     let current = 0;
     let timer;
@@ -291,23 +297,6 @@
     });
   });
 
-  /* ---------- Vidéos YouTube (chargées uniquement au clic) ---------- */
-  const openVideo = (id, title) => {
-    const modal = document.createElement('div');
-    modal.className = 'video-modal';
-    modal.setAttribute('role', 'dialog');
-    modal.setAttribute('aria-modal', 'true');
-    modal.setAttribute('aria-label', title || 'Vidéo');
-    modal.innerHTML = `<div class="video-modal__frame"><iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1" title="${title || 'Vidéo'}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div><button class="video-modal__close" type="button" aria-label="Fermer la vidéo">${icon('x')}</button>`;
-    const prevFocus = document.activeElement;
-    const close = () => { modal.classList.remove('is-open'); setTimeout(() => modal.remove(), 350); document.removeEventListener('keydown', onKey); prevFocus?.focus(); };
-    const onKey = (e) => { if (e.key === 'Escape') close(); };
-    modal.addEventListener('click', (e) => { if (e.target === modal || e.target.closest('.video-modal__close')) close(); });
-    document.addEventListener('keydown', onKey);
-    document.body.appendChild(modal);
-    requestAnimationFrame(() => { modal.classList.add('is-open'); $('.video-modal__close', modal).focus(); });
-  };
-  $$('[data-video]').forEach((btn) => btn.addEventListener('click', (e) => { e.preventDefault(); openVideo(btn.dataset.video, btn.dataset.videoTitle); }));
 
   /* ---------- Parallaxe légère ---------- */
   const parallax = $$('[data-parallax]');
@@ -385,7 +374,7 @@
     const steps = $$('.form-step', form);
     const indicators = $$('.form-steps__item', form);
     let stepIdx = 0;
-    const showStep = (i) => {
+    const showStep = (i, init) => {
       stepIdx = i;
       steps.forEach((s, k) => s.classList.toggle('is-active', k === i));
       indicators.forEach((ind, k) => {
@@ -393,9 +382,11 @@
         ind.classList.toggle('is-done', k < i);
         if (k === i) ind.setAttribute('aria-current', 'step'); else ind.removeAttribute('aria-current');
       });
+      form.dispatchEvent(new CustomEvent('stepchange', { detail: i }));
+      if (init) return;
       const top = form.getBoundingClientRect().top + window.scrollY - 120;
       if (window.scrollY > top) window.scrollTo({ top, behavior: reduceMotion ? 'auto' : 'smooth' });
-      $('input, select, textarea', steps[i])?.focus({ preventScroll: true });
+      $('input:not([type="radio"]):not([type="hidden"]), select, textarea', steps[i])?.focus({ preventScroll: true });
     };
     form.addEventListener('click', (e) => {
       if (e.target.closest('[data-next-step]')) { e.preventDefault(); if (validateScope(steps[stepIdx])) showStep(stepIdx + 1); }
@@ -403,7 +394,7 @@
     });
     form.addEventListener('input', (e) => { const f = e.target.closest('.field, .checkbox-field'); if (f?.classList.contains('is-invalid')) validateField(f); });
     form.addEventListener('change', (e) => { const f = e.target.closest('.field, .checkbox-field'); if (f?.classList.contains('is-invalid')) validateField(f); });
-    if (steps.length) showStep(0);
+    if (steps.length) showStep(0, true);
 
     // Champs affichés selon le profil (Entreprise / Particulier)
     const applyProfile = () => {
@@ -419,6 +410,15 @@
       });
     };
     $$('[name="profil"]', form).forEach((r) => r.addEventListener('change', applyProfile));
+    // Liens « Demander un devis » des solutions : présélectionnent le profil du formulaire de la page
+    if (form.closest('#devis')) {
+      $$('[data-set-profil]').forEach((link) => link.addEventListener('click', () => {
+        const radio = form.querySelector(`[name="profil"][value="${link.dataset.setProfil}"]`);
+        if (radio) { radio.checked = true; applyProfile(); }
+        if (stepIdx) showStep(0, true);
+        setTimeout(() => $('[name="depart"]', form)?.focus({ preventScroll: true }), reduceMotion ? 0 : 700);
+      }));
+    }
 
     // Pré-remplissage depuis le widget du hero (?profil=…&depart=…&arrivee=…&vehicule=…)
     const params = new URLSearchParams(location.search);
@@ -456,7 +456,7 @@
       submit?.setAttribute('disabled', '');
       // Mesure des conversions (Google Ads / GTM) : type de demandeur inclus
       window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push({ event: 'generate_lead', form_name: subject, profil: data.get('profil') || '' });
+      window.dataLayer.push({ event: 'generate_lead', form_name: subject, profil: data.get('profil') || '', distance_km: Number(data.get('distance_km')) || undefined });
       try {
         if (FORM_ENDPOINT) {
           data.append('_subject', subject);

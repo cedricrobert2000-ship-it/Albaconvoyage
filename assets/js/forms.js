@@ -151,11 +151,14 @@
   const titleCase = (s) => s.toLowerCase().replace(/(^|[\s'-])(\p{L})/gu, (m, sep, l) => sep + l.toUpperCase());
   const SOURCES = {
     commune: {
-      url: (q) => `https://geo.api.gouv.fr/communes?nom=${encodeURIComponent(q)}&fields=nom,codesPostaux,departement&boost=population&limit=6`,
+      url: (q) => `https://geo.api.gouv.fr/communes?${/^\d{5}$/.test(q) ? 'codePostal' : 'nom'}=${encodeURIComponent(q)}&fields=nom,codesPostaux,departement,centre&boost=population&limit=6`,
       map: (data) => data.map((c) => ({
         value: `${c.nom}${c.codesPostaux?.[0] ? ` (${c.codesPostaux[0]})` : ''}`,
         label: c.nom, sub: [c.codesPostaux?.[0], c.departement?.nom].filter(Boolean).join(' · '),
+        coords: c.centre?.coordinates || null,
       })),
+      // Coordonnées gardées sur le champ : servent à estimer la distance du trajet
+      onSelect: (item, input) => { input.dataset.coords = item.coords ? item.coords.join(',') : ''; },
     },
     adresse: {
       url: (q) => `https://api-adresse.data.gouv.fr/search/?q=${encodeURIComponent(q)}&limit=5&autocomplete=1`,
@@ -246,6 +249,7 @@
     };
     input.addEventListener('input', () => {
       clearTimeout(timer);
+      if (input.dataset.coords) { input.dataset.coords = ''; input.dispatchEvent(new Event('change', { bubbles: true })); }
       const q = input.value.trim();
       if (q.length < 2) { items = []; close(); return; }
       timer = setTimeout(() => search(q), 220);
@@ -280,5 +284,39 @@
     });
     $$('[required]', form).forEach((el) => el.addEventListener('change', () => { if (el.closest('.qq-field').classList.contains('is-invalid')) check(el); }));
     $$('[required]', form).forEach((el) => el.addEventListener('input', () => { if (el.closest('.qq-field').classList.contains('is-invalid')) check(el); }));
+  });
+  /* ---------- 5. Devis de l'accueil : estimation du trajet et récapitulatif ---------- */
+  $$('#devis form').forEach((form) => {
+    const dep = $('[name="depart"]', form);
+    const arr = $('[name="arrivee"]', form);
+    const out = $('[data-route-estimate]', form);
+    const recap = $('[data-route-recap]', form);
+    const hidden = document.createElement('input');
+    hidden.type = 'hidden'; hidden.name = 'distance_km'; hidden.dataset.label = 'Distance estimée (km)';
+    form.appendChild(hidden);
+    const city = (v) => v.replace(/\s*\(.*\)\s*$/, '').trim();
+    // Distance à vol d'oiseau x 1,25 : ordre de grandeur de la distance routière
+    const km = () => {
+      const a = dep.dataset.coords?.split(',').map(Number);
+      const b = arr.dataset.coords?.split(',').map(Number);
+      if (!a || !b || a.length < 2 || b.length < 2) return 0;
+      const r = Math.PI / 180;
+      const h = Math.sin(((b[1] - a[1]) * r) / 2) ** 2 + Math.cos(a[1] * r) * Math.cos(b[1] * r) * Math.sin(((b[0] - a[0]) * r) / 2) ** 2;
+      return Math.round((12742 * Math.asin(Math.sqrt(h)) * 1.25) / 5) * 5;
+    };
+    const update = () => {
+      const d = km();
+      hidden.value = d || '';
+      if (out) {
+        out.hidden = !d;
+        if (d) out.lastElementChild.textContent = `${city(dep.value)} → ${city(arr.value)} · environ ${d.toLocaleString('fr-FR')} km`;
+      }
+      if (recap) {
+        const v = $('[name="vehicule"]', form)?.value;
+        recap.textContent = [dep.value && arr.value ? `${city(dep.value)} → ${city(arr.value)}` : '', d ? `≈ ${d.toLocaleString('fr-FR')} km` : '', v].filter(Boolean).join(' · ') || 'Votre trajet';
+      }
+    };
+    form.addEventListener('change', update);
+    form.addEventListener('stepchange', update);
   });
 })();
