@@ -119,3 +119,9 @@ Maquette interactive de l'application de gestion des demandes (PWA installable s
 - **Accueil** : le devis se remplit directement dans le hero (`#devis`), en 2 étapes : trajet (Professionnel / Particulier, villes, véhicule, date) puis coordonnées. Les CTA de l'accueil (header, barre mobile, footer) pointent vers ce formulaire (`"in_page_quote": true` dans les métadonnées).
 - **Estimation du trajet** : la distance (vol d'oiseau × 1,25) s'affiche dès que les deux villes sont choisies ; elle est envoyée avec la demande (`distance_km`) et dans l'événement `generate_lead`.
 - **Sans photo ni vidéo** : `{{art:icone}}` produit un bloc graphique (pictogramme + tracé GPS en pointillés) à la place des images ; l'équipe est représentée par ses initiales.
+
+### App démo : devis automatisés (`app-demo/devis.js`)
+- Bouton « Faire le devis » : tarif calculé automatiquement (distance × tarif au km selon le véhicule, minimum 98 € HT, remise volume dès 3 véhicules, urgence +20 % sous 48 h, options), tout reste modifiable.
+- Devis numéroté (DEV-AAAA-NNNN) au format A4 avec TVA et zone « Bon pour accord » : aperçu en direct, téléchargement PDF (impression), envoi au client, ouverture dans la messagerie.
+- Relance automatique des devis sans réponse sous 48 h, historique des devis sur la fiche, accord client en ligne (simulé dans la démo).
+- La grille tarifaire `GRILLE` en haut de `devis.js` est un exemple à remplacer par les tarifs réels.

@@ -41,7 +41,7 @@
   const VERT = `attribute vec2 p; void main(){ gl_Position = vec4(p, 0.0, 1.0); }`;
   const FRAG = `
     precision highp float;
-    uniform vec2 uRes; uniform float uTime; uniform float uDpr; uniform float uTex;
+    uniform vec2 uRes; uniform float uTime; uniform float uDpr; uniform float uTex; uniform float uPixelTex; uniform float uLineFreq; uniform float uCell;
     uniform vec2 uLight; uniform float uLevel; uniform float uVignette; uniform float uFlat;
     uniform vec2 uMouse; uniform float uMouseAmt;
     uniform vec3 c0; uniform vec3 c1; uniform vec3 c2; uniform vec3 c3; uniform vec3 c4; uniform vec3 c5;
@@ -89,10 +89,11 @@
       col += band * 0.05 * vec3(0.6, 0.85, 1.0);
 
       // 5. Texture statique (trame diagonale + grain) posée sur le dégradé qui bouge
-      vec2 px = gl_FragCoord.xy / uDpr;
-      float lines = sin((px.x - px.y) * 2.4) * 0.5 + 0.5;
+      // Sur écran tactile, trame et grain sont calés sur les pixels du canvas (sinon effet de stries/moiré)
+      vec2 px = uPixelTex > 0.5 ? gl_FragCoord.xy : gl_FragCoord.xy / uDpr;
+      float lines = sin((px.x - px.y) * uLineFreq) * 0.5 + 0.5;
       col *= 1.0 - 0.1 * uTex * lines * smoothstep(0.08, 0.8, v);
-      col += (hash(floor(px)) - 0.5) * 0.05 * uTex;   // grain fixe (ne bouge pas)
+      col += (hash(floor(px / uCell)) - 0.5) * 0.05 * uTex;   // grain fixe (ne bouge pas)
 
       // 6. Assombrissement du bas pour la lisibilité
       col *= mix(uVignette, 1.0, smoothstep(0.0, 0.55, uv.y));
@@ -135,19 +136,21 @@
     gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
 
     const u = (n) => gl.getUniformLocation(prog, n);
-    const uRes = u('uRes'), uTime = u('uTime'), uDpr = u('uDpr'), uMouse = u('uMouse'), uMouseAmt = u('uMouseAmt');
+    const uRes = u('uRes'), uTime = u('uTime'), uDpr = u('uDpr'), uPixelTex = u('uPixelTex'), uLineFreq = u('uLineFreq'), uCell = u('uCell'), uMouse = u('uMouse'), uMouseAmt = u('uMouseAmt');
     ramp.forEach((c, i) => gl.uniform3fv(u('c' + i), c));
     gl.uniform1f(u('uTex'), texture);
     const [lx, ly] = (host.dataset.shaderLight || '0.92,1.1').split(',').map(Number);
     gl.uniform2f(u('uLight'), lx, ly);
-    gl.uniform1f(u('uLevel'), parseFloat(host.dataset.shaderLevel || '0'));
-    gl.uniform1f(u('uVignette'), parseFloat(host.dataset.shaderVignette || '0.7'));
+    const token = (name) => css.getPropertyValue(name).trim();
+    gl.uniform1f(u('uLevel'), parseFloat(token('--shader-level') || host.dataset.shaderLevel || '0'));
+    gl.uniform1f(u('uVignette'), parseFloat(token('--shader-vignette') || host.dataset.shaderVignette || '0.7'));
     gl.uniform1f(u('uFlat'), parseFloat(host.dataset.shaderFlat || '0'));
 
     host.appendChild(canvas);
     host.classList.add('has-shader');
 
     let dpr = 1;
+    const coarse = matchMedia('(pointer: coarse)').matches;
     const resize = () => {
       dpr = animate ? Math.min(window.devicePixelRatio || 1, 1.5) : 1;
       const w = Math.max(1, Math.round(host.clientWidth * dpr));
@@ -156,6 +159,13 @@
       gl.viewport(0, 0, w, h);
       gl.uniform2f(uRes, w, h);
       gl.uniform1f(uDpr, dpr);
+      // Ordinateur : texture d'origine, en pixels CSS. Tactile (canvas agrandi par l'écran haute densité) :
+      // période de trame entière en pixels du canvas, même densité visuelle, sans moiré.
+      const pixelTex = coarse && dpr !== 1;
+      const period = Math.max(2, Math.round((2 * Math.PI / 2.4) * dpr));
+      gl.uniform1f(uPixelTex, pixelTex ? 1 : 0);
+      gl.uniform1f(uLineFreq, pixelTex ? (2 * Math.PI) / period : 2.4);
+      gl.uniform1f(uCell, pixelTex ? Math.max(1, Math.round(dpr)) : 1);
     };
 
     // Souris : position lissée, influence qui monte au survol et retombe ensuite

@@ -1,0 +1,106 @@
+/* ==========================================================================
+   AlbA Demandes — nouvelle charte (claire, proche du site actuel)
+   Chargée après app.css : mêmes écrans, mêmes animations et panneaux ;
+   couleurs claires, DM Sans, boutons en pilule, touches de vert anis.
+   ========================================================================== */
+@font-face { font-family: "DM Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url("assets/fonts/dm-sans-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "DM Sans"; font-style: normal; font-weight: 500; font-display: swap; src: url("assets/fonts/dm-sans-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "DM Sans"; font-style: normal; font-weight: 700; font-display: swap; src: url("assets/fonts/dm-sans-latin-700-normal.woff2") format("woff2"); }
+
+:root {
+  --navy-950: #0d1a2e;
+  --navy-900: #14233b;
+  --navy-800: #1d3352;
+  --navy-700: #24416a;
+  --electric-600: #1677c9;
+  --electric-500: #1f8fe0;
+  --sky-400: #2ea3f2;
+  --sky-300: #2ea3f2;
+  --ice-50: #f9fbfe;
+  --ice-100: #f3f7fc;
+  --ice-200: #e2edf8;
+  --ice-300: #c9dcef;
+  --ink-600: #5b6470;
+  --lime-500: #a5c420;
+  --lime-700: #6f8616;
+  --color-border: #e4e8ed;
+  --font-display: "DM Sans", system-ui, sans-serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+  /* Fond animé clair : blanc, bleu ciel, touche de vert anis */
+  --shader-c0: #eef6dc;
+  --shader-c1: #f7fafd;
+  --shader-c2: #e6f2fd;
+  --shader-c3: #bfe1fb;
+  --shader-c4: #7fc4f5;
+  --shader-c5: #3a9de8;
+  --shader-vignette: 1;
+  --shader-texture: 0.6;
+}
+body { background: #f7fafd; color: #15181c; }
+h1, h2, h3, .display { font-weight: 500; letter-spacing: -0.03em; }
+.ghost { color: #1f7fd0; }
+.grain { opacity: .08; mix-blend-mode: multiply; }
+.shader-bg { background: radial-gradient(60% 60% at 12% 8%, rgba(58,142,224,.45), transparent 62%), radial-gradient(50% 50% at 10% 100%, rgba(165,196,32,.28), transparent 62%), #f7fafd; }
+
+/* Boutons en pilule */
+.btn { border-radius: 999px; }
+.btn__tile { border-radius: 50%; }
+.seg { border-radius: 999px; }
+.seg button { border-radius: 999px; }
+
+/* Connexion claire */
+.login { background: #f7fafd; color: var(--navy-900); }
+.login__card { border: 1px solid var(--color-border); box-shadow: 0 30px 70px -30px rgba(20, 35, 59, .35); }
+
+/* En-tête mobile clair */
+.top { color: var(--navy-900); }
+.avatar img { border-color: #fff; box-shadow: 0 4px 12px -4px rgba(20, 35, 59, .35); }
+.top__back { background: rgba(255, 255, 255, .7); border: 1px solid var(--color-border); }
+.top__back:hover { background: #fff; }
+.kpi { background: rgba(255, 255, 255, .72); border-color: var(--color-border); color: var(--navy-900); box-shadow: 0 4px 14px -8px rgba(20, 35, 59, .25); }
+.kpi strong { font-weight: 700; color: var(--electric-500); }
+.sheet { background: #f3f7fc; box-shadow: 0 -10px 30px -20px rgba(20, 35, 59, .3); }
+
+/* Dock mobile : pilule blanche */
+.dock { background: rgba(255, 255, 255, .92); border: 1px solid var(--color-border); box-shadow: 0 20px 40px -20px rgba(20, 35, 59, .45); }
+.dock a { color: #5b6470; }
+.dock a.is-active { background: var(--electric-500); color: #fff; }
+.dot-badge { background: var(--lime-500); box-shadow: 0 0 0 2px #fff; }
+.dock a.is-active .dot-badge { background: var(--lime-500); box-shadow: 0 0 0 2px var(--electric-500); }
+
+/* Pilule démo */
+.demo-pill { background: rgba(255, 255, 255, .85); color: var(--navy-900); border-color: var(--color-border); box-shadow: 0 8px 20px -12px rgba(20, 35, 59, .4); }
+.demo-pill button { background: var(--electric-500); color: #fff; }
+.demo-pill .icon { color: #fff; }
+
+/* Listes et cartes */
+.item { border-color: var(--color-border); box-shadow: 0 6px 18px -14px rgba(20, 35, 59, .35); }
+.item.is-selected { border-color: var(--electric-500); box-shadow: 0 0 0 3px rgba(31, 143, 224, .15); }
+.seg button[aria-pressed="true"], .tpls button[aria-pressed="true"] { background: var(--electric-500); border-color: var(--electric-500); }
+.block, .stat, .action { border: 1px solid var(--color-border); box-shadow: none; }
+.quote { border-left-color: var(--lime-500); }
+.note button { background: var(--electric-500); border-radius: 50%; }
+.p-convoyeur { background: #f1f7df; color: var(--lime-700); }
+
+/* Carte du trajet et statistique mise en avant : dégradé bleu ciel */
+.trip { background: linear-gradient(150deg, #1f8fe0, #1666b0 55%, #14233b); }
+.trip .grain { opacity: .1; mix-blend-mode: overlay; }
+.stat--accent { background: linear-gradient(150deg, #1f8fe0, #1666b0); }
+
+/* Desktop : barre latérale blanche */
+@media (min-width: 1000px) {
+  .side { background: #fff; color: var(--navy-900); border-right: 1px solid var(--color-border); }
+  .side__nav a, .side__nav button { color: #5b6470; }
+  .side__nav a:hover, .side__nav button:hover { background: #f3f7fc; color: var(--navy-900); }
+  .side__nav a.is-active { background: #eaf4fd; color: #1666b0; box-shadow: none; }
+  .side__nav a.is-active::before { content: ""; position: absolute; left: -18px; top: 10px; bottom: 10px; width: 4px; border-radius: 0 4px 4px 0; background: var(--lime-500); }
+  .side__nav a.is-active .count-badge { background: var(--electric-500); }
+  .side__new { border-color: rgba(31, 143, 224, .45); color: #1666b0; }
+  .side__new:hover { background: #eaf4fd; }
+  .side__user { background: #f3f7fc; }
+  .side__user:hover { background: #eaf4fd; }
+  .side__user small { color: #5b6470; }
+  .sheet { background: #f3f7fc; box-shadow: none; }
+  .demo-pill { background: rgba(255, 255, 255, .92); }
+  .panel-head__close { border: 1px solid var(--color-border); box-shadow: none; }
+}

@@ -9,7 +9,7 @@
   const I = (id) => `<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#${id}"/></svg>`;
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const KEY = 'alba-demo-v2';
+  const KEY = 'alba-demo-v3';
 
   /* ---------- Données ---------- */
   const P = {
@@ -27,7 +27,7 @@
       { id: 'd2', profil: 'particulier', nom: 'Claire Dubois', email: 'claire.dubois@exemple.fr', tel: '07 55 66 77 88', depart: 'Bordeaux', cpD: '33000', arrivee: 'Rueil-Malmaison', cpA: '92500', date: day(6), vehicule: 'SUV / 4x4', nb: 1, modele: 'Toyota RAV4', immat: '', moteur: 'Hybride', message: 'Achat chez un particulier, vendeur disponible le samedi.', statut: 'nouveau', lu: false, recu: ago(48), notes: [] },
       { id: 'd3', profil: 'loueur', societe: 'Loc Démo Mobilité', nom: 'Thomas Girard', email: 't.girard@exemple.fr', tel: '06 98 76 54 32', depart: 'Lyon', cpD: '69003', arrivee: 'Grenoble', cpA: '38000', date: day(1), vehicule: 'Utilitaire léger', nb: 1, modele: 'Renault Master', immat: 'EK-908-AB', moteur: 'Diesel', message: 'Véhicule de remplacement, urgent.', statut: 'relance', lu: true, recu: ago(60 * 26), prix: 340, notes: [{ t: ago(60 * 25), txt: 'Devis envoyé · 340 € HT', type: 'mail' }, { t: ago(120), txt: 'Pas de réponse, rappeler demain matin.', type: 'note' }] },
       { id: 'd4', profil: 'concession', societe: 'Garage Démo Automobiles', nom: 'Nadia Benali', email: 'n.benali@exemple.fr', tel: '01 23 45 67 89', depart: 'Versailles', cpD: '78000', arrivee: 'Orléans', cpA: '45000', date: day(2), vehicule: 'Citadine', nb: 1, modele: 'Renault Clio', immat: 'FR-203-PL', moteur: 'Essence', message: 'Livraison client avec mise en main.', statut: 'devis', lu: true, recu: ago(60 * 5), prix: 285, notes: [{ t: ago(60 * 4), txt: 'Devis envoyé · 285 € HT', type: 'mail' }] },
-      { id: 'd5', profil: 'particulier', nom: 'Marc Petit', email: 'marc.petit@exemple.fr', tel: '06 12 98 34 76', depart: 'Marseille', cpD: '13001', arrivee: 'Paris', cpA: '75015', date: day(9), vehicule: 'Berline', nb: 1, modele: 'BMW Série 3', immat: 'DL-551-TR', moteur: 'Essence', message: '', statut: 'devis', lu: true, recu: ago(60 * 30), prix: 690, notes: [{ t: ago(60 * 29), txt: 'Devis envoyé · 690 € HT', type: 'mail' }] },
+      { id: 'd5', profil: 'particulier', nom: 'Marc Petit', email: 'marc.petit@exemple.fr', tel: '06 12 98 34 76', depart: 'Marseille', cpD: '13001', arrivee: 'Paris', cpA: '75015', date: day(9), vehicule: 'Berline', nb: 1, modele: 'BMW Série 3', immat: 'DL-551-TR', moteur: 'Essence', message: '', statut: 'devis', lu: true, recu: ago(60 * 52), prix: 935, relanceAt: ago(30), notes: [{ t: ago(60 * 50), txt: 'Devis envoyé · 935 € HT', type: 'mail' }] },
       { id: 'd6', profil: 'flotte', societe: 'Parc Pro Exemple', nom: 'Sandrine Lefèvre', email: 's.lefevre@exemple.fr', tel: '06 44 55 66 77', depart: 'Rennes', cpD: '35000', arrivee: 'Nantes', cpA: '44000', date: day(-2), vehicule: 'Berline', nb: 5, modele: 'Skoda Octavia', immat: '', moteur: 'Diesel', message: 'Transfert inter-sites mensuel.', statut: 'gagne', lu: true, recu: ago(60 * 24 * 4), prix: 1150, notes: [{ t: ago(60 * 24 * 4), txt: 'Devis envoyé · 1 150 € HT', type: 'mail' }, { t: ago(60 * 24 * 3), txt: 'Devis accepté par téléphone 🎉', type: 'phone' }] },
       { id: 'd7', profil: 'concession', societe: 'Auto Exemple Distribution', nom: 'Hugo Fontaine', email: 'h.fontaine@exemple.fr', tel: '02 40 11 22 33', depart: 'Angers', cpD: '49000', arrivee: 'Tours', cpA: '37000', date: day(-5), vehicule: 'SUV / 4x4', nb: 2, modele: 'Kia Sportage', immat: '', moteur: 'Électrique', message: '', statut: 'perdu', lu: true, recu: ago(60 * 24 * 8), prix: 420, notes: [{ t: ago(60 * 24 * 6), txt: 'Client parti chez un concurrent (prix).', type: 'note' }] },
     ],
@@ -39,6 +39,14 @@
   });
   let db;
   try { db = JSON.parse(localStorage.getItem(KEY)) || seed(); } catch (e) { db = seed(); }
+  const D = window.AlbaDevis;
+  const nextNum = () => { db.seq = (db.seq || 41) + 1; return `DEV-${new Date().getFullYear()}-${String(db.seq).padStart(4, '0')}`; };
+  db.demandes.forEach((d) => {
+    if (d.prix && !d.devis) {
+      const sent = d.notes.find((n) => /Devis envoyé/.test(n.txt))?.t || d.recu;
+      d.devis = [{ num: nextNum(), date: sent, choix: { unitaire: Math.round(d.prix / (d.nb || 1)) }, ht: d.prix, statut: d.statut === 'gagne' ? 'accepte' : 'envoye' }];
+    }
+  });
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) {} badges(); };
 
   const timeAgo = (t) => {
@@ -128,13 +136,15 @@
           <div class="grain"></div>
           <div class="trip__tags"><span class="pill">${P[d.profil].label}</span><span class="pill">${S[d.statut]}</span></div>
           <div class="trip__route"><span class="trip__city">${esc(d.depart)}<small>${esc(d.cpD)}</small></span><span class="trip__line" aria-hidden="true"></span><span class="trip__city">${esc(d.arrivee)}<small>${esc(d.cpA)}</small></span></div>
-          <div class="trip__facts"><span>${I('calendar')}${fmtDate(d.date)}</span><span>${I('car')}${esc(d.vehicule)}${d.nb > 1 ? ` × ${d.nb}` : ''}</span>${d.prix ? `<span>${I('euro')}${euro(d.prix)}</span>` : ''}</div>
+          <div class="trip__facts"><span>${I('calendar')}${fmtDate(d.date)}</span><span>${I('car')}${esc(d.vehicule)}${d.nb > 1 ? ` × ${d.nb}` : ''}</span><span>${I('euro')}${d.prix ? euro(d.prix) : `Tarif conseillé ${euro(D.compute(d).ht)}`}</span></div>
         </section>
         <div class="actions">
           <a class="action" href="tel:${d.tel.replace(/\s/g, '')}" data-log="phone"><span class="action__ico">${I('phone')}</span>Appeler</a>
           <a class="action" href="${wa}" target="_blank" rel="noopener" data-log="whatsapp"><span class="action__ico">${I('chat')}</span>WhatsApp</a>
-          <button class="action action--primary" type="button" data-action="reply"><span class="action__ico">${I('euro')}</span>Faire le devis</button>
+          <button class="action" type="button" data-action="reply"><span class="action__ico">${I('mail')}</span>E-mail</button>
+          <button class="action action--primary" type="button" data-action="quote"><span class="action__ico">${I('euro')}</span>${d.devis?.length ? 'Nouveau devis' : 'Faire le devis'}</button>
         </div>
+        ${docs(d)}
         <section class="block"><p class="block__title">Avancement</p>
           <div class="progress ${d.statut === 'gagne' ? 'progress--won' : ''}">${steps.map(([k, l], i) => `<button type="button" data-status="${k}" class="${i <= level ? 'is-done' : ''}">${l}</button>`).join('')}</div>
           <div class="progress-alt"><button type="button" class="a-relance" data-status="relance" aria-pressed="${d.statut === 'relance'}">À relancer</button><button type="button" class="a-perdu" data-status="perdu" aria-pressed="${d.statut === 'perdu'}">Perdu</button></div>
@@ -147,6 +157,85 @@
         <section class="block"><p class="block__title">Suivi</p>${feed(d.notes)}${noteForm()}</section>
       </div>
     </article>`;
+  }
+
+  /* ---------- Devis générés ---------- */
+  const QS = { brouillon: 'Brouillon', envoye: 'Envoyé', accepte: 'Accepté' };
+  function docs(d) {
+    if (!d.devis?.length) return '';
+    return `<section class="block"><p class="block__title">Devis</p><div class="qdocs">${d.devis.slice().reverse().map((q) => `
+      <div class="qdocs__item"><span class="qdocs__ico">${I('file')}</span><span><strong>${q.num}</strong><small>${new Date(q.date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })} · ${euro(q.ht)} · <span class="qs-${q.statut}">${QS[q.statut]}</span>${q.relance && q.statut === 'envoye' ? ' · relance auto prévue' : ''}</small></span>
+        <span class="qdocs__btns"><button type="button" data-action="pdf" data-num="${q.num}" aria-label="Télécharger ${q.num}">${I('upload')}</button>${q.statut === 'envoye' ? `<button type="button" data-action="accept" data-num="${q.num}" class="qdocs__accept">Simuler l'accord client</button>` : ''}</span></div>`).join('')}</div></section>`;
+  }
+  const printDoc = (d, q) => { if (!D.print(d, D.compute(d, q.choix), q)) toast('Fenêtre bloquée', 'Autorisez les fenêtres pour télécharger le PDF.'); };
+
+  function openQuote(d) {
+    const num = `DEV-${new Date().getFullYear()}-${String((db.seq || 41) + 1).padStart(4, '0')}`; // attribué à l'enregistrement
+    const choix = { options: { plaque: d.profil !== 'particulier' }, relance: true };
+    const auto = D.compute(d);
+    choix.km = auto.km; choix.urgence = auto.isUrgent;
+    const render = (panel) => {
+      const q = D.compute(d, choix);
+      const meta = { num, date: Date.now() };
+      panel.innerHTML = `<span class="sheet-modal__grip"></span>
+        <div class="sheet-modal__head"><h2>Devis ${num}</h2><button class="close" type="button" data-close aria-label="Fermer">${I('x')}</button></div>
+        <p class="qauto">${I('zap')}Calculé automatiquement : ${q.km} km × ${D.eur(q.tarifKm)}/km (${esc(d.vehicule)})${q.isUrgent ? ' · urgence +20 %' : ''}${q.nb >= 3 ? ' · remise volume −10 %' : ''}. Tout reste modifiable.</p>
+        <div class="qcalc">
+          <label class="qrow"><span>Distance</span><span class="qin"><input type="number" min="1" step="5" value="${q.km}" data-q="km"> km</span></label>
+          <label class="qrow"><span>Prix par véhicule (HT)</span><span class="qin"><input type="number" min="0" step="5" value="${q.unitaire}" data-q="unitaire"> €</span></label>
+          <label class="setting"><span>Prise en charge urgente (48 h)<small>+20 %, détecté selon la date souhaitée</small></span><span class="toggle"><input type="checkbox" data-q="urgence" ${q.isUrgent ? 'checked' : ''}><span></span></span></label>
+          ${Object.entries(D.GRILLE.options).map(([k, o]) => `<label class="setting"><span>${o.label}<small>${o.prix ? `${D.eur(o.prix)} HT par véhicule` : o.note}</small></span><span class="toggle"><input type="checkbox" data-opt="${k}" ${choix.options[k] ? 'checked' : ''}><span></span></span></label>`).join('')}
+        </div>
+        <div class="qtotals"><p><span>Total HT</span><strong>${D.eur(q.ht)}</strong></p><p><span>TVA 20 %</span><span>${D.eur(q.tva)}</span></p><p class="qtotals__ttc"><span>Total TTC</span><strong>${D.eur(q.ttc)}</strong></p></div>
+        <div class="qprev" aria-label="Aperçu du devis"><div class="qprev__doc">${D.html(d, q, meta)}</div></div>
+        <label class="setting"><span>Relance automatique<small>E-mail de relance si pas de réponse sous 48 h</small></span><span class="toggle"><input type="checkbox" data-q="relance" ${choix.relance ? 'checked' : ''}><span></span></span></label>
+        <button class="btn btn--block" type="button" data-send-quote><span>Envoyer le devis à ${esc(first(d.nom))}</span><span class="btn__tile">${I('arrow-ur')}</span></button>
+        <div class="qsec"><button class="btn btn--simple btn--light" type="button" data-pdf>${I('upload')}Télécharger le PDF</button><a class="btn btn--simple btn--light" data-mailto href="#">${I('mail')}Ma messagerie</a></div>`;
+      // Aperçu à l'échelle du panneau
+      const prev = $('.qprev', panel);
+      requestAnimationFrame(() => prev.style.setProperty('--s', String(prev.clientWidth / 794)));
+      // Champs : recalcul en direct
+      $$('[data-q], [data-opt]', panel).forEach((el) => el.addEventListener('change', () => {
+        if (el.dataset.opt) choix.options[el.dataset.opt] = el.checked;
+        else if (el.dataset.q === 'urgence') { choix.urgence = el.checked; delete choix.unitaire; }
+        else if (el.dataset.q === 'relance') choix.relance = el.checked;
+        else if (el.dataset.q === 'km') { choix.km = Math.max(1, Number(el.value) || 1); delete choix.unitaire; }
+        else if (el.dataset.q === 'unitaire') choix.unitaire = Math.max(0, Number(el.value) || 0);
+        const y = panel.scrollTop; render(panel); panel.scrollTop = y;
+      }));
+      const record = (statut) => {
+        d.devis = d.devis || [];
+        let r = d.devis.find((x) => x.num === num);
+        const data = { num, date: Date.now(), choix: { ...choix, options: { ...choix.options } }, ht: q.ht, statut, relance: choix.relance };
+        if (r) Object.assign(r, data); else { nextNum(); d.devis.push(r = data); }
+        return r;
+      };
+      $('[data-pdf]', panel).addEventListener('click', () => { const r = record(d.devis?.find((x) => x.num === num)?.statut || 'brouillon'); save(); printDoc(d, r); });
+      $('[data-mailto]', panel).addEventListener('click', (e) => {
+        e.preventDefault();
+        const body = `Bonjour ${first(d.nom)},\n\nVeuillez trouver ci-joint notre devis ${num} pour le convoyage ${d.depart} → ${d.arrivee} : ${D.eur(q.ht)} HT (${D.eur(q.ttc)} TTC), assurance tous risques incluse.\n\nPour valider, il vous suffit de répondre « Bon pour accord » à cet e-mail.\n\nBelle journée,\nCarla — AlbA Convoyages`;
+        location.href = `mailto:${d.email}?subject=${encodeURIComponent(`Devis ${num} · Convoyage ${d.depart} → ${d.arrivee}`)}&body=${encodeURIComponent(body)}`;
+      });
+      $('[data-send-quote]', panel).addEventListener('click', () => {
+        record('envoye');
+        d.prix = q.ht; d.statut = 'devis';
+        d.relanceAt = choix.relance ? Date.now() + 48 * 3600000 : null;
+        d.notes.push({ t: Date.now(), txt: `Devis ${num} envoyé · ${euro(q.ht)} (PDF joint)${choix.relance ? ' · relance auto dans 48 h' : ''}`, type: 'mail' });
+        save(); closeModal(); route();
+        toast('Devis envoyé ✓', `${num} · ${euro(q.ht)} à ${d.email} (démo)`);
+      });
+    };
+    openModal('', render);
+  }
+
+  // Automatisation : relance des devis restés sans réponse 48 h après l'envoi
+  function autoRelances() {
+    const due = db.demandes.filter((d) => d.statut === 'devis' && d.relanceAt && d.relanceAt <= Date.now());
+    due.forEach((d) => {
+      d.relanceAt = null; d.statut = 'relance';
+      d.notes.push({ t: Date.now(), txt: 'Relance automatique envoyée (devis sans réponse depuis 48 h)', type: 'mail' });
+    });
+    if (due.length) { save(); setTimeout(() => toast(`${due.length} relance${due.length > 1 ? 's' : ''} automatique${due.length > 1 ? 's' : ''} envoyée${due.length > 1 ? 's' : ''}`, due.map((d) => d.societe || d.nom).join(', '), () => { location.hash = `#/demandes/${due[0].id}`; }), 900); }
   }
 
   /* ---------- Convoyeurs ---------- */
@@ -217,7 +306,6 @@
   modal.addEventListener('click', (e) => { if (e.target === modal || e.target.closest('[data-close]')) closeModal(); });
 
   const TPL = {
-    devis: ['Devis', (d, p) => `Bonjour ${first(d.nom)},\n\nMerci pour votre demande. Voici notre proposition pour le convoyage de votre ${d.vehicule.toLowerCase()}${d.nb > 1 ? ` (× ${d.nb})` : ''} de ${d.depart} à ${d.arrivee}, le ${fmtDate(d.date)} :\n\n• ${p ? euro(p) : '… € HT'}, assurance tous risques incluse\n• État des lieux photo au départ et à l'arrivée\n• Suivi GPS en temps réel\n\nPour valider, répondez simplement à cet e-mail.\n\nBelle journée,\nCarla — AlbA Convoyages`],
     infos: ['Infos manquantes', (d) => `Bonjour ${first(d.nom)},\n\nMerci pour votre demande. Pour vous envoyer un devis précis, pourriez-vous me préciser les adresses exactes et les créneaux d'accès ?\n\nBelle journée,\nCarla — AlbA Convoyages`],
     relance: ['Relance', (d) => `Bonjour ${first(d.nom)},\n\nJe reviens vers vous au sujet de notre devis. Avez-vous pu en prendre connaissance ? Je reste disponible pour en parler.\n\nBelle journée,\nCarla — AlbA Convoyages`],
   };
@@ -355,6 +443,16 @@
     switch (t.dataset.action) {
       case 'simulate': if (!$('#app').hidden) simulate(); else toast('Connectez-vous', "La simulation fonctionne une fois dans l'app."); break;
       case 'reply': if (item) openReply(item, view === 'convoyeurs'); break;
+      case 'quote': if (item) openQuote(item); break;
+      case 'pdf': { const q = item?.devis?.find((x) => x.num === t.dataset.num); if (q) printDoc(item, q); break; }
+      case 'accept': {
+        const q = item?.devis?.find((x) => x.num === t.dataset.num);
+        if (!q) break;
+        q.statut = 'accepte'; item.statut = 'gagne'; item.relanceAt = null;
+        item.notes.push({ t: Date.now(), txt: `Devis ${q.num} accepté en ligne par le client ✍️`, type: 'note' });
+        save(); route(); toast('Devis accepté 🎉', `${q.num} · ${euro(q.ht)} · ${item.societe || item.nom}`);
+        break;
+      }
       case 'profile': openProfile(); break;
       case 'reset': db = seed(); save(); closeModal(); route(); toast('Démo réinitialisée', 'Les données fictives sont revenues à zéro.'); break;
       case 'logout': closeModal(); try { sessionStorage.removeItem('alba-demo-auth'); } catch (err) {} showLogin(); break;
@@ -383,9 +481,11 @@
     else $('.split__detail')?.scrollTo(0, 0);
   });
 
+  document.head.insertAdjacentHTML('beforeend', `<style>${D.CSS}</style>`);
+
   /* ---------- Connexion (simulée) ---------- */
   function showLogin() { $('#app').hidden = true; $('#login').hidden = false; }
-  function showApp() { $('#login').hidden = true; $('#app').hidden = false; badges(); route(); }
+  function showApp() { $('#login').hidden = true; $('#app').hidden = false; badges(); route(); autoRelances(); }
   $('#login-form').addEventListener('submit', (e) => {
     e.preventDefault();
     const label = $('#login-form .btn span');

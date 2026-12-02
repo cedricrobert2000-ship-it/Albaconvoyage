@@ -6,17 +6,17 @@
   <title>AlbA Demandes — démo</title>
   <meta name="description" content="Démonstration de l'application de gestion des demandes AlbA Convoyages (données fictives).">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#0e285d">
+  <meta name="theme-color" content="#f7fafd">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="assets/icon-192.png">
   <link rel="apple-touch-icon" href="assets/icon-192.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="AlbA">
-  <link rel="preload" href="assets/fonts/mona-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/golos-text-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/dm-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/tokens.css">
   <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="theme.css">
 </head>
 <body>
 
@@ -25,7 +25,7 @@
     <div class="shader-bg" data-shader-light="0.85,1.1" data-shader-level="0" data-shader-vignette="0.7"></div>
     <div class="grain"></div>
     <div class="login__inner">
-      <img class="login__logo" src="assets/logo-alba-blanc-260.webp" alt="AlbA Convoyages" width="130" height="52">
+      <img class="login__logo" src="assets/logo-alba-260.webp" alt="AlbA Convoyages" width="130" height="52">
       <h1 class="display">Espace équipe<span class="ghost">Vos demandes, partout.</span></h1>
       <form class="login__card" id="login-form" novalidate>
         <label class="field"><span>E-mail</span><input class="input" type="email" name="email" value="carla@albaconvoyages.fr" autocomplete="email" required></label>
@@ -38,7 +38,7 @@
   <!-- Application -->
   <div class="app" id="app" hidden>
     <aside class="side" aria-label="Navigation">
-      <img class="side__logo" src="assets/logo-alba-blanc-260.webp" alt="AlbA Convoyages" width="110" height="44">
+      <img class="side__logo" src="assets/logo-alba-260.webp" alt="AlbA Convoyages" width="110" height="44">
       <nav class="side__nav">
         <a href="#/demandes" data-nav="demandes"><svg class="icon"><use href="assets/icons.svg#mail"/></svg><span>Demandes</span><b class="count-badge" data-count-badge="demandes"></b></a>
         <a href="#/convoyeurs" data-nav="convoyeurs"><svg class="icon"><use href="assets/icons.svg#users"/></svg><span>Convoyeurs</span><b class="count-badge" data-count-badge="convoyeurs"></b></a>
@@ -53,7 +53,7 @@
       <div class="grain"></div>
       <div class="top__inner">
         <div class="top__bar">
-          <img class="top__logo" src="assets/logo-alba-blanc-260.webp" alt="AlbA Convoyages" width="88" height="35">
+          <img class="top__logo" src="assets/logo-alba-260.webp" alt="AlbA Convoyages" width="88" height="35">
           <button class="avatar" type="button" data-action="profile" aria-label="Profil et réglages"><img src="assets/carla-avatar.webp" alt="" width="40" height="40"></button>
         </div>
         <div class="top__hero" id="top-hero"></div>
@@ -74,6 +74,7 @@
   <div class="sheet-modal" id="modal" hidden></div>
 
   <script src="assets/hero-shader.js" defer></script>
+  <script src="devis.js" defer></script>
   <script src="app.js" defer></script>
 </body>
 </html>

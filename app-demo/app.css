@@ -354,3 +354,39 @@ ul { list-style: none; padding: 0; }
   .side__nav button:hover { background: rgba(255,255,255,.08); color: var(--white); }
 }
 @media (min-width: 1000px) { .toasts { top: auto; bottom: 20px; left: 284px; right: auto; width: 360px; } }
+
+/* ==========================================================================
+   Devis automatisés : panneau de génération, aperçu A4, liste des devis
+   ========================================================================== */
+.actions { grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.qauto { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 14px; background: #f1f7df; color: #4f6110; font-size: 13px; line-height: 1.45; }
+.qauto .icon { flex: none; width: 16px; height: 16px; margin-top: 2px; }
+.qcalc { display: grid; }
+.qrow { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--color-border); font-size: 14px; }
+.qin { display: inline-flex; align-items: center; gap: 6px; color: var(--ink-600); }
+.qin input { width: 96px; min-height: 42px; padding: 0 12px; border-radius: 12px; border: 1px solid var(--color-border-strong); font: inherit; font-size: 16px; font-weight: 500; text-align: right; color: var(--navy-900); background: #fff; }
+.qin input:focus { outline: none; border-color: var(--electric-500); box-shadow: 0 0 0 4px rgba(31, 143, 224, .14); }
+.qtotals { display: grid; gap: 6px; padding: 14px 16px; border-radius: 16px; background: var(--ice-100); font-size: 14px; }
+.qtotals p { display: flex; justify-content: space-between; }
+.qtotals__ttc { padding-top: 8px; border-top: 1px solid var(--color-border); font-size: 17px; }
+.qtotals__ttc strong { color: var(--electric-500); }
+.qprev { position: relative; height: calc(1123px * var(--s, .5)); overflow: hidden; border-radius: 12px; border: 1px solid var(--color-border); background: #fff; box-shadow: 0 10px 30px -20px rgba(20, 35, 59, .5); }
+.qprev__doc { position: absolute; top: 0; left: 0; transform: scale(var(--s, .5)); transform-origin: top left; pointer-events: none; }
+.qsec { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.qsec .btn { justify-content: center; gap: 8px; }
+.qsec .icon { width: 17px; height: 17px; }
+.qdocs { display: grid; gap: 8px; }
+.qdocs__item { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 14px; background: var(--ice-100); }
+.qdocs__ico { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: #fff; color: var(--electric-500); }
+.qdocs__ico .icon { width: 18px; height: 18px; }
+.qdocs__item strong { display: block; font-size: 14px; }
+.qdocs__item small { font-size: 12px; color: var(--ink-600); }
+.qdocs__btns { grid-column: 1 / -1; display: flex; gap: 8px; flex-wrap: wrap; }
+.qdocs__btns button { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 14px; border-radius: 999px; background: #fff; border: 1px solid var(--color-border); font-size: 13px; font-weight: 500; }
+.qdocs__btns button .icon { width: 15px; height: 15px; transform: rotate(180deg); }
+.qdocs__btns button[data-action="pdf"]::after { content: "PDF"; }
+.qdocs__accept { background: #f1f7df !important; border-color: #d9e8a8 !important; color: #4f6110; }
+.qs-envoye { color: #1666b0; font-weight: 500; }
+.qs-accepte { color: #12663f; font-weight: 500; }
+.qs-brouillon { color: var(--ink-600); }
+@media (min-width: 600px) { .qdocs__item { grid-template-columns: auto 1fr auto; } .qdocs__btns { grid-column: auto; } }
