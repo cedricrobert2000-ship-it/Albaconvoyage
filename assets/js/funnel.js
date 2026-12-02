@@ -73,9 +73,13 @@
 
   // Choix : on avance automatiquement après un court retour visuel
   form.addEventListener('change', (e) => { e.target.closest('.field')?.classList.remove('is-invalid'); });
+  // Un appui (doigt ou souris) sur un choix, même déjà sélectionné, passe à la question suivante.
+  // On repère l'appui lui-même : Safari iOS transmet le clic du libellé au bouton radio sans
+  // compteur de clic (detail = 0), on ne peut donc pas s'y fier. Au clavier, Entrée fait avancer.
+  let pressed = 0;
+  form.addEventListener('pointerdown', (e) => { if (e.target.closest('.fchoice')) pressed = Date.now(); });
   form.addEventListener('click', (e) => {
-    // Un clic sur un choix (même déjà sélectionné, après un retour) passe à la question suivante
-    if (e.target.matches('input[type="radio"]') && e.detail !== 0) setTimeout(next, reduce ? 0 : 260);
+    if (e.target.matches('input[type="radio"]') && (e.detail > 0 || Date.now() - pressed < 1500)) { pressed = 0; setTimeout(next, reduce ? 0 : 260); }
     if (e.target.closest('[data-next]')) { e.preventDefault(); next(); }
     if (e.target.closest('[data-back]')) { e.preventDefault(); show(current - 1, -1); }
   });

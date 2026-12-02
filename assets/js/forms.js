@@ -233,6 +233,7 @@
         li.firstChild.textContent = item.label;
         li.lastChild.textContent = item.sub || '';
         li.addEventListener('mousedown', (e) => { e.preventDefault(); choose(i); });
+        li.addEventListener('click', () => choose(i)); // iOS Safari : le tap n'envoie pas toujours mousedown à temps
         list.appendChild(li);
       });
       list.hidden = !items.length;
@@ -261,7 +262,7 @@
       else if (e.key === 'Enter' && active >= 0) { e.preventDefault(); choose(active); }
       else if (e.key === 'Escape') { e.preventDefault(); close(); }
     });
-    input.addEventListener('blur', () => setTimeout(close, 120));
+    input.addEventListener('blur', () => setTimeout(close, 250));
   });
 
   /* ---------- 4. Widget de devis du hero : messages d'erreur dans le widget ---------- */
