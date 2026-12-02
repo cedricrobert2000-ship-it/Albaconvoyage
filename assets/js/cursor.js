@@ -7,7 +7,7 @@
 (() => {
   'use strict';
   const root = document.documentElement;
-  if (!root.classList.contains('theme-clair')) return;
+  if (!root.classList.contains('theme-clair') || document.querySelector('[data-game]')) return; // le mini-jeu a sa propre voiture
   if (!matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   const car = document.createElement('div');

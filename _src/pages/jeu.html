@@ -1,0 +1,47 @@
+<!--meta {"title": "Mission convoyage : le mini-jeu | AlbA Convoyages", "description": "Livrez la voiture à bon port : esquivez les obstacles et passez le péage. Un mini-jeu AlbA Convoyages.", "layout": "layout-funnel.html", "head_extra": "  <link rel=\"stylesheet\" href=\"assets/css/game.css\">\n  <script src=\"assets/js/game.js\" defer></script>"} -->
+    <!-- Mini-jeu (pour le fun) : page cachée, non indexée, hors menus et sitemap. -->
+    <div class="game" data-game>
+      <div class="game__hud" aria-live="polite">
+        <div class="game__route">
+          <span>Rueil-Malmaison</span>
+          <div class="game__track"><span class="game__fill"></span><span class="game__car-dot"></span></div>
+          <span>Lyon</span>
+        </div>
+        <div class="game__stats">
+          <span class="game__km"><b data-km>465</b> km restants</span>
+          <span class="game__lives" data-lives aria-label="3 vies"></span>
+        </div>
+      </div>
+
+      <canvas class="game__canvas" aria-label="Route du mini-jeu : déplacez la voiture pour esquiver les obstacles"></canvas>
+
+      <!-- Écrans : départ, perdu, livré -->
+      <div class="game__screen" data-screen="start">
+        <p class="eyebrow">Mini-jeu</p>
+        <h1 class="game__title">Mission convoyage</h1>
+        <p class="game__text">Livrez la voiture de Rueil-Malmaison à Lyon. Esquivez les obstacles et passez chaque <strong>péage par la voie verte</strong>.</p>
+        <ul class="game__help">
+          <li>{{icon:arrow-l}}{{icon:chev-r}}<span><b>Mobile</b> : glissez le doigt</span></li>
+          <li>{{icon:compass}}<span><b>Ordinateur</b> : souris ou flèches</span></li>
+        </ul>
+        <button class="btn" type="button" data-start>Prendre la route{{arrow}}</button>
+      </div>
+      <div class="game__screen" data-screen="lost" hidden>
+        <p class="eyebrow">Mission interrompue</p>
+        <h2 class="game__title">Le véhicule a besoin d'un passage au garage</h2>
+        <p class="game__text">Vous étiez à <b data-left>0</b> km de Lyon. Nos convoyeurs, eux, livrent sans une rayure.</p>
+        <div class="game__actions">
+          <button class="btn" type="button" data-start>Réessayer{{arrow}}</button>
+          <a class="link-arrow" href="demande.html">Confier un vrai convoyage{{icon:arrow-ur}}</a>
+        </div>
+      </div>
+      <div class="game__screen" data-screen="won" hidden>
+        <span class="form-success__icon">{{icon:check}}</span>
+        <h2 class="game__title">Livré à Lyon&nbsp;!</h2>
+        <p class="game__text">Mission accomplie en <b data-time>0</b> s avec <b data-dodged>0</b> obstacles évités. État des lieux : <b data-state>parfait</b>.</p>
+        <div class="game__actions">
+          <button class="btn" type="button" data-start>Rejouer{{arrow}}</button>
+          <a class="link-arrow" href="demande.html">Demander un devis{{icon:arrow-ur}}</a>
+        </div>
+      </div>
+    </div>

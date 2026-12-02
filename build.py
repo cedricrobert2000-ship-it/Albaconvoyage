@@ -162,7 +162,7 @@ def asset_version() -> str:
     """Empreinte des CSS/JS/icônes : change dès qu'un fichier change,
     ce qui force les navigateurs à recharger la nouvelle version (cache busting)."""
     h = hashlib.sha1()
-    for f in sorted([*map(ROOT.joinpath, CSS_SOURCES + JS_SOURCES), *ROOT.glob("assets/css/theme-*.css"), ROOT / "assets/css/funnel.css", ROOT / "assets/img/icons.svg"]):
+    for f in sorted([*map(ROOT.joinpath, CSS_SOURCES + JS_SOURCES), *ROOT.glob("assets/css/theme-*.css"), ROOT / "assets/css/funnel.css", ROOT / "assets/css/game.css", ROOT / "assets/js/game.js", ROOT / "assets/img/icons.svg"]):
         h.update(f.read_bytes())
     return h.hexdigest()[:8]
 

@@ -1,0 +1,52 @@
+/* ==========================================================================
+   Mini-jeu « Mission convoyage » (jeu.html) — nouvelle charte
+   ========================================================================== */
+.funnel-main:has(.game) { padding: 0; place-items: stretch; overflow: hidden; }
+.game { position: relative; display: grid; grid-template-rows: auto 1fr; height: 100%; min-height: 0; }
+.game__hud { display: grid; gap: 8px; width: min(480px, 100%); margin: 0 auto; padding: 2px 16px 10px; color: var(--navy-900); transition: color .8s; }
+.game__route { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; font-size: var(--fs-xs); font-weight: 500; }
+.game__track { position: relative; height: 6px; border-radius: 6px; background: rgba(20, 35, 59, .15); transition: background .8s; }
+.game__fill { position: absolute; inset: 0 auto 0 0; width: 0; border-radius: inherit; background: var(--navy-900); transition: background .8s; }
+.game__car-dot { position: absolute; top: 50%; left: 0; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: var(--electric-500); border: 3px solid var(--white); box-shadow: 0 2px 8px rgba(20, 35, 59, .3); }
+.game__stats { display: flex; align-items: center; justify-content: space-between; font-size: var(--fs-sm); }
+.game__km b { font-weight: 700; font-variant-numeric: tabular-nums; }
+.game__lives { display: flex; gap: 6px; }
+.game__lives i { width: 22px; height: 12px; border-radius: 4px; background: var(--electric-500); box-shadow: inset 0 0 0 2px rgba(255,255,255,.5); }
+.game__lives i.is-lost { background: rgba(20, 35, 59, .18); box-shadow: none; }
+
+.game__canvas { display: block; width: 100%; height: 100%; min-height: 0; touch-action: none; -webkit-user-select: none; user-select: none; }
+.game.is-playing .game__canvas { cursor: none; }
+
+/* Écrans de départ / fin */
+.game__screen {
+  position: absolute; inset: 0; z-index: 2; display: grid; place-content: center; justify-items: center; gap: 14px;
+  padding: 24px; text-align: center; background: rgba(247, 250, 253, .9);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); animation: fstep-in .45s var(--ease-out) both;
+}
+.game__screen[hidden] { display: none; }
+.game__screen .eyebrow { color: var(--color-text-muted); }
+.game__title { font-family: var(--font-display); font-size: clamp(1.9rem, 1.3rem + 2.4vw, 3rem); font-weight: 500; letter-spacing: -0.03em; line-height: 1.08; color: var(--navy-900); max-width: 16ch; }
+.game__text { max-width: 38ch; color: var(--color-text-muted); font-size: var(--fs-md); }
+.game__text strong, .game__text b { color: var(--navy-900); font-weight: 500; }
+.game__help { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.game__help li { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px; background: var(--white); border: 1px solid var(--color-border); font-size: var(--fs-xs); color: var(--color-text-muted); }
+.game__help .icon { width: 15px; height: 15px; color: var(--electric-500); }
+.game__help b { color: var(--navy-900); font-weight: 500; }
+.game__actions { display: grid; justify-items: center; gap: 16px; margin-top: 4px; }
+.game__screen .form-success__icon { background: rgba(18, 102, 63, .12); color: #12663f; }
+
+/* Choc : la route tremble */
+.game.is-shake .game__canvas { animation: game-shake .35s; }
+@keyframes game-shake { 20% { transform: translateX(-6px); } 40% { transform: translateX(5px); } 60% { transform: translateX(-3px); } 80% { transform: translateX(2px); } }
+
+/* Nuit : voile sur le fond animé, textes du haut en clair */
+.game__veil { position: fixed; inset: 0; z-index: -1; background: radial-gradient(120% 80% at 50% 0%, #13294a, #060e1e 70%); opacity: 0; pointer-events: none; }
+.is-night .game__hud { color: var(--white); }
+.is-night .game__track { background: rgba(255, 255, 255, .22); }
+.is-night .game__fill { background: var(--white); }
+.is-night .game__lives i.is-lost { background: rgba(255, 255, 255, .2); }
+.funnel-top__logo, .funnel-top__phone { transition: filter .8s, color .8s; }
+.is-night .funnel-top__logo { filter: brightness(0) invert(1); }
+.is-night .funnel-top__phone, .is-night .funnel-top__phone .icon { color: var(--white); }
+
+@media (prefers-reduced-motion: reduce) { .game.is-shake .game__canvas { animation: none; } }
