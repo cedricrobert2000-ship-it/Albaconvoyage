@@ -9,7 +9,15 @@
 .game__fill { position: absolute; inset: 0 auto 0 0; width: 0; border-radius: inherit; background: var(--navy-900); transition: background .8s; }
 .game__car-dot { position: absolute; top: 50%; left: 0; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: var(--electric-500); border: 3px solid var(--white); box-shadow: 0 2px 8px rgba(20, 35, 59, .3); }
 .game__stats { display: flex; align-items: center; justify-content: space-between; font-size: var(--fs-sm); }
-.game__km b { font-weight: 700; font-variant-numeric: tabular-nums; }
+.game__route b, .game__speed b { font-weight: 700; font-variant-numeric: tabular-nums; }
+.game__speed b { font-size: var(--fs-lg); }
+.game__parcels { display: flex; gap: 4px; }
+.game__parcels i { width: 15px; height: 13px; border-radius: 3px; border: 1.5px dashed rgba(20, 35, 59, .4); }
+.game__parcels i.is-on { border: 0; background: #c98a4b; box-shadow: inset 0 4px 0 #e7b37a, inset 6px 0 0 -4px #f6e3b4; }
+.is-night .game__parcels i { border-color: rgba(255, 255, 255, .45); }
+.game__night-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px; background: #0b1626; color: #fff; font-size: var(--fs-sm); font-weight: 500; }
+.game__night-btn .icon { width: 16px; height: 16px; color: #ffd43b; }
+.game__night-btn:hover { background: #13294a; }
 .game__lives { display: flex; gap: 6px; }
 .game__lives i { width: 22px; height: 12px; border-radius: 4px; background: var(--electric-500); box-shadow: inset 0 0 0 2px rgba(255,255,255,.5); }
 .game__lives i.is-lost { background: rgba(20, 35, 59, .18); box-shadow: none; }
@@ -20,7 +28,7 @@
 /* Écrans de départ / fin */
 .game__screen {
   position: absolute; inset: 0; z-index: 2; display: grid; place-content: center; justify-items: center; gap: 14px;
-  padding: 24px; text-align: center; background: rgba(247, 250, 253, .9);
+  padding: 24px; text-align: center; background: rgba(247, 250, 253, .96);
   -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); animation: fstep-in .45s var(--ease-out) both;
 }
 .game__screen[hidden] { display: none; }
