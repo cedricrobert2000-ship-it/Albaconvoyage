@@ -1,0 +1,135 @@
+<!--meta {"title": "Votre devis convoyage en 1 minute | AlbA Convoyages", "description": "Répondez à quelques questions et recevez votre devis de convoyage en 30 minutes. Gratuit et sans engagement.", "layout": "layout-funnel.html", "head_extra": ""} -->
+    <!--
+      Page d'atterrissage Google Ads, hors menus et hors sitemap.
+      URL des annonces : demande.html?profil=pro  ou  demande.html?profil=particulier
+      Sans paramètre, la première question demande « Vous êtes… ».
+      Chaque écran porte data-for="pro" / "particulier" (ou rien = pour tous).
+    -->
+    <div class="funnel" data-site-url="index.html">
+      <div class="funnel__intro">
+        <p class="funnel__title">Votre devis convoyage <span>en 1&nbsp;minute</span></p>
+        <p class="funnel__trust">{{stars}}<span>5/5 Google · Réponse en 30 min · Assurance tous risques</span></p>
+      </div>
+
+      <form class="funnel__card" data-funnel data-subject="Demande de devis — Google Ads" novalidate>
+        <div class="funnel__bar">
+          <button class="funnel__back" type="button" data-back aria-label="Question précédente">{{icon:arrow-l}}</button>
+          <div class="funnel__progress" role="progressbar" aria-label="Progression" aria-valuemin="0" aria-valuemax="100"><span></span></div>
+          <span class="funnel__count" aria-live="polite"></span>
+        </div>
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true">
+
+        <!-- 0. Profil (seulement si l'annonce ne le précise pas) -->
+        <section class="fstep" data-step="profil">
+          <h1 class="fstep__q">Vous êtes…</h1>
+          <div class="fchoices">
+            <label class="fchoice"><input type="radio" name="profil" value="Professionnel" data-label="Profil" required><span>{{icon:layers}}<b>Un professionnel</b><small>Flotte, concession, loueur…</small></span></label>
+            <label class="fchoice"><input type="radio" name="profil" value="Particulier" data-label="Profil"><span>{{icon:user-check}}<b>Un particulier</b><small>Achat, vente, déménagement</small></span></label>
+          </div>
+        </section>
+
+        <!-- Pro : activité -->
+        <section class="fstep" data-step="activite" data-for="pro">
+          <h2 class="fstep__q">Quelle est votre activité&nbsp;?</h2>
+          <div class="fchoices">
+            <label class="fchoice"><input type="radio" name="activite" value="Gestionnaire de flotte" data-label="Activité" required><span>{{icon:layers}}<b>Gestion de flotte</b></span></label>
+            <label class="fchoice"><input type="radio" name="activite" value="Concession / garage" data-label="Activité"><span>{{icon:car}}<b>Concession / garage</b></span></label>
+            <label class="fchoice"><input type="radio" name="activite" value="Loueur / assureur" data-label="Activité"><span>{{icon:key}}<b>Loueur / assureur</b></span></label>
+            <label class="fchoice"><input type="radio" name="activite" value="Autre professionnel" data-label="Activité"><span>{{icon:users}}<b>Autre activité</b></span></label>
+          </div>
+        </section>
+
+        <!-- Particulier : projet -->
+        <section class="fstep" data-step="projet" data-for="particulier">
+          <h2 class="fstep__q">Quel est votre projet&nbsp;?</h2>
+          <div class="fchoices">
+            <label class="fchoice"><input type="radio" name="projet" value="Achat d'un véhicule" data-label="Projet" required><span>{{icon:key}}<b>J'achète un véhicule</b></span></label>
+            <label class="fchoice"><input type="radio" name="projet" value="Vente d'un véhicule" data-label="Projet"><span>{{icon:euro}}<b>Je vends un véhicule</b></span></label>
+            <label class="fchoice"><input type="radio" name="projet" value="Déménagement" data-label="Projet"><span>{{icon:route}}<b>Je déménage</b></span></label>
+            <label class="fchoice"><input type="radio" name="projet" value="Autre besoin" data-label="Projet"><span>{{icon:compass}}<b>Autre besoin</b></span></label>
+          </div>
+        </section>
+
+        <!-- Pro : volume -->
+        <section class="fstep" data-step="volume" data-for="pro">
+          <h2 class="fstep__q">Combien de véhicules à déplacer&nbsp;?</h2>
+          <div class="fchoices fchoices--compact">
+            <label class="fchoice"><input type="radio" name="volume" value="1" data-label="Nombre de véhicules" required><span><b>1</b></span></label>
+            <label class="fchoice"><input type="radio" name="volume" value="2 à 5" data-label="Nombre de véhicules"><span><b>2 à 5</b></span></label>
+            <label class="fchoice"><input type="radio" name="volume" value="6 à 20" data-label="Nombre de véhicules"><span><b>6 à 20</b></span></label>
+            <label class="fchoice"><input type="radio" name="volume" value="Plus de 20 (récurrent)" data-label="Nombre de véhicules"><span><b>Plus de 20</b></span></label>
+          </div>
+        </section>
+
+        <!-- Trajet -->
+        <section class="fstep" data-step="depart">
+          <h2 class="fstep__q"><label for="f-depart">D'où part le véhicule&nbsp;?</label></h2>
+          <div class="field ffield ffield--from"><input class="input" id="f-depart" name="depart" data-label="Départ" required data-autocomplete="commune" placeholder="Ville ou code postal" enterkeyhint="next"><p class="field__error">Indiquez la ville de départ.</p></div>
+          <button class="btn btn--block" type="button" data-next>Continuer{{arrow}}</button>
+        </section>
+        <section class="fstep" data-step="arrivee">
+          <h2 class="fstep__q"><label for="f-arrivee">Où doit-il être livré&nbsp;?</label></h2>
+          <div class="field ffield ffield--to"><input class="input" id="f-arrivee" name="arrivee" data-label="Livraison" required data-autocomplete="commune" placeholder="Ville ou code postal" enterkeyhint="next"><p class="field__error">Indiquez la ville de livraison.</p></div>
+          <p class="route-estimate" data-route-estimate hidden>{{icon:route}}<span></span></p>
+          <button class="btn btn--block" type="button" data-next>Continuer{{arrow}}</button>
+        </section>
+
+        <!-- Délai -->
+        <section class="fstep" data-step="delai">
+          <h2 class="fstep__q">Pour quand&nbsp;?</h2>
+          <div class="fchoices">
+            <label class="fchoice"><input type="radio" name="delai" value="Urgent (24 à 48 h)" data-label="Délai" required><span>{{icon:zap}}<b>Urgent</b><small>sous 24 à 48 h</small></span></label>
+            <label class="fchoice"><input type="radio" name="delai" value="Cette semaine" data-label="Délai"><span>{{icon:calendar}}<b>Cette semaine</b></span></label>
+            <label class="fchoice"><input type="radio" name="delai" value="Dans le mois" data-label="Délai"><span>{{icon:clock}}<b>Dans le mois</b></span></label>
+            <label class="fchoice"><input type="radio" name="delai" value="Pas encore décidé" data-label="Délai"><span>{{icon:compass}}<b>Pas encore décidé</b></span></label>
+          </div>
+        </section>
+
+        <!-- Véhicule -->
+        <section class="fstep" data-step="vehicule">
+          <h2 class="fstep__q">Quel type de véhicule&nbsp;?</h2>
+          <div class="fchoices">
+            <label class="fchoice"><input type="radio" name="vehicule" value="Citadine" data-label="Type de véhicule" required><span>{{icon:car}}<b>Citadine</b></span></label>
+            <label class="fchoice"><input type="radio" name="vehicule" value="Berline / SUV" data-label="Type de véhicule"><span>{{icon:car}}<b>Berline / SUV</b></span></label>
+            <label class="fchoice"><input type="radio" name="vehicule" value="Utilitaire léger (≤ 3,5 t)" data-label="Type de véhicule"><span>{{icon:truck}}<b>Utilitaire</b><small>jusqu'à 3,5 t</small></span></label>
+            <label class="fchoice"><input type="radio" name="vehicule" value="Plusieurs types" data-label="Type de véhicule"><span>{{icon:layers}}<b>Plusieurs types</b></span></label>
+          </div>
+        </section>
+
+        <!-- Pro : société -->
+        <section class="fstep" data-step="societe" data-for="pro">
+          <h2 class="fstep__q"><label for="f-societe">Le nom de votre société&nbsp;?</label></h2>
+          <div class="field ffield"><input class="input" id="f-societe" name="societe" data-label="Société" required data-autocomplete="entreprise" placeholder="Ex. Ayvens, Garage Martin…" enterkeyhint="next"><input type="hidden" name="siret" data-label="SIRET"><p class="field__error">Indiquez le nom de votre société.</p></div>
+          <button class="btn btn--block" type="button" data-next>Continuer{{arrow}}</button>
+        </section>
+
+        <!-- Coordonnées -->
+        <section class="fstep" data-step="contact">
+          <h2 class="fstep__q">Où vous envoyer le devis&nbsp;?</h2>
+          <div class="fgrid">
+            <div class="field"><label class="sr-only" for="f-nom">Nom et prénom</label><input class="input" id="f-nom" name="nom" data-label="Nom et prénom" required data-format="nom" autocomplete="name" placeholder="Nom et prénom"><p class="field__error">Indiquez votre nom.</p></div>
+            <div class="field"><label class="sr-only" for="f-tel">Téléphone</label><input class="input" type="tel" id="f-tel" name="telephone" data-label="Téléphone" required autocomplete="tel" inputmode="tel" placeholder="Téléphone"><p class="field__error">Numéro de téléphone invalide.</p></div>
+            <div class="field"><label class="sr-only" for="f-email">E-mail</label><input class="input" type="email" id="f-email" name="email" data-label="E-mail" required autocomplete="email" placeholder="E-mail" enterkeyhint="send"><p class="field__error">Adresse e-mail invalide.</p></div>
+          </div>
+          <div class="checkbox-field field">
+            <label class="checkbox"><input type="checkbox" name="rgpd" value="Accepté" data-label="Consentement RGPD" required><span>J'accepte que mes données servent à traiter ma demande (<a href="mentions-legales.html#confidentialite" target="_blank">confidentialité</a>).</span></label>
+            <p class="field__error">Merci de cocher pour envoyer la demande.</p>
+          </div>
+          <button class="btn btn--block" type="submit">Recevoir mon devis gratuit{{arrow}}</button>
+        </section>
+
+        <p class="funnel__note">{{icon:lock}}Gratuit et sans engagement · données jamais revendues</p>
+      </form>
+
+      <!-- Fin du parcours -->
+      <div class="funnel__card fdone" hidden tabindex="-1">
+        <span class="form-success__icon">{{icon:check}}</span>
+        <h2 class="fstep__q">Merci<span data-done-name></span>, c'est envoyé&nbsp;!</h2>
+        <p class="fdone__text">Carla ou Fabrice vous envoie votre devis <strong>sous 30 minutes</strong> (lun.–sam., 8h30–19h).</p>
+        <p class="route-recap" data-done-recap></p>
+        <div class="fdone__actions">
+          <a class="btn btn--block" href="index.html" data-site-link>Découvrir AlbA Convoyages{{arrow}}</a>
+          <a class="link-arrow" href="tel:+33789621761">Urgent ? 07 89 62 17 61{{icon:arrow-ur}}</a>
+        </div>
+      </div>
+    </div>

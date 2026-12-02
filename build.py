@@ -32,7 +32,7 @@ NAVS = ["accueil", "pros", "particuliers", "convoyeur", "apropos", "faq", "blog"
 GROUPS = {"prestations": ["pros", "particuliers"], "apropos": ["apropos", "faq", "blog"]}
 SITE = "https://albaconvoyages.fr"
 CSS_SOURCES = ["assets/css/tokens.css", "assets/css/main.css"]
-JS_SOURCES = ["assets/js/hero-shader.js", "assets/js/forms.js", "assets/js/main.js"]  # ordre de chargement
+JS_SOURCES = ["assets/js/hero-shader.js", "assets/js/forms.js", "assets/js/main.js", "assets/js/funnel.js", "assets/js/cursor.js"]  # ordre de chargement
 
 
 def icon(name: str) -> str:
@@ -162,7 +162,7 @@ def asset_version() -> str:
     """Empreinte des CSS/JS/icônes : change dès qu'un fichier change,
     ce qui force les navigateurs à recharger la nouvelle version (cache busting)."""
     h = hashlib.sha1()
-    for f in sorted([*map(ROOT.joinpath, CSS_SOURCES + JS_SOURCES), *ROOT.glob("assets/css/theme-*.css"), ROOT / "assets/img/icons.svg"]):
+    for f in sorted([*map(ROOT.joinpath, CSS_SOURCES + JS_SOURCES), *ROOT.glob("assets/css/theme-*.css"), ROOT / "assets/css/funnel.css", ROOT / "assets/img/icons.svg"]):
         h.update(f.read_bytes())
     return h.hexdigest()[:8]
 
@@ -190,7 +190,7 @@ def build() -> None:
             other = (SRC / "pages" / meta["copy_of"]).read_text(encoding="utf-8")
             body = re.sub(r"\s*<!--meta\s+\{.*?\}\s*-->\s*", "", other, count=1, flags=re.S)
         content = expand(body)
-        out = layout
+        out = (SRC / meta["layout"]).read_text(encoding="utf-8") if meta.get("layout") else layout
         values = {
             "title": meta["title"],
             "description": meta["description"],
@@ -223,7 +223,7 @@ def build() -> None:
         out = out.replace("{{clientlogos}}", client_logos())
         out = expand(out)
         (ROOT / page.name).write_text(bust(responsive_images(out), version), encoding="utf-8")
-        if "noindex" not in meta.get("head_extra", ""):
+        if "noindex" not in out:
             urls.append(values["path"])
         print(f"✓ {page.name}")
     write_seo_files(urls)

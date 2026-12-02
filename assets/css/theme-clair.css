@@ -120,3 +120,19 @@
 /* Ajustements DM Sans (plus large que Mona Sans) */
 .theme-clair .display-lg { font-size: clamp(2.1rem, 1.4rem + 2.6vw, 3.75rem); line-height: 1.08; }
 .theme-clair .bento__card--gps .pict { background: var(--white); color: var(--electric-500); box-shadow: none; }
+
+/* --- Curseur « voiture » (ordinateur uniquement, voir cursor.js) --- */
+.has-car-cursor, .has-car-cursor a, .has-car-cursor button, .has-car-cursor label, .has-car-cursor select, .has-car-cursor [role="tab"], .has-car-cursor .fchoice input { cursor: none; }
+.has-car-cursor input:not([type="radio"]):not([type="checkbox"]), .has-car-cursor textarea { cursor: text; }
+.car-cursor { position: fixed; left: 0; top: 0; z-index: 10000; width: 34px; height: 20px; margin: -10px 0 0 -17px; pointer-events: none; opacity: 0; transition: opacity .25s; will-change: transform; }
+.car-cursor.is-on { opacity: 1; }
+.car-cursor.is-text { opacity: 0; }
+.car-cursor svg { display: block; overflow: visible; filter: drop-shadow(0 4px 6px rgba(20,35,59,.35)); transition: transform .25s var(--ease-out); }
+.car-cursor.is-hover svg { transform: scale(1.3); }
+.car-cursor.is-press svg { transform: scale(.9); }
+.car-cursor__body { fill: var(--electric-500); }
+.car-cursor.is-hover .car-cursor__body { fill: var(--lime-500); }
+.car-cursor__glass { fill: rgba(255,255,255,.75); }
+.car-cursor__wheel { fill: var(--navy-900); }
+.car-cursor__light { fill: #fff7c2; }
+.car-trail { position: fixed; left: 0; top: 0; z-index: 9999; width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; border-radius: 50%; background: var(--electric-500); pointer-events: none; will-change: transform; }

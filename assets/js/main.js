@@ -370,6 +370,42 @@
     return !firstInvalid;
   };
 
+  // Source de la visite (Google Ads, campagnes) : gardée pour la session et jointe aux demandes
+  const SRC_KEYS = ['gclid', 'gbraid', 'wbraid', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
+  try {
+    const qs = new URLSearchParams(location.search);
+    const found = SRC_KEYS.filter((k) => qs.get(k)).map((k) => [k, qs.get(k).slice(0, 200)]);
+    if (found.length) sessionStorage.setItem('alba-src', JSON.stringify(found));
+  } catch (e) { /* stockage indisponible */ }
+
+  /* Envoi d'une demande : conversion Google Ads (dataLayer) puis service d'envoi ou e-mail pré-rempli.
+     Renvoie false si l'anti-spam est rempli. Utilisée aussi par le parcours Ads (funnel.js). */
+  const sendForm = async (form) => {
+    if ($('[name="_gotcha"]', form)?.value) return false;
+    const data = new FormData(form);
+    try { JSON.parse(sessionStorage.getItem('alba-src') || '[]').forEach(([k, v]) => data.set(k, v)); } catch (e) { /* */ }
+    const subject = form.dataset.subject || 'Demande depuis le site';
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: 'generate_lead', form_name: subject, profil: data.get('profil') || '', distance_km: Number(data.get('distance_km')) || undefined });
+    if (FORM_ENDPOINT) {
+      data.append('_subject', subject);
+      const res = await fetch(FORM_ENDPOINT, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+      if (!res.ok) throw new Error('Envoi impossible');
+    } else {
+      const lines = [];
+      for (const [k, v] of data.entries()) {
+        if (k.startsWith('_') || v instanceof File || v === '') continue;
+        const label = form.querySelector(`[name="${k}"]`)?.dataset.label || k;
+        lines.push(`${label} : ${v}`);
+      }
+      if ($$('input[type="file"]', form).some((f) => f.files.length)) lines.push('', '(Pensez à joindre vos documents à ce message.)');
+      const cc = form.dataset.cc ? `&cc=${encodeURIComponent(form.dataset.cc)}` : '';
+      window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}${cc}&body=${encodeURIComponent('Bonjour,\n\n' + lines.join('\n') + '\n\nMerci.')}`;
+    }
+    return true;
+  };
+  window.albaSend = sendForm;
+
   $$('form[data-form]').forEach((form) => {
     const steps = $$('.form-step', form);
     const indicators = $$('.form-steps__item', form);
@@ -448,31 +484,11 @@
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!validateScope(steps.length ? steps[stepIdx] : form)) return;
-      if ($('[name="_gotcha"]', form)?.value) return; // anti-spam
       const submit = $('[type="submit"]', form);
       const success = $('.form-success', form.parentElement);
-      const data = new FormData(form);
-      const subject = form.dataset.subject || 'Demande depuis le site';
       submit?.setAttribute('disabled', '');
-      // Mesure des conversions (Google Ads / GTM) : type de demandeur inclus
-      window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push({ event: 'generate_lead', form_name: subject, profil: data.get('profil') || '', distance_km: Number(data.get('distance_km')) || undefined });
       try {
-        if (FORM_ENDPOINT) {
-          data.append('_subject', subject);
-          const res = await fetch(FORM_ENDPOINT, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
-          if (!res.ok) throw new Error('Envoi impossible');
-        } else {
-          const lines = [];
-          for (const [k, v] of data.entries()) {
-            if (k.startsWith('_') || v instanceof File) continue;
-            const label = form.querySelector(`[name="${k}"]`)?.dataset.label || k;
-            lines.push(`${label} : ${v}`);
-          }
-          if ($$('input[type="file"]', form).some((f) => f.files.length)) lines.push('', '(Pensez à joindre vos documents à ce message.)');
-          const cc = form.dataset.cc ? `&cc=${encodeURIComponent(form.dataset.cc)}` : '';
-          window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}${cc}&body=${encodeURIComponent('Bonjour,\n\n' + lines.join('\n') + '\n\nMerci.')}`;
-        }
+        if (!(await sendForm(form))) return;
         form.hidden = true;
         success?.classList.add('is-visible');
         success?.setAttribute('tabindex', '-1');

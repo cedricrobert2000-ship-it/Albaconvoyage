@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fr" class="theme-clair" data-icons="assets/img/icons.svg#">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{title}}</title>
+  <meta name="description" content="{{description}}">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f7fafd">
+  <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/dm-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.min.css">
+  <link rel="stylesheet" href="assets/css/theme-clair.css">
+  <link rel="stylesheet" href="assets/css/funnel.css">
+{{head_extra}}
+</head>
+<body class="funnel-page">
+  <!-- Parcours Google Ads : une question par écran, sans menu ni défilement -->
+  <div class="shader-bg" aria-hidden="true" data-shader-light="0.15,1.05" data-shader-flat="0.2"></div>
+  <div class="hero__grain" aria-hidden="true"></div>
+  <header class="funnel-top">
+    <img class="funnel-top__logo" src="assets/img/logo-alba-260.webp" alt="AlbA Convoyages" width="260" height="105">
+    <a class="funnel-top__phone" href="tel:+33789621761">{{icon:phone}}<span>07 89 62 17 61</span></a>
+  </header>
+  <main class="funnel-main">
+{{content}}
+  </main>
+  <script src="assets/js/site.min.js" defer></script>
+</body>
+</html>

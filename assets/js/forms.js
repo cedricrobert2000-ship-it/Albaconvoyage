@@ -285,8 +285,8 @@
     $$('[required]', form).forEach((el) => el.addEventListener('change', () => { if (el.closest('.qq-field').classList.contains('is-invalid')) check(el); }));
     $$('[required]', form).forEach((el) => el.addEventListener('input', () => { if (el.closest('.qq-field').classList.contains('is-invalid')) check(el); }));
   });
-  /* ---------- 5. Devis de l'accueil : estimation du trajet et récapitulatif ---------- */
-  $$('#devis form').forEach((form) => {
+  /* ---------- 5. Devis de l'accueil et parcours Ads : estimation du trajet et récapitulatif ---------- */
+  $$('#devis form, form[data-funnel]').forEach((form) => {
     const dep = $('[name="depart"]', form);
     const arr = $('[name="arrivee"]', form);
     const out = $('[data-route-estimate]', form);
