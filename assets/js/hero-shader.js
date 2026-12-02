@@ -140,8 +140,9 @@
     gl.uniform1f(u('uTex'), texture);
     const [lx, ly] = (host.dataset.shaderLight || '0.92,1.1').split(',').map(Number);
     gl.uniform2f(u('uLight'), lx, ly);
-    gl.uniform1f(u('uLevel'), parseFloat(host.dataset.shaderLevel || '0'));
-    gl.uniform1f(u('uVignette'), parseFloat(host.dataset.shaderVignette || '0.7'));
+    const token = (name) => css.getPropertyValue(name).trim();
+    gl.uniform1f(u('uLevel'), parseFloat(token('--shader-level') || host.dataset.shaderLevel || '0'));
+    gl.uniform1f(u('uVignette'), parseFloat(token('--shader-vignette') || host.dataset.shaderVignette || '0.7'));
     gl.uniform1f(u('uFlat'), parseFloat(host.dataset.shaderFlat || '0'));
 
     host.appendChild(canvas);

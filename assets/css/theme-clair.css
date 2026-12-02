@@ -1,0 +1,122 @@
+/* ==========================================================================
+   TEST — Charte claire, proche du site actuel (albaconvoyages.fr)
+   Chargée uniquement sur test-charte.html (<html class="theme-clair">).
+   Mêmes composants, icônes, grain et animations : seules les couleurs,
+   la typographie (DM Sans) et les arrondis changent.
+   ========================================================================== */
+@font-face { font-family: "DM Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/dm-sans-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "DM Sans"; font-style: normal; font-weight: 500; font-display: swap; src: url("../fonts/dm-sans-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "DM Sans"; font-style: normal; font-weight: 700; font-display: swap; src: url("../fonts/dm-sans-latin-700-normal.woff2") format("woff2"); }
+
+:root.theme-clair {
+  /* Couleurs du site actuel : bleu ciel, bleu moyen, vert anis, encre */
+  --navy-950: #0d1a2e;
+  --navy-900: #14233b;
+  --navy-800: #1d3352;
+  --electric-600: #1677c9;
+  --electric-500: #1f8fe0;
+  --sky-300: #2ea3f2;
+  --ice-50: #f9fbfe;
+  --ice-100: #eef5fc;
+  --ice-200: #e2edf8;
+  --ice-300: #c9dcef;
+  --lime-500: #a5c420;
+  --lime-700: #6f8616;
+  --color-text: #15181c;
+  --color-text-muted: #5b6470;
+  --color-text-ghost: #3a8ee0;
+  --color-bg-soft: #f7fafd;
+  --color-border: #e4e8ed;
+  --font-display: "DM Sans", system-ui, sans-serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+  --ls-display: -0.035em;
+
+  /* Fond animé clair : blanc, bleu ciel et une touche de vert anis */
+  --shader-c0: #eef6dc;
+  --shader-c1: #f7fafd;
+  --shader-c2: #e6f2fd;
+  --shader-c3: #bfe1fb;
+  --shader-c4: #7fc4f5;
+  --shader-c5: #3a9de8;
+  --shader-vignette: 1;
+  --shader-texture: 0.6;
+  --gradient-hero:
+    radial-gradient(60% 60% at 12% 8%, rgba(58, 142, 224, .45), transparent 62%),
+    radial-gradient(55% 55% at 88% 18%, rgba(46, 163, 242, .35), transparent 62%),
+    radial-gradient(50% 50% at 10% 100%, rgba(165, 196, 32, .28), transparent 62%),
+    #f7fafd;
+}
+
+/* Typo : titres DM Sans, un peu plus présents */
+.theme-clair .display, .theme-clair .title-lg, .theme-clair .title-md, .theme-clair h1, .theme-clair h2, .theme-clair h3 { font-weight: 500; }
+.theme-clair .eyebrow::before { background: var(--lime-500); width: 6px; height: 6px; }
+
+/* Boutons en pilule, comme sur le site actuel */
+.theme-clair .btn { border-radius: 999px; }
+.theme-clair .btn__tile { border-radius: 50%; }
+
+/* --- Header : version claire en permanence --- */
+.theme-clair .site-header { color: var(--navy-900); }
+.theme-clair .site-header .brand__light { opacity: 0; }
+.theme-clair .site-header .brand__dark { opacity: 1; }
+.theme-clair .nav__list { background: rgba(255,255,255,.7); border-color: var(--color-border); }
+.theme-clair .nav__link:hover { background: rgba(20,35,59,.06); }
+.theme-clair .burger { background: rgba(255,255,255,.8); border-color: var(--color-border); }
+
+/* --- Hero clair --- */
+.theme-clair .hero { color: var(--color-text); background: var(--color-bg-soft); }
+.theme-clair .hero__grain { opacity: .08; mix-blend-mode: multiply; }
+.theme-clair .hero .ghost, .theme-clair .hero__title .ghost { color: var(--color-text-ghost); }
+.theme-clair .hero__text { color: var(--color-text-muted); }
+.theme-clair .hero .eyebrow { color: var(--navy-900); }
+.theme-clair .hero .eyebrow--pill { background: rgba(255,255,255,.75); border-color: rgba(165,196,32,.55); }
+.theme-clair .hero-perks li { color: var(--navy-900); background: rgba(255,255,255,.72); border-color: var(--color-border); box-shadow: 0 4px 14px -8px rgba(20,35,59,.25); }
+.theme-clair .hero-perks .icon { color: var(--lime-700); }
+.theme-clair .hero-rating { color: var(--color-text-muted); }
+.theme-clair .hero-rating:hover small { color: var(--navy-900); }
+.theme-clair .hero-rating__g { box-shadow: 0 4px 14px -6px rgba(20,35,59,.3); }
+.theme-clair .hero__trust { border-top-color: rgba(20,35,59,.08); background: rgba(255,255,255,.55); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.theme-clair .hero-figures strong { color: var(--electric-500); font-weight: 700; }
+.theme-clair .hero-figures span { color: var(--color-text-muted); }
+.theme-clair .hero-figures li + li { border-left-color: rgba(20,35,59,.1); }
+.theme-clair .hero__phone { color: var(--navy-900); }
+.theme-clair .quote-card { box-shadow: 0 30px 70px -30px rgba(20, 35, 59, .35), 0 0 0 1px var(--color-border); }
+.theme-clair .quote-card__badge { background: #f1f7df; color: var(--lime-700); }
+
+/* --- Pictogrammes : dégradé bleu ciel --- */
+.theme-clair .pict { background: linear-gradient(150deg, var(--sky-300), var(--electric-600)); box-shadow: 0 10px 24px -12px rgba(46,163,242,.8); }
+.theme-clair .bento__card--gps { background: linear-gradient(160deg, #1d6fc2, #14233b); }
+.theme-clair .bento__figure { color: var(--electric-500); font-weight: 700; }
+.theme-clair .mini-bars i:nth-child(3) { background: var(--lime-500); }
+.theme-clair .solution__tag { color: var(--lime-700); }
+.theme-clair .solution__list .icon, .theme-clair .mini-checks .icon { color: var(--lime-700); }
+.theme-clair .flow::after { background: linear-gradient(90deg, var(--sky-300), var(--lime-500)); }
+
+/* --- Section « Digital & humain » : fond animé clair, texte foncé --- */
+.theme-clair .section--shader { color: var(--color-text); background: var(--color-bg-soft); }
+.theme-clair .section--shader .lead { color: var(--color-text-muted); }
+.theme-clair .section--shader .ghost { color: var(--color-text-ghost); }
+.theme-clair .section--shader .eyebrow { color: var(--color-text-muted); }
+.theme-clair .section--dark .benefits li > .icon { background: var(--white); color: var(--electric-500); box-shadow: 0 4px 14px -8px rgba(20,35,59,.3); }
+.theme-clair .section--dark .benefits strong { color: var(--navy-900); }
+.theme-clair .section--dark .benefits span { color: var(--color-text-muted); }
+.theme-clair .section--shader .btn--light { --btn-bg: var(--electric-500); --btn-fg: var(--white); --btn-tile-bg: var(--white); --btn-tile-fg: var(--electric-500); }
+.theme-clair .track-card { background: rgba(20, 35, 59, .9); }
+
+/* --- Bandeau CTA du pied de page : clair --- */
+.theme-clair .footer-cta__card { color: var(--color-text); }
+.theme-clair .footer-cta__card p { color: var(--color-text-muted); }
+.theme-clair .footer-cta__card .eyebrow { color: var(--color-text-muted); }
+.theme-clair .footer-cta__rating { color: var(--color-text-muted); }
+.theme-clair .footer-cta__rating strong { color: var(--navy-900); }
+.theme-clair .footer-cta .btn--light { --btn-bg: var(--electric-500); --btn-fg: var(--white); --btn-tile-bg: var(--white); --btn-tile-fg: var(--electric-500); }
+
+/* --- Écran de chargement : logo foncé sur fond clair --- */
+.theme-clair .loader__logo img { content: url("../img/logo-alba-260.webp"); }
+.theme-clair .loader__tag { color: var(--color-text-muted); }
+.theme-clair .loader__bar { background: rgba(20,35,59,.1); }
+.theme-clair .loader__bar span { background: var(--electric-500); }
+
+/* Ajustements DM Sans (plus large que Mona Sans) */
+.theme-clair .display-lg { font-size: clamp(2.1rem, 1.4rem + 2.6vw, 3.75rem); line-height: 1.08; }
+.theme-clair .bento__card--gps .pict { background: var(--white); color: var(--electric-500); box-shadow: none; }

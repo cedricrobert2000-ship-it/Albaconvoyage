@@ -162,7 +162,7 @@ def asset_version() -> str:
     """Empreinte des CSS/JS/icônes : change dès qu'un fichier change,
     ce qui force les navigateurs à recharger la nouvelle version (cache busting)."""
     h = hashlib.sha1()
-    for f in sorted([*map(ROOT.joinpath, CSS_SOURCES + JS_SOURCES), ROOT / "assets/img/icons.svg"]):
+    for f in sorted([*map(ROOT.joinpath, CSS_SOURCES + JS_SOURCES), *ROOT.glob("assets/css/theme-*.css"), ROOT / "assets/img/icons.svg"]):
         h.update(f.read_bytes())
     return h.hexdigest()[:8]
 
@@ -184,7 +184,12 @@ def build() -> None:
         if not m:
             raise SystemExit(f"Métadonnées manquantes dans {page.name}")
         meta = json.loads(m.group(1))
-        content = expand(raw[m.end():])
+        body = raw[m.end():]
+        # Page de test : reprend le contenu d'une autre page (ex. une variante de charte de l'accueil)
+        if meta.get("copy_of"):
+            other = (SRC / "pages" / meta["copy_of"]).read_text(encoding="utf-8")
+            body = re.sub(r"\s*<!--meta\s+\{.*?\}\s*-->\s*", "", other, count=1, flags=re.S)
+        content = expand(body)
         out = layout
         values = {
             "title": meta["title"],
@@ -204,6 +209,8 @@ def build() -> None:
         for key, val in values.items():
             out = out.replace("{{" + key + "}}", val)
         out = out.replace("{{content}}", content.rstrip())
+        if meta.get("html_class"):
+            out = out.replace('<html lang="fr"', f'<html lang="fr" class="{meta["html_class"]}"', 1)
         # Pages de conversion (ex. devis) : on retire les liens de recrutement convoyeurs
         if meta.get("hide_recruit"):
             out = re.sub(r"<!--recrutement-->.*?<!--/recrutement-->", "", out, flags=re.S)
