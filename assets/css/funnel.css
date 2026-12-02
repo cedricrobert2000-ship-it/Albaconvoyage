@@ -1,104 +1,117 @@
 /* ==========================================================================
-   Parcours Google Ads (demande.html) — une question par écran, sans défilement.
-   S'appuie sur les tokens et la nouvelle charte (theme-clair.css).
+   Parcours Google Ads (demande.html) — une question par écran, sans défilement,
+   sans cartes : questions, réponses et champs posés directement sur le fond.
+   Lisibilité : fond animé éclairci sur cette page, textes et bleus assombris
+   (contrastes WCAG AA vérifiés sur le fond réel).
    ========================================================================== */
+:root.theme-clair.funnel-root {
+  --shader-c3: #cfe8fb;
+  --shader-c4: #b3dbf8;
+  --shader-c5: #9fd0f5;
+  --electric-500: #1566b3;         /* bouton : texte blanc lisible (> 4,5:1) */
+  --color-text-muted: #3d4756;
+  --color-text-ghost: #0f4f8f;
+}
 .funnel-page {
   height: 100vh; height: 100svh; overflow: hidden;
   display: grid; grid-template-rows: auto 1fr; isolation: isolate;
-  background: var(--color-bg-soft); color: var(--color-text);
+  background: var(--color-bg-soft); color: var(--navy-900);
 }
 .funnel-page > .shader-bg, .funnel-page > .hero__grain { position: fixed; }
 .funnel-page > .shader-bg { z-index: -2; }
 
 .funnel-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px clamp(16px, 3vw, 32px); }
 .funnel-top__logo { width: auto; height: 40px; }
-.funnel-top__phone {
-  display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 0 16px; border-radius: 999px;
-  background: rgba(255,255,255,.8); border: 1px solid var(--color-border); font-size: var(--fs-sm); font-weight: 500; color: var(--navy-900);
-  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
-}
-.funnel-top__phone .icon { width: 16px; height: 16px; color: var(--electric-500); }
+.funnel-top__phone { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 4px; font-size: var(--fs-sm); font-weight: 500; color: var(--navy-900); }
+.funnel-top__phone .icon { width: 18px; height: 18px; color: var(--electric-500); }
 
-.funnel-main { overflow-y: auto; display: grid; place-items: center; padding: 4px 16px 24px; }
-.funnel { width: min(540px, 100%); display: grid; gap: clamp(12px, 2.4vh, 22px); }
-.funnel__intro { text-align: center; display: grid; gap: 6px; }
-.funnel__title { font-family: var(--font-display); font-size: clamp(1.5rem, 1.1rem + 2vw, 2.25rem); font-weight: 500; letter-spacing: -0.03em; line-height: 1.1; color: var(--navy-900); }
+.funnel-main { overflow-y: auto; display: grid; place-items: start center; padding: clamp(8px, 7vh, 96px) 20px 24px; }
+.funnel { width: min(520px, 100%); display: grid; gap: clamp(14px, 2.6vh, 26px); }
+.funnel__intro { display: grid; gap: 6px; }
+.funnel__title { font-family: var(--font-display); font-size: var(--fs-sm); font-weight: 500; letter-spacing: 0; color: var(--navy-900); }
 .funnel__title span { color: var(--color-text-ghost); }
-.funnel__trust { display: inline-flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; font-size: var(--fs-xs); color: var(--color-text-muted); }
+.funnel__trust { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: var(--fs-xs); color: var(--color-text-muted); }
+.funnel__trust .stars { color: #a86a00; }
 .funnel__trust .stars .icon { width: 13px; height: 13px; }
 
-.funnel__card {
-  display: grid; gap: 16px; padding: clamp(18px, 1rem + 1.2vw, 28px); border-radius: var(--radius-xl);
-  background: var(--white); box-shadow: 0 30px 70px -30px rgba(20, 35, 59, .35), 0 0 0 1px var(--color-border);
-}
-.funnel__bar { display: grid; grid-template-columns: 36px 1fr auto; align-items: center; gap: 12px; }
-.funnel__back { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--ice-100); color: var(--navy-900); transition: background var(--dur-fast); }
-.funnel__back:hover { background: var(--ice-200); }
+/* Plus de carte : le formulaire est une simple colonne */
+.funnel__card { display: grid; gap: clamp(14px, 2.4vh, 22px); }
+.funnel__card[hidden] { display: none; }
+.funnel__bar { display: grid; grid-template-columns: 44px 1fr auto; align-items: center; gap: 12px; }
+.funnel__back { display: grid; place-items: center; width: 44px; height: 44px; margin-left: -10px; border-radius: 50%; color: var(--navy-900); transition: background var(--dur-fast); }
+.funnel__back:hover { background: rgba(20, 35, 59, .08); }
 .funnel__back[hidden] { display: grid; visibility: hidden; }
-.funnel__back .icon { width: 16px; height: 16px; }
-.funnel__progress { height: 6px; border-radius: 6px; background: var(--ice-200); overflow: hidden; }
-.funnel__progress span { display: block; height: 100%; width: var(--p, 10%); border-radius: inherit; background: linear-gradient(90deg, var(--sky-300), var(--lime-500, var(--electric-500))); transition: width .5s var(--ease-out); }
+.funnel__back .icon { width: 20px; height: 20px; }
+.funnel__progress { height: 4px; border-radius: 4px; background: rgba(20, 35, 59, .14); overflow: hidden; }
+.funnel__progress span { display: block; height: 100%; width: var(--p, 10%); border-radius: inherit; background: var(--navy-900); transition: width .5s var(--ease-out); }
 .funnel__count { font-size: var(--fs-xs); font-weight: 500; color: var(--color-text-muted); font-variant-numeric: tabular-nums; }
 
 .fstep { display: none; }
-.fstep.is-active { display: grid; gap: 16px; animation: fstep-in .45s var(--ease-out) both; }
+.fstep.is-active { display: grid; gap: clamp(14px, 2.4vh, 22px); animation: fstep-in .45s var(--ease-out) both; }
 .fstep.is-back { animation-name: fstep-back; }
 @keyframes fstep-in { from { opacity: 0; transform: translateX(28px); } }
 @keyframes fstep-back { from { opacity: 0; transform: translateX(-28px); } }
-.fstep__q { font-family: var(--font-display); font-size: clamp(1.35rem, 1.1rem + 1.1vw, 1.75rem); font-weight: 500; letter-spacing: -0.025em; line-height: 1.2; color: var(--navy-900); }
+.fstep__q { font-family: var(--font-display); font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.5rem); font-weight: 500; letter-spacing: -0.03em; line-height: 1.12; color: var(--navy-900); }
 .fstep__q label { cursor: inherit; }
 
-/* Choix en tuiles, sélection en un clic */
+/* Réponses en cartes (tuiles), sélection en un clic */
 .fchoices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .fchoice { position: relative; }
 .fchoice input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
 .fchoice span {
   position: relative; display: grid; align-content: center; justify-items: start; gap: 4px; height: 100%; min-height: 92px; padding: 14px 16px;
-  border-radius: 16px; border: 1.5px solid var(--color-border); background: var(--ice-50); cursor: pointer;
+  border-radius: 16px; border: 1.5px solid rgba(20, 35, 59, .14); background: rgba(255, 255, 255, .9); cursor: pointer;
+  box-shadow: 0 10px 24px -18px rgba(20, 35, 59, .45);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
   transition: border-color var(--dur-fast), background var(--dur-fast), box-shadow var(--dur-fast), transform var(--dur-fast);
 }
 .fchoice span .icon { width: 22px; height: 22px; margin-bottom: 4px; color: var(--electric-500); }
 .fchoice b { font-size: var(--fs-sm); font-weight: 500; color: var(--navy-900); line-height: 1.3; }
 .fchoice small { font-size: var(--fs-xs); color: var(--color-text-muted); line-height: 1.3; }
-.fchoice:hover span { border-color: var(--sky-300); background: var(--white); }
+.fchoice:hover span { border-color: var(--electric-500); background: var(--white); }
 .fchoice input:active + span { transform: scale(.98); }
-.fchoice input:checked + span { border-color: var(--electric-500); background: #eef6fe; box-shadow: 0 0 0 3px rgba(31,143,224,.15); }
+.fchoice input:checked + span { border-color: var(--electric-500); background: #eef6fe; box-shadow: 0 0 0 3px rgba(21, 102, 179, .18); }
 .fchoice input:checked + span::after {
   content: ""; position: absolute; top: 10px; right: 10px; width: 20px; height: 20px; border-radius: 50%;
   background: var(--electric-500) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E") center / 12px no-repeat;
 }
-.fchoice input:focus-visible + span { outline: 2px solid var(--electric-500); outline-offset: 2px; }
+.fchoice input:focus-visible + span { outline: 2px solid var(--navy-900); outline-offset: 2px; }
 .fchoices--compact span { min-height: 64px; justify-items: center; }
 .fchoices--compact b { font-size: var(--fs-lg); }
 
-/* Champs texte larges, avec repère de trajet */
-.ffield .input { min-height: 58px; font-size: 18px; padding-left: 46px; }
-.ffield:not(.ffield--from):not(.ffield--to) .input { padding-left: 16px; }
-.ffield .ac::before { content: ""; position: absolute; z-index: 1; left: 18px; top: 29px; width: 12px; height: 12px; margin-top: -6px; border-radius: 50%; border: 3px solid var(--electric-500); background: var(--white); pointer-events: none; }
+/* Champs : cartes blanches lisibles sur le fond */
+.funnel-page .fstep .input { min-height: 56px; font-size: 18px; background: rgba(255, 255, 255, .92); border-color: rgba(20, 35, 59, .22); box-shadow: 0 10px 24px -18px rgba(20, 35, 59, .45); }
+.funnel-page .fstep .input::placeholder { color: #5d6878; }
+.funnel-page .fstep .input:focus { background: var(--white); border-color: var(--electric-500); box-shadow: 0 0 0 4px rgba(21, 102, 179, .16); }
+.funnel-page .field__error { color: #b42318; font-weight: 500; }
+.ffield--from .input, .ffield--to .input { padding-left: 46px; }
+.ffield .ac::before { content: ""; position: absolute; z-index: 1; left: 18px; top: 28px; width: 12px; height: 12px; margin-top: -6px; border-radius: 50%; border: 3px solid var(--electric-500); background: var(--white); pointer-events: none; }
 .ffield--to .ac::before { border-radius: 3px; background: var(--navy-900); border-color: var(--navy-900); }
 .ffield:not(.ffield--from):not(.ffield--to) .ac::before { display: none; }
 .fgrid { display: grid; gap: 10px; }
-.fgrid .input { min-height: 52px; }
-.funnel-page .route-estimate { margin-top: -6px; }
-.funnel__note { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: var(--fs-2xs); color: var(--color-text-muted); }
-.funnel__note .icon { width: 13px; height: 13px; color: var(--success); }
+.funnel-page .route-estimate { margin-top: -4px; color: var(--electric-500); }
+.funnel-page .checkbox { color: var(--color-text-muted); }
+.funnel-page .checkbox a { color: var(--navy-900); }
+.funnel__note { display: flex; align-items: center; gap: 8px; font-size: var(--fs-xs); color: var(--color-text-muted); }
+.funnel__note .icon { width: 14px; height: 14px; color: #12663f; }
 
 /* Fin du parcours */
-.fdone { justify-items: center; text-align: center; gap: 14px; animation: fstep-in .5s var(--ease-out) both; }
-.funnel__card[hidden] { display: none; }
-.fdone__text { color: var(--color-text-muted); max-width: 40ch; }
+.fdone { justify-items: start; gap: 16px; animation: fstep-in .5s var(--ease-out) both; }
+.fdone .form-success__icon { background: rgba(18, 102, 63, .12); color: #12663f; }
+.fdone__text { color: var(--color-text-muted); font-size: var(--fs-md); max-width: 42ch; }
 .fdone__text strong { color: var(--navy-900); font-weight: 500; }
-.fdone__actions { display: grid; justify-items: center; gap: 14px; width: 100%; margin-top: 4px; }
+.funnel-page .route-recap { background: transparent; padding: 0; color: var(--navy-900); font-size: var(--fs-sm); }
+.fdone__actions { display: grid; justify-items: start; gap: 16px; width: 100%; margin-top: 4px; }
+.funnel-page .link-arrow { color: var(--navy-900); }
 
 @media (max-width: 420px) {
   .funnel-top { padding: 10px 14px; }
   .funnel-top__logo { height: 34px; }
   .funnel-top__phone span { display: none; }
-  .funnel-top__phone { width: 42px; padding: 0; justify-content: center; }
   .fchoice span { min-height: 80px; padding: 12px; }
-  .funnel__card { gap: 14px; }
 }
 @media (max-height: 700px) {
   .funnel__trust { display: none; }
   .fchoice span { min-height: 72px; }
+  .fstep__q { font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2rem); }
 }
