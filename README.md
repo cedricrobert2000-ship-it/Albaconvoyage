@@ -95,7 +95,7 @@ Tant que ce champ est vide, l'envoi ouvre la messagerie du visiteur avec un e-ma
 
 Scores Lighthouse mesurés (mobile / desktop) : **Performance 92–100, Accessibilité 100, Bonnes pratiques 100, SEO 100**.
 
-- `build.py` regroupe et minifie le CSS (`assets/css/site.min.css`), versionne les fichiers (cache), ajoute les `srcset` responsives et génère `sitemap.xml` + `robots.txt`.
+- `build.py` regroupe et minifie le CSS (`assets/css/site.min.css`) et le JS en un seul fichier (`assets/js/site.min.js`, via terser si `npx` est disponible ; on modifie toujours les sources `hero-shader.js`, `forms.js`, `main.js`), versionne les fichiers (cache), ajoute les `srcset` responsives et génère `sitemap.xml` + `robots.txt`.
 - Images en WebP avec variantes mobiles (`-700`), dimensions déclarées (pas de décalage de mise en page), chargement différé hors écran.
 - Polices préchargées, fond animé démarré seulement après le chargement de la page.
 - Balises title (≤ 60 caractères) et description (≤ 155) uniques, Open Graph avec images 1200×630, données structurées `LocalBusiness`, `FAQPage` et `BlogPosting`, page `404.html`.

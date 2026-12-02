@@ -24,6 +24,7 @@ import hashlib
 import json
 import pathlib
 import re
+import subprocess
 
 ROOT = pathlib.Path(__file__).parent
 SRC = ROOT / "_src"
@@ -31,6 +32,7 @@ NAVS = ["accueil", "pros", "particuliers", "convoyeur", "apropos", "faq", "blog"
 GROUPS = {"prestations": ["pros", "particuliers"], "apropos": ["apropos", "faq", "blog"]}
 SITE = "https://albaconvoyages.fr"
 CSS_SOURCES = ["assets/css/tokens.css", "assets/css/main.css"]
+JS_SOURCES = ["assets/js/hero-shader.js", "assets/js/forms.js", "assets/js/main.js"]  # ordre de chargement
 
 
 def icon(name: str) -> str:
@@ -116,6 +118,17 @@ def bundle_css() -> None:
     (ROOT / "assets/css/site.min.css").write_text(minify_css(css), encoding="utf-8")
 
 
+def bundle_js() -> None:
+    """Un seul fichier JS minifié (terser via npx si disponible, sinon simple concaténation)."""
+    js = ";\n".join((ROOT / f).read_text(encoding="utf-8").strip() for f in JS_SOURCES) + "\n"
+    try:
+        js = subprocess.run(["npx", "--yes", "terser@5.36.0", "--compress", "--mangle", "--ecma", "2020"],
+                            input=js, capture_output=True, text=True, check=True, timeout=180, cwd=ROOT).stdout
+    except (OSError, subprocess.SubprocessError):
+        print("! terser indisponible : site.min.js non minifié")
+    (ROOT / "assets/js/site.min.js").write_text(js, encoding="utf-8")
+
+
 def responsive_images(html: str) -> str:
     """Ajoute srcset/sizes aux images qui ont une variante plus légère."""
     def repl(m: re.Match) -> str:
@@ -149,7 +162,7 @@ def asset_version() -> str:
     """Empreinte des CSS/JS/icônes : change dès qu'un fichier change,
     ce qui force les navigateurs à recharger la nouvelle version (cache busting)."""
     h = hashlib.sha1()
-    for f in sorted([*map(ROOT.joinpath, CSS_SOURCES), *ROOT.glob("assets/js/*.js"), ROOT / "assets/img/icons.svg"]):
+    for f in sorted([*map(ROOT.joinpath, CSS_SOURCES + JS_SOURCES), ROOT / "assets/img/icons.svg"]):
         h.update(f.read_bytes())
     return h.hexdigest()[:8]
 
@@ -161,6 +174,7 @@ def bust(html: str, version: str) -> str:
 
 def build() -> None:
     bundle_css()
+    bundle_js()
     version = asset_version()
     urls = []
     layout = (SRC / "layout.html").read_text(encoding="utf-8")
@@ -206,7 +220,7 @@ def build() -> None:
             urls.append(values["path"])
         print(f"✓ {page.name}")
     write_seo_files(urls)
-    print("✓ site.min.css, sitemap.xml, robots.txt")
+    print("✓ site.min.css, site.min.js, sitemap.xml, robots.txt")
 
 
 if __name__ == "__main__":

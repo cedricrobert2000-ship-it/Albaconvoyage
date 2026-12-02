@@ -23,7 +23,6 @@
   /* Bleu électrique (actions) */
   --electric-600: #004fdb;
   --electric-500: #005eff;  /* CTA */
-  --electric-400: #3d82ff;
 
   /* Bleu ciel (accents, dégradés) */
   --sky-500: #0099ff;
@@ -41,12 +40,9 @@
   --ice-300: #c4dcf3;
 
   /* Neutres froids */
-  --ink-900: #0b1530;
   --ink-600: #4a5876;
-  --ink-500: #67748f;
   --ink-400: #8d98b0;
   --ink-300: #b7c0d2;
-  --paper:   #fafafa;
   --white:   #ffffff;
 
   --google-star: #fbbc04;
@@ -56,9 +52,7 @@
   /* ---------- 2. Couleurs sémantiques ------------------------------------ */
   --color-bg:            var(--white);
   --color-bg-soft:       var(--ice-100);
-  --color-bg-muted:      var(--paper);
   --color-bg-inverse:    var(--navy-900);
-  --color-bg-inverse-2:  var(--navy-950);
 
   --color-text:          var(--navy-900);
   --color-text-muted:    var(--ink-600);
@@ -69,8 +63,6 @@
   --color-text-inverse-ghost: rgba(255, 255, 255, 0.45);
 
   --color-primary:       var(--electric-500);
-  --color-primary-hover: var(--electric-600);
-  --color-primary-soft:  var(--ice-200);
   --color-on-primary:    var(--white);
 
   --color-border:        rgba(14, 40, 93, 0.09);
@@ -79,7 +71,6 @@
 
   --color-card:          var(--white);
   --color-card-inverse:  rgba(255, 255, 255, 0.045);
-  --color-card-inverse-hover: rgba(255, 255, 255, 0.08);
 
   --gradient-hero:
     radial-gradient(90% 70% at 95% -5%, var(--sky-400) 0%, rgba(43, 179, 255, 0) 55%),
@@ -98,7 +89,6 @@
   --texture-opacity: 1;   /* intensité de la texture de secours */
 
   --gradient-card-shade: linear-gradient(180deg, rgba(7, 22, 54, 0) 30%, rgba(7, 22, 54, .86) 100%);
-  --gradient-ghost-text: linear-gradient(90deg, var(--navy-900), var(--navy-900));
 
   /* ---------- 3. Typographie --------------------------------------------- */
   --font-display: "Mona Sans", "Golos Text", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -115,7 +105,6 @@
   --fs-3xl:  clamp(2.25rem, 1.5rem + 3vw, 4.375rem);    /* 36 → 70 */
   --fs-4xl:  clamp(2.75rem, 1.4rem + 5.6vw, 6.75rem);   /* 44 → 108 */
 
-  --fw-light:   300;
   --fw-regular: 400;
   --fw-medium:  500;
   --fw-semibold: 600;
@@ -130,7 +119,6 @@
   --ls-wide:    0.1em;
 
   /* ---------- 4. Espacements (base 4px) ---------------------------------- */
-  --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
   --space-4: 1rem;
@@ -141,7 +129,6 @@
   --space-12: 3rem;
   --space-16: 4rem;
   --space-20: 5rem;
-  --space-24: 6rem;
 
   /* Rythme de mise en page (espaces entre composants) */
   --section-y:  clamp(5.5rem, 3.5rem + 7vw, 10rem);   /* haut/bas de section */
@@ -155,7 +142,6 @@
   --header-h: 76px;
 
   /* ---------- 5. Rayons -------------------------------------------------- */
-  --radius-xs: 6px;
   --radius-sm: 10px;
   --radius-md: 14px;
   --radius-lg: 20px;   /* rayon des cartes (Sterling) */
@@ -180,5 +166,4 @@
   /* ---------- 8. Couches ------------------------------------------------- */
   --z-sticky: 50;
   --z-header: 100;
-  --z-overlay: 200;
 }
