@@ -1,5 +1,5 @@
 /* Service worker : l'app s'ouvre même hors connexion (coque mise en cache). */
-const CACHE = 'alba-demandes-v6';
+const CACHE = 'alba-demandes-v7';
 const SHELL = ['./', 'index.html', 'app.css', 'theme.css', 'devis.js', 'app.js', 'assets/hero-shader.js', 'manifest.webmanifest', 'assets/tokens.css', 'assets/icons.svg',
   'assets/logo-alba-260.webp', 'assets/logo-alba-blanc-260.webp', 'assets/carla-avatar.webp', 'assets/fabrice-avatar.webp',
   'assets/icon-192.png', 'assets/fonts/dm-sans-latin-400-normal.woff2', 'assets/fonts/dm-sans-latin-500-normal.woff2'];

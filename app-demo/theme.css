@@ -104,3 +104,76 @@ h1, h2, h3, .display { font-weight: 500; letter-spacing: -0.03em; }
   .demo-pill { background: rgba(255, 255, 255, .92); }
   .panel-head__close { border: 1px solid var(--color-border); box-shadow: none; }
 }
+
+/* ==========================================================================
+   Mobile : pensé comme une app (le desktop reste inchangé)
+   ========================================================================== */
+.detail__col { display: grid; gap: 14px; align-content: start; }
+@media (max-width: 999px) {
+  /* En-tête : logo, bouton démo et profil alignés, plus de pilule flottante */
+  .demo-pill { display: none; }
+  .top { padding: calc(12px + env(safe-area-inset-top)) 18px 52px; }
+  .top__bar { gap: 12px; }
+  .top__actions { display: flex; align-items: center; gap: 10px; }
+  .top__sim { display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px; border-radius: 999px; background: rgba(255,255,255,.8); border: 1px solid var(--color-border); color: var(--navy-900); font-size: 13px; font-weight: 500; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+  .top__sim .icon { width: 15px; height: 15px; color: var(--electric-500); }
+  .top__hero { margin-top: 22px; min-height: 0; }
+  .top__hero h1 { font-size: clamp(1.75rem, 7.4vw, 2.4rem); line-height: 1.1; }
+  .top__hero .ghost { font-size: .78em; margin-top: 4px; }
+  .top__back { margin-bottom: 14px; }
+
+  /* Compteurs : 3 tuiles égales */
+  .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 16px; }
+  .kpi { display: grid; gap: 0; padding: 10px 12px; border-radius: 16px; font-size: 12px; line-height: 1.3; }
+  .kpi strong { font-size: 22px; line-height: 1.1; }
+
+  /* Feuille de contenu */
+  .sheet { padding: 20px 16px calc(104px + env(safe-area-inset-bottom)); border-radius: 26px 26px 0 0; }
+  .toolbar { display: grid; gap: 12px; margin-bottom: 14px; }
+  .seg { display: flex; width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .seg::-webkit-scrollbar { display: none; }
+  .seg button { flex: 1 0 auto; white-space: nowrap; padding: 9px 12px; }
+  .search { max-width: none; min-width: 0; }
+  .item { padding: 12px 14px; gap: 12px; }
+  .item__avatar { width: 42px; height: 42px; }
+  .detail { gap: 14px; }
+  .block { padding: 16px; }
+  .actions { gap: 8px; }
+  .action { padding: 12px 4px; font-size: 12px; }
+  .progress-alt { flex-wrap: wrap; }
+
+  /* Barre d'onglets en bas, comme une app */
+  .dock {
+    left: 0; right: 0; bottom: 0; transform: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;
+    padding: 6px 10px calc(6px + env(safe-area-inset-bottom)); border-radius: 22px 22px 0 0;
+    border: 0; border-top: 1px solid var(--color-border); background: rgba(255, 255, 255, .95);
+    box-shadow: 0 -10px 30px -20px rgba(20, 35, 59, .35); animation: tabbar .6s .15s var(--ease-out) both;
+  }
+  .dock a { flex-direction: column; justify-content: center; gap: 3px; height: 56px; padding: 0; border-radius: 14px; font-size: 11px; color: #5b6470; }
+  .dock a span { display: inline; }
+  .dock a .icon { width: 22px; height: 22px; padding: 3px 16px; box-sizing: content-box; border-radius: 999px; transition: background .3s var(--ease-out); }
+  .dock a.is-active { background: transparent; color: #1666b0; }
+  .dock a.is-active .icon { background: #eaf4fd; }
+  .dot-badge { top: 6px; right: calc(50% - 24px); box-shadow: 0 0 0 2px #fff; }
+  .dock a.is-active .dot-badge { box-shadow: 0 0 0 2px #fff; }
+  @keyframes tabbar { from { transform: translateY(100%); } }
+
+  /* Notifications : sous l'encoche, au-dessus de l'en-tête */
+  .toasts { top: calc(10px + env(safe-area-inset-top)); }
+
+  /* Panneaux (feuilles du bas) */
+  .sheet-modal__panel { padding-left: 18px; padding-right: 18px; gap: 14px; }
+  .sheet-modal__head h2 { font-size: 22px; }
+  .qsec { grid-template-columns: 1fr 1fr; }
+  .qsec .btn { min-height: 46px; padding: 0 10px; font-size: 13px; white-space: nowrap; }
+  .sheet-modal__panel > div[style*="grid-template-columns:1fr 1fr"] { grid-template-columns: 1fr !important; }
+  .qin input { width: 88px; }
+}
+@media (max-width: 380px) {
+  .top__sim span { display: none; }
+  .top__sim { width: 40px; padding: 0; justify-content: center; }
+  .action { font-size: 11px; }
+}
+
+/* 3 actions (fiche convoyeur) : 3 colonnes égales */
+.actions:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, 1fr); }

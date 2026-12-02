@@ -142,7 +142,7 @@
           <a class="action" href="tel:${d.tel.replace(/\s/g, '')}" data-log="phone"><span class="action__ico">${I('phone')}</span>Appeler</a>
           <a class="action" href="${wa}" target="_blank" rel="noopener" data-log="whatsapp"><span class="action__ico">${I('chat')}</span>WhatsApp</a>
           <button class="action" type="button" data-action="reply"><span class="action__ico">${I('mail')}</span>E-mail</button>
-          <button class="action action--primary" type="button" data-action="quote"><span class="action__ico">${I('euro')}</span>${d.devis?.length ? 'Nouveau devis' : 'Faire le devis'}</button>
+          <button class="action action--primary" type="button" data-action="quote"><span class="action__ico">${I('euro')}</span>Devis</button>
         </div>
         ${docs(d)}
         <section class="block"><p class="block__title">Avancement</p>
@@ -190,7 +190,7 @@
         <div class="qprev" aria-label="Aperçu du devis"><div class="qprev__doc">${D.html(d, q, meta)}</div></div>
         <label class="setting"><span>Relance automatique<small>E-mail de relance si pas de réponse sous 48 h</small></span><span class="toggle"><input type="checkbox" data-q="relance" ${choix.relance ? 'checked' : ''}><span></span></span></label>
         <button class="btn btn--block" type="button" data-send-quote><span>Envoyer le devis à ${esc(first(d.nom))}</span><span class="btn__tile">${I('arrow-ur')}</span></button>
-        <div class="qsec"><button class="btn btn--simple btn--light" type="button" data-pdf>${I('upload')}Télécharger le PDF</button><a class="btn btn--simple btn--light" data-mailto href="#">${I('mail')}Ma messagerie</a></div>`;
+        <div class="qsec"><button class="btn btn--simple btn--light" type="button" data-pdf>${I('upload')}Télécharger PDF</button><a class="btn btn--simple btn--light" data-mailto href="#">${I('mail')}Messagerie</a></div>`;
       // Aperçu à l'échelle du panneau
       const prev = $('.qprev', panel);
       requestAnimationFrame(() => prev.style.setProperty('--s', String(prev.clientWidth / 794)));
