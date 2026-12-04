@@ -216,10 +216,11 @@ def build() -> None:
             out = re.sub(r"<!--recrutement-->.*?<!--/recrutement-->", "", out, flags=re.S)
         out = out.replace("<!--recrutement-->", "").replace("<!--/recrutement-->", "")
         # Accueil : le devis se remplit dans la page, les CTA pointent vers le formulaire du hero
-        if meta.get("in_page_quote"):
-            out = out.replace('header-cta" href="devis.html"', 'header-cta" href="#devis"')
-            out = out.replace('mobile-bar__quote" href="devis.html"', 'mobile-bar__quote" href="#devis"')
-            out = out.replace('<a class="btn" href="devis.html">Demander un devis gratuit', '<a class="btn" href="#devis">Demander un devis gratuit')
+        anchor = meta.get("quote_anchor") or ("#devis" if meta.get("in_page_quote") else "")
+        if anchor:
+            out = out.replace('header-cta" href="devis.html"', f'header-cta" href="{anchor}"')
+            out = out.replace('mobile-bar__quote" href="devis.html"', f'mobile-bar__quote" href="{anchor}"')
+            out = out.replace('<a class="btn" href="devis.html">Demander un devis gratuit', f'<a class="btn" href="{anchor}">Demander un devis gratuit')
         out = out.replace("{{clientlogos}}", client_logos())
         out = expand(out)
         (ROOT / page.name).write_text(bust(responsive_images(out), version), encoding="utf-8")

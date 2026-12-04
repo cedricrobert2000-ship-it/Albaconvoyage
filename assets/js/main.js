@@ -21,11 +21,11 @@
 
   /* ---------- Header : état au scroll + masquage intelligent ---------- */
   const header = $('.site-header');
-  let mobileBar = $('.mobile-bar');
-  // Sur la page devis, le formulaire et la carte contact suffisent.
-  if (mobileBar && /devis\.html$/.test(location.pathname)) { mobileBar.remove(); mobileBar = null; }
+  const mobileBar = $('.mobile-bar');
   let lastY = window.scrollY;
-  const quoteCard = document.getElementById('devis');
+  let typing = false;
+  document.addEventListener('focusin', (e) => { if (e.target.matches('input:not([type=radio]):not([type=checkbox]), select, textarea')) { typing = true; onScroll(); } });
+  document.addEventListener('focusout', () => { typing = false; setTimeout(onScroll, 50); });
   const onScroll = () => {
     const y = window.scrollY;
     if (header) {
@@ -34,10 +34,8 @@
       header.classList.toggle('is-hidden', goingDown && !document.body.classList.contains('menu-open'));
     }
     if (mobileBar) {
-      // Accueil : la barre se retire tant que le formulaire de devis est à l'écran
-      const r = quoteCard?.getBoundingClientRect();
-      const quoteInView = r && r.top < window.innerHeight && r.bottom > 0;
-      mobileBar.classList.toggle('is-visible', y > window.innerHeight * 0.6 && !quoteInView);
+      // « Devis gratuit » toujours visible sur mobile, sauf pendant la saisie (clavier ouvert)
+      mobileBar.classList.toggle('is-visible', !typing);
     }
     lastY = y;
   };

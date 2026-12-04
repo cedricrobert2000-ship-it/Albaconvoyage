@@ -1,4 +1,4 @@
-<!--meta {"title": "Devis convoyage de véhicule en 30 min | AlbA Convoyages", "description": "Demandez votre devis de convoyage gratuit : réponse en 30 minutes, dès 98 € HT, assurance tous risques incluse. Du lundi au samedi, 8h30 – 19h.", "nav": "devis", "cta_title": "Une question avant de vous lancer ?", "cta_text": "Carla et Fabrice vous répondent du lundi au samedi, de 8h30 à 19h, par téléphone, e-mail ou WhatsApp.", "cta_btn": "Remplir le formulaire", "cta_href": "#form-title", "hide_recruit": true} -->
+<!--meta {"title": "Devis convoyage de véhicule en 30 min | AlbA Convoyages", "description": "Demandez votre devis de convoyage gratuit : réponse en 30 minutes, dès 98 € HT, assurance tous risques incluse. Du lundi au samedi, 8h30 – 19h.", "nav": "devis", "cta_title": "Une question avant de vous lancer ?", "cta_text": "Carla et Fabrice vous répondent du lundi au samedi, de 8h30 à 19h, par téléphone, e-mail ou WhatsApp.", "cta_btn": "Remplir le formulaire", "cta_href": "#form-title", "quote_anchor": "#form-title", "hide_recruit": true} -->
     <!-- ============ HERO ============ -->
     <section class="hero page-hero" aria-labelledby="page-title">
       <div class="hero__bg" aria-hidden="true"></div>
@@ -29,19 +29,19 @@
         <div class="quote-layout">
           <div class="form-card" data-reveal>
             <h2 id="form-title" class="title-lg">Décrivez votre convoyage</h2>
-            <p class="text-sm muted mt-2">2 étapes · environ 1 minute · gratuit et sans engagement</p>
+            <p class="text-sm muted mt-2">2 étapes · 30 secondes · gratuit et sans engagement</p>
 
             <form class="mt-8" data-form data-subject="Demande de devis convoyage — site internet" novalidate>
               <ol class="form-steps" aria-label="Progression">
-                <li class="form-steps__item is-active">1. Votre demande</li>
-                <li class="form-steps__item">2. Le véhicule</li>
+                <li class="form-steps__item is-active">1. Votre trajet</li>
+                <li class="form-steps__item">2. Vos coordonnées</li>
               </ol>
 
               <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true">
 
-              <!-- Étape 1 : l'essentiel -->
+              <!-- Étape 1 : l'essentiel du trajet -->
               <fieldset class="form-step is-active" style="border:0;padding:0">
-                <legend class="form-step__title">L'essentiel</legend>
+                <legend class="sr-only">Votre trajet</legend>
                 <fieldset class="field" style="border:0;padding:0">
                   <legend class="text-sm" style="font-weight:500">Vous êtes <span class="req">*</span></legend>
                   <div class="choice-group choice-group--grid">
@@ -51,49 +51,44 @@
                     <label class="choice"><input type="radio" name="profil" value="Particulier" data-label="Vous êtes"><span>{{icon:user-check}}Particulier</span></label>
                   </div>
                   <p class="field__error">Indiquez qui vous êtes : cela nous permet de vous répondre plus vite.</p>
+                  <p class="driver-link">{{icon:route}}Vous êtes convoyeur ? <a href="devenir-convoyeur.html">Proposer vos services</a></p>
                 </fieldset>
-                <div class="field" data-show-if="Gestionnaire de flotte|Concession / garage|Loueur / assureur"><label for="societe">Société <span class="req">*</span></label><input class="input" id="societe" name="societe" data-label="Société" required data-autocomplete="entreprise" placeholder="Commencez à taper le nom de votre société"><input type="hidden" name="siret" data-label="SIRET"><p class="field__error">Indiquez le nom de votre société.</p></div>
-                <div class="field"><label for="nom">Nom et prénom <span class="req">*</span></label><input class="input" id="nom" name="nom" data-label="Nom et prénom" required data-format="nom" autocomplete="name"><p class="field__error">Indiquez votre nom et prénom.</p></div>
                 <div class="form-row form-row--2">
-                  <div class="field"><label for="email">E-mail <span class="req">*</span></label><input class="input" type="email" id="email" name="email" data-label="E-mail" required autocomplete="email"><p class="field__error">Indiquez une adresse e-mail valide.</p></div>
-                  <div class="field"><label for="tel">Téléphone <span class="req">*</span></label><input class="input" type="tel" id="tel" name="telephone" data-label="Téléphone" required autocomplete="tel" inputmode="tel" placeholder="06 12 34 56 78"><p class="field__error">Indiquez un numéro de téléphone valide.</p></div>
-                </div>
-                <div class="form-row form-row--2">
-                  <div class="field"><label for="depart">Ville de départ <span class="req">*</span></label><input class="input" id="depart" name="depart" data-label="Ville de départ" required data-autocomplete="commune" placeholder="Ex. Rueil-Malmaison"><p class="field__error">Indiquez la ville de départ.</p></div>
-                  <div class="field"><label for="arrivee">Ville d'arrivée <span class="req">*</span></label><input class="input" id="arrivee" name="arrivee" data-label="Ville d'arrivée" required data-autocomplete="commune" placeholder="Ex. Lyon"><p class="field__error">Indiquez la ville d'arrivée.</p></div>
+                  <div class="field"><label for="depart">Ville de départ <span class="req">*</span></label><input class="input" id="depart" name="depart" data-label="Ville de départ" required data-autocomplete="commune" placeholder="Ville ou code postal"><p class="field__error">Indiquez la ville de départ.</p></div>
+                  <div class="field"><label for="arrivee">Ville d'arrivée <span class="req">*</span></label><input class="input" id="arrivee" name="arrivee" data-label="Ville d'arrivée" required data-autocomplete="commune" placeholder="Ville ou code postal"><p class="field__error">Indiquez la ville d'arrivée.</p></div>
                 </div>
                 <div class="field"><label for="date">Date souhaitée <span class="req">*</span></label><input class="input" type="date" id="date" name="date" data-label="Date souhaitée" required data-min-today data-format="date"><p class="field__error">Choisissez une date.</p></div>
-                <div class="form-nav"><span class="form-note">{{icon:lock}}Données confidentielles, jamais revendues.</span><button class="btn" type="button" data-next-step>Continuer{{arrow}}</button></div>
+                <div class="form-nav"><span class="form-note">{{icon:lock}}Gratuit et sans engagement.</span><button class="btn" type="button" data-next-step>Continuer{{arrow}}</button></div>
               </fieldset>
 
-              <!-- Étape 2 : le véhicule (détails facultatifs) -->
+              <!-- Étape 2 : coordonnées (le reste est facultatif) -->
               <fieldset class="form-step" style="border:0;padding:0">
-                <legend class="form-step__title">Le véhicule</legend>
-                <p class="text-sm muted" style="margin-top:-6px">Seul le type est requis. Les autres détails nous aident à affiner le devis.</p>
+                <legend class="sr-only">Vos coordonnées</legend>
                 <div class="form-row form-row--2">
-                  <div class="field"><label for="vehicule">Type de véhicule <span class="req">*</span></label>
-                    <select class="select" id="vehicule" name="vehicule" data-label="Type de véhicule" required>
-                      <option value="">Choisir…</option><option>Citadine</option><option>Berline</option><option>SUV / 4x4</option><option>Monospace</option><option>Utilitaire léger (≤ 3,5 t)</option>
-                    </select><p class="field__error">Choisissez le type de véhicule.</p></div>
-                  <div class="field"><label for="volume">Nombre de véhicules</label><input class="input" type="number" min="1" id="volume" name="volume" data-label="Nombre de véhicules" value="1" inputmode="numeric"></div>
+                  <div class="field"><label for="tel">Téléphone <span class="req">*</span></label><input class="input" type="tel" id="tel" name="telephone" data-label="Téléphone" required autocomplete="tel" inputmode="tel" placeholder="06 12 34 56 78"><p class="field__error">Indiquez un numéro de téléphone valide.</p></div>
+                  <div class="field"><label for="email">E-mail <span class="req">*</span></label><input class="input" type="email" id="email" name="email" data-label="E-mail" required autocomplete="email" inputmode="email" placeholder="vous@exemple.fr"><p class="field__error">Indiquez une adresse e-mail valide.</p></div>
                 </div>
-                <div class="form-row form-row--2">
-                  <div class="field"><label for="marque">Marque <span class="opt">(facultatif)</span></label><input class="input" id="marque" name="marque" data-label="Marque" placeholder="Ex. Peugeot" list="marques" autocomplete="off"><datalist id="marques"><option value="Peugeot"><option value="Renault"><option value="Citroën"><option value="Dacia"><option value="Volkswagen"><option value="Toyota"><option value="Ford"><option value="Fiat"><option value="Opel"><option value="Skoda"><option value="Seat"><option value="Cupra"><option value="Kia"><option value="Hyundai"><option value="Nissan"><option value="BMW"><option value="Mercedes-Benz"><option value="Audi"><option value="Tesla"><option value="Volvo"><option value="DS"><option value="MG"><option value="Mini"><option value="Jeep"><option value="Land Rover"><option value="Porsche"><option value="Suzuki"><option value="Mazda"><option value="Iveco"></datalist></div>
-                  <div class="field"><label for="modele">Modèle <span class="opt">(facultatif)</span></label><input class="input" id="modele" name="modele" data-label="Modèle" placeholder="Ex. 3008"></div>
-                </div>
-                <div class="form-row form-row--2">
-                  <div class="field"><label for="immat">Immatriculation <span class="opt">(facultatif)</span></label><input class="input" id="immat" name="immatriculation" data-label="Immatriculation" placeholder="AB-123-CD" data-format="plaque" maxlength="17" autocapitalize="characters"><p class="field__hint">Ou n° de série (17 caractères) pour un véhicule neuf.</p><p class="field__error">Format attendu : AB-123-CD.</p></div>
-                  <div class="field"><label for="motorisation">Motorisation <span class="opt">(facultatif)</span></label>
-                    <select class="select" id="motorisation" name="motorisation" data-label="Motorisation">
-                      <option value="">Choisir…</option><option>Essence</option><option>Diesel</option><option>Hybride</option><option>Électrique</option>
-                    </select></div>
-                </div>
-                <div class="field"><label for="message">Précisions <span class="opt">(facultatif)</span></label><textarea class="textarea" id="message" name="message" data-label="Précisions" placeholder="Accès, horaires, contacts sur place, plusieurs véhicules…"></textarea></div>
-                <div class="checkbox-field field">
-                  <label class="checkbox"><input type="checkbox" name="rgpd" value="Accepté" data-label="Consentement RGPD" required><span>J'autorise AlbA Convoyages à traiter les données transmises via ce formulaire dans le cadre de la relation commerciale. Voir notre <a href="mentions-legales.html#confidentialite">politique de confidentialité</a>.</span></label>
-                  <p class="field__error">Merci d'accepter le traitement de vos données pour envoyer la demande.</p>
-                </div>
-                <div class="form-nav"><button class="form-back" type="button" data-prev-step>{{icon:arrow-l}}Retour</button><button class="btn" type="submit">Recevoir mon devis{{arrow}}</button></div>
+                <div class="field" data-show-if="Gestionnaire de flotte|Concession / garage|Loueur / assureur"><label for="societe">Société <span class="opt">(facultatif)</span></label><input class="input" id="societe" name="societe" data-label="Société" data-autocomplete="entreprise" placeholder="Commencez à taper le nom de votre société"><input type="hidden" name="siret" data-label="SIRET"></div>
+                <details class="more">
+                  <summary>{{icon:plus}}Ajouter des précisions <span class="opt">(facultatif)</span></summary>
+                  <div class="more__body">
+                    <div class="field"><label for="nom">Nom et prénom</label><input class="input" id="nom" name="nom" data-label="Nom et prénom" data-format="nom" autocomplete="name"></div>
+                    <div class="form-row form-row--2">
+                      <div class="field"><label for="vehicule">Type de véhicule</label>
+                        <select class="select" id="vehicule" name="vehicule" data-label="Type de véhicule">
+                          <option value="">Choisir…</option><option>Citadine</option><option>Berline</option><option>SUV / 4x4</option><option>Monospace</option><option>Utilitaire léger (≤ 3,5 t)</option>
+                        </select></div>
+                      <div class="field"><label for="volume">Nombre de véhicules</label><input class="input" type="number" min="1" id="volume" name="volume" data-label="Nombre de véhicules" value="1" inputmode="numeric"></div>
+                    </div>
+                    <div class="form-row form-row--2">
+                      <div class="field"><label for="marque">Marque et modèle</label><input class="input" id="marque" name="marque" data-label="Marque et modèle" placeholder="Ex. Peugeot 3008" autocomplete="off"></div>
+                      <div class="field"><label for="immat">Immatriculation</label><input class="input" id="immat" name="immatriculation" data-label="Immatriculation" placeholder="AB-123-CD" data-format="plaque" maxlength="17" autocapitalize="characters"><p class="field__error">Format attendu : AB-123-CD.</p></div>
+                    </div>
+                    <div class="field"><label for="message">Précisions</label><textarea class="textarea" id="message" name="message" data-label="Précisions" placeholder="Accès, horaires, contacts sur place, plusieurs véhicules…"></textarea></div>
+                  </div>
+                </details>
+                <div class="form-nav"><button class="form-back" type="button" data-prev-step>{{icon:arrow-l}}Retour</button><button class="btn" type="submit">Recevoir mon devis gratuit{{arrow}}</button></div>
+                <p class="form-consent">En envoyant, vous acceptez d'être recontacté au sujet de votre demande. Voir notre <a href="mentions-legales.html#confidentialite">politique de confidentialité</a>.</p>
               </fieldset>
             </form>
 

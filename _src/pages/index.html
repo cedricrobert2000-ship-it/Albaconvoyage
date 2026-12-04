@@ -37,9 +37,11 @@
             <fieldset class="form-step is-active">
               <legend class="sr-only">Le trajet</legend>
               <div class="field">
-                <div class="segmented segmented--light segmented--icons" role="radiogroup" aria-label="Vous êtes">
-                  <label><input type="radio" name="profil" value="Professionnel" data-label="Vous êtes" checked required><span>{{icon:layers}}Professionnel</span></label>
+                <p class="who__label">Vous êtes…</p>
+                <div class="segmented segmented--light segmented--icons who" role="radiogroup" aria-label="Vous êtes">
+                  <label><input type="radio" name="profil" value="Professionnel" data-label="Vous êtes" checked required><span>{{icon:layers}}Pro</span></label>
                   <label><input type="radio" name="profil" value="Particulier" data-label="Vous êtes"><span>{{icon:user-check}}Particulier</span></label>
+                  <a class="who__driver" href="devenir-convoyeur.html"><span>{{icon:route}}Convoyeur</span></a>
                 </div>
               </div>
               <div class="route-box" data-route>
@@ -48,33 +50,34 @@
                 <p class="route-box__error">Indiquez le lieu de départ et le lieu de livraison.</p>
               </div>
               <p class="route-estimate" data-route-estimate hidden>{{icon:route}}<span></span></p>
-              <div class="form-row form-row--2">
-                <div class="field"><label for="h-vehicule">Type de véhicule</label>
-                  <select class="select" id="h-vehicule" name="vehicule" data-label="Type de véhicule" required>
-                    <option value="">Choisir…</option><option>Citadine</option><option>Berline</option><option>SUV / 4x4</option><option>Monospace</option><option>Utilitaire léger (≤ 3,5 t)</option>
-                  </select><p class="field__error">Choisissez un type.</p></div>
-                <div class="field"><label for="h-date">Date souhaitée</label><input class="input" type="date" id="h-date" name="date" data-label="Date souhaitée" required data-min-today data-format="date"><p class="field__error">Choisissez une date.</p></div>
-              </div>
+              <div class="field"><label for="h-date">Date souhaitée</label><input class="input" type="date" id="h-date" name="date" data-label="Date souhaitée" required data-min-today data-format="date"><p class="field__error">Choisissez une date.</p></div>
               <button class="btn btn--block" type="button" data-next-step>Continuer{{arrow}}</button>
             </fieldset>
 
             <fieldset class="form-step">
               <legend class="sr-only">Vos coordonnées</legend>
               <div class="route-recap"><span data-route-recap>Votre trajet</span><button type="button" data-prev-step>Modifier</button></div>
-              <div class="field" data-show-if="Professionnel"><label for="h-societe">Société</label><input class="input" id="h-societe" name="societe" data-label="Société" required data-autocomplete="entreprise" placeholder="Nom de votre société"><input type="hidden" name="siret" data-label="SIRET"><p class="field__error">Indiquez le nom de votre société.</p></div>
-              <div class="field"><label for="h-nom">Nom et prénom</label><input class="input" id="h-nom" name="nom" data-label="Nom et prénom" required data-format="nom" autocomplete="name"><p class="field__error">Indiquez votre nom et prénom.</p></div>
-              <div class="form-row form-row--2">
-                <div class="field"><label for="h-tel">Téléphone</label><input class="input" type="tel" id="h-tel" name="telephone" data-label="Téléphone" required autocomplete="tel" inputmode="tel" placeholder="06 12 34 56 78"><p class="field__error">Numéro de téléphone invalide.</p></div>
-                <div class="field"><label for="h-email">E-mail</label><input class="input" type="email" id="h-email" name="email" data-label="E-mail" required autocomplete="email"><p class="field__error">Adresse e-mail invalide.</p></div>
-              </div>
-              <div class="checkbox-field field">
-                <label class="checkbox"><input type="checkbox" name="rgpd" value="Accepté" data-label="Consentement RGPD" required><span>J'accepte que mes données soient utilisées pour traiter ma demande (<a href="mentions-legales.html#confidentialite">confidentialité</a>).</span></label>
-                <p class="field__error">Merci d'accepter pour envoyer la demande.</p>
-              </div>
-              <div class="form-nav"><button class="form-back" type="button" data-prev-step>{{icon:arrow-l}}Retour</button><button class="btn" type="submit">Recevoir mon devis{{arrow}}</button></div>
+              <div class="field"><label for="h-tel">Téléphone</label><input class="input" type="tel" id="h-tel" name="telephone" data-label="Téléphone" required autocomplete="tel" inputmode="tel" placeholder="06 12 34 56 78"><p class="field__error">Numéro de téléphone invalide.</p></div>
+              <div class="field"><label for="h-email">E-mail</label><input class="input" type="email" id="h-email" name="email" data-label="E-mail" required autocomplete="email" inputmode="email" placeholder="vous@exemple.fr"><p class="field__error">Adresse e-mail invalide.</p></div>
+              <div class="field" data-show-if="Professionnel"><label for="h-societe">Société <span class="opt">(facultatif)</span></label><input class="input" id="h-societe" name="societe" data-label="Société" data-autocomplete="entreprise" placeholder="Nom de votre société"><input type="hidden" name="siret" data-label="SIRET"></div>
+              <div class="form-nav"><button class="form-back" type="button" data-prev-step>{{icon:arrow-l}}Retour</button><button class="btn" type="submit">Recevoir mon devis gratuit{{arrow}}</button></div>
+              <p class="form-consent">En envoyant, vous acceptez d'être recontacté au sujet de votre demande (<a href="mentions-legales.html#confidentialite">confidentialité</a>).</p>
             </fieldset>
           </form>
           <p class="quote-card__note">{{icon:lock}}Gratuit et sans engagement · réponse sous 30 min, lun.–sam. 8h30–19h</p>
+          <div class="quote-proof">
+            <figure class="quote-proof__review">
+              <span class="quote-proof__g">{{icon:google}}{{stars}}<b>5/5</b></span>
+              <blockquote>« Carla est d'une réactivité exceptionnelle et les convoyeurs sont très professionnels. »</blockquote>
+              <figcaption>MILKA, cheffe de parc automobile</figcaption>
+            </figure>
+            <ul class="quote-proof__list">
+              <li>{{icon:shield}}Assurance tous risques incluse</li>
+              <li>{{icon:clock}}Devis sous 30 min</li>
+              <li>{{icon:euro}}Dès 98 € HT, prix au km</li>
+            </ul>
+            {{clientlogos}}
+          </div>
 
           <div class="form-success" role="status">
             <span class="form-success__icon">{{icon:check}}</span>

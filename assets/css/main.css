@@ -1425,3 +1425,55 @@ fieldset.field.is-invalid .choice span { border-color: var(--danger); }
 /* Zones tactiles d au moins 44 px sur les petits liens, sans changer leur apparence */
 .link-arrow, .footer-cta__rating a { position: relative; }
 .link-arrow::before, .footer-cta__rating a::before { content: ""; position: absolute; inset: -12px -6px; }
+
+/* ==========================================================================
+   26. Conversion mobile (recommandations Google Ads) : aiguillage, formulaire
+       court, réassurance au plus près du formulaire
+   ========================================================================== */
+.who__label { font-size: var(--fs-xs); font-weight: var(--fw-medium); color: var(--navy-900); margin-bottom: 2px; }
+.segmented.who { grid-auto-columns: 1fr; }
+.who__driver { position: relative; display: block; }
+.who__driver span { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; border-radius: 9px; font-size: var(--fs-sm); font-weight: var(--fw-medium); color: var(--color-text-muted); transition: background var(--dur-base), color var(--dur-base); }
+.who__driver span .icon { width: 16px; height: 16px; }
+.who__driver:hover span { color: var(--navy-900); background: rgba(14, 40, 93, .05); }
+.who__driver span::after { content: "↗"; font-size: 11px; opacity: .6; }
+.form-consent { font-size: var(--fs-2xs); line-height: 1.5; color: var(--color-text-muted); }
+.form-consent a { text-decoration: underline; }
+.driver-link { display: flex; align-items: center; gap: 8px; margin-top: 6px; font-size: var(--fs-xs); color: var(--color-text-muted); }
+.driver-link .icon { width: 15px; height: 15px; color: var(--electric-500); }
+.driver-link a { color: var(--electric-500); font-weight: var(--fw-medium); text-decoration: underline; text-underline-offset: 2px; }
+
+details.more { border-radius: 14px; border: 1px dashed var(--color-border-strong); }
+details.more summary { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 16px; font-size: var(--fs-sm); font-weight: var(--fw-medium); color: var(--navy-900); cursor: pointer; list-style: none; }
+details.more summary::-webkit-details-marker { display: none; }
+details.more summary .icon { width: 16px; height: 16px; color: var(--electric-500); transition: transform var(--dur-base) var(--ease-out); }
+details.more[open] summary .icon { transform: rotate(45deg); }
+.more__body { display: grid; gap: var(--space-4); padding: 4px 16px 16px; }
+
+/* Réassurance sous le formulaire : sur mobile (sur desktop, la colonne de gauche s'en charge) */
+.quote-proof { display: none; }
+@media (max-width: 959px) {
+  .quote-proof { display: grid; gap: 12px; margin-top: var(--space-4); padding-top: var(--space-4); border-top: 1px solid var(--color-border); }
+  .quote-proof__review { display: grid; gap: 6px; padding: 14px; border-radius: 14px; background: var(--ice-100); }
+  .quote-proof__g { display: flex; align-items: center; gap: 8px; font-size: var(--fs-sm); }
+  .quote-proof__g > .icon { width: 18px; height: 18px; }
+  .quote-proof__g .stars .icon { width: 14px; height: 14px; }
+  .quote-proof blockquote { font-size: var(--fs-sm); line-height: 1.5; color: var(--navy-900); }
+  .quote-proof figcaption { font-size: var(--fs-xs); color: var(--color-text-muted); }
+  .quote-proof__list { display: grid; gap: 8px; }
+  .quote-proof__list li { display: flex; align-items: center; gap: 10px; font-size: var(--fs-sm); color: var(--navy-900); }
+  .quote-proof__list .icon { width: 18px; height: 18px; padding: 7px; box-sizing: content-box; border-radius: 10px; background: var(--ice-100); color: var(--electric-500); }
+  .quote-proof .client-logos { margin-top: 4px; }
+  .quote-proof .client-logos__title { color: var(--color-text-muted); }
+  .quote-proof .client-logos img { filter: grayscale(1); opacity: .7; }
+
+  /* Hero mobile : le formulaire juste après le titre, le reste ensuite */
+  .hero-home__intro { display: contents; }
+  .hero--home .hero__badge { order: 1; margin-bottom: 0; }
+  .hero--home .hero__title { order: 2; font-size: clamp(2rem, 8.6vw, 2.75rem); }
+  .hero--home .quote-card { order: 3; }
+  .hero--home .hero__text { order: 4; margin-top: 0; }
+  .hero--home .hero-perks { order: 5; margin-top: 0; }
+  .hero-home { gap: var(--space-5); }
+  .hero--home .hero-perks li:nth-child(n+4) { display: flex; }
+}
